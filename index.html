@@ -409,7 +409,11 @@
 </style><style>
 .gs-item-prices{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,1fr) minmax(100px,1fr) minmax(100px,1fr);gap:10px;padding:9px 12px 11px;background:#f7f9fc;border-top:1px solid #e6ebf0;align-items:start}.gs-item-prices>div{min-width:0}.gs-item-prices label{display:block;line-height:1.25;font-weight:600;font-size:11px;color:#536477;margin:0 0 4px}.gs-item-prices input{box-sizing:border-box;width:100%;max-width:125px;min-width:0;padding:5px 8px;font-size:14px;text-align:right}.gs-item-prices small{display:block;margin-top:3px;min-height:12px;color:#6a7788;font-size:10px}.gs-price-readout{padding:1px 0;display:grid;text-align:right;align-content:start}.gs-price-readout strong{font-size:16px;color:#24364a;padding:3px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.gs-price-total strong{color:#0f4c81}.gs-price-readout label{margin-bottom:2px}
 @media(max-width:600px){.gs-item-prices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gs-price-readout{text-align:left}.gs-item-prices input{max-width:none}.gs-price-total{text-align:right}}
-</style></head>
+</style><style>
+#fm-panel .fg-trial,#fm-panel .fg-missing,#fm-panel .fg-save,#fm-panel .fg-piece{border:1px solid var(--border,#d9e1ea);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+#fm-panel .fg-trial{background:#f2f7fc}#fm-panel .fg-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}#fm-panel .fg-line,#fm-panel .fg-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}#fm-panel .fg-line span,#fm-panel .fg-line>div{flex:1;min-width:0;overflow-wrap:anywhere}#fm-panel .fg-missing .fg-line{padding:10px 0;border-top:1px solid #edf1f5}#fm-panel .fg-heading h3,#fm-panel .fg-save h3{margin:6px 0;font-size:16px}#fm-panel .fg-status{display:block;color:#64748b;margin-top:4px}#fm-panel .fg-value{background:#eff6f2;padding:8px 10px;border-radius:8px;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}#fm-panel .fg-edit{margin-top:12px;border-top:1px solid #d9e1ea;padding-top:10px}#fm-panel .fg-field{margin:12px 0}#fm-panel .fg-field input{margin-top:5px}#fm-panel .fg-sub{margin-top:8px;font-size:12px}#fm-panel .fg-extra{margin:12px 0;padding:12px;border:1px solid #d9e1ea;border-radius:10px;background:#fff}#fm-panel summary{cursor:pointer;font-weight:600}#fm-panel .fg-extra[open] summary{margin-bottom:12px}#fm-panel .fg-piece button,#fm-panel .fg-missing button{flex-shrink:0}#fm-panel #fm-result{margin-top:10px;overflow-wrap:anywhere}#fm-panel .fg-save button{flex:1;min-width:125px}#fm-panel .fg-edit p{font-size:13px}
+</style>
+</head>
 <body>
   <header>
     <div>
@@ -2935,6 +2939,7 @@ function escapeHtml(s) {
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="btn ghost sm" onclick='openRecetaBaseForm(${JSON.stringify(rb.id)})'>Editar</button>
+              <button type="button" class="btn sm" onclick='fmGuiFromRecipe(${JSON.stringify(rb.id)})'>Fórmulas</button>
               <button type="button" class="btn ghost sm" onclick='duplicateRecetaBase(${JSON.stringify(rb.id)})'>Duplicar</button>
               <button type="button" class="btn danger sm" onclick='deleteRecetaBase(${JSON.stringify(rb.id)})'>Eliminar</button>
             </div>
@@ -3953,6 +3958,108 @@ async function gsImportBackup(input){try{if(!input.files?.[0])return;const f=inp
     renderItems=function(){gsRenderItemsBase();const container=document.getElementById("items-cards-container");if(container&&!state.items.length){container.innerHTML='<div class="card gs-empty"><strong>Comienza una cotización</strong><p>Elige una receta, el acabado, el vidrio y las medidas. Define mano de obra y utilidad por producto. Los ingredientes son opcionales.</p>'+(!state.catalogo.length?'<button class="btn ghost sm" onclick="gsGo(\'catalogo\')">Primero: agregar materiales al catálogo</button>':!state.recetasBase.length?'<button class="btn ghost sm" onclick="gsGo(\'recetas\')">Primero: crear una receta</button>':'<button class="btn sm" onclick="addItem()">+ Agregar primer producto</button>')+'</div>';}};
     function gsGo(tab){document.querySelector('nav button[data-tab="'+tab+'"]')?.click();}
     function gsRawRecovery(){const raw={storage:gsRecoveryRaw,history:localStorage.getItem(STORAGE_KEY+"_history_v2")};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(raw)],{type:"application/json"}));a.download="glass-datos-originales.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+// Editor guiado: mantiene las expresiones originales del motor, sin cambiar su cálculo.
+let fmGuiOpen=-1, fmGuiA='1.20', fmGuiH='1.20', fmGuiMessage='';
+const fmGuiQ=[['1','1 pieza'],['2','2 piezas'],['3','3 piezas'],['4','4 piezas'],['5','5 piezas'],['6','6 piezas'],['S','Una por sección'],['2*S','Dos por sección'],['4*S','Cuatro por sección']];
+const fmGuiD=[['A','Ancho del producto'],['H','Alto del producto'],['AH','Ancho de una sección'],['A/2','Mitad del ancho'],['H/2','Mitad del alto'],['2*A+2*H','Perímetro completo'],['A+H','Ancho + alto']];
+function fmGuiRecipe(){return state.recetasBase.find(r=>r.id===fmDraft?.id)}
+function fmGuiLinks(r){return [...(r.perfiles||[]),...(r.accesorios||[])].map(l=>({key:l.logicalKey,name:l.nombreBase||l.logicalKey,link:l})).concat(fmNoGlass(r)?[]:[{key:'vidrio',name:'Vidrio',link:null}]);}
+function fmGuiMissing(r){return fmGuiLinks(r).filter(l=>!fmDraft.rows.some(p=>p.key===l.key));}
+function fmGuiDirty(){let r=fmGuiRecipe();return !!r&&JSON.stringify(fmDraft.rows)!==JSON.stringify(r.motor?.rows||[]);}
+function fmGuiNum(n){return Number.isFinite(n)?Number(n.toFixed(6)).toString():''}
+function fmGuiMeasure(expr){
+ const raw=String(expr??'').toUpperCase().replace(/\s/g,'');
+ if(fmGuiD.some(([v])=>v===raw))return {base:raw,mm:0};
+ for(const [v] of fmGuiD){
+   if(!raw.startsWith(v))continue;
+   const end=raw.slice(v.length);
+   if(/^[+-](?:\d+(?:\.\d+)?|\.\d+)$/.test(end))return {base:v,mm:Number(end)*1000};
+ }
+ if(/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw))return {base:'fixed',mm:Number(raw)*1000};
+ return {base:'custom',mm:0};
+}
+function fmGuiMeasureExpr(base,mm){
+ const n=Number(mm);if(String(mm).trim()===''||!Number.isFinite(n))return '';
+ if(base==='fixed')return fmGuiNum(n/1000);
+ if(!fmGuiD.some(([v])=>v===base))return '';
+ return base+(n===0?'':(n>0?'+':'-')+fmGuiNum(Math.abs(n)/1000));
+}
+function fmGuiChanged(i,field,val){fmDraft.rows[i][field]=val;fmDraft.rows[i]._guidedPending=true;fmGuiRefresh();}
+function fmGuiSetPreset(i,field,val,isQ){
+ const p=fmDraft.rows[i];p._guidedPending=true;if(val==='custom'){p._guiCustom={...(p._guiCustom||{}),[field]:'custom'};}
+ else{if(val==='fixed')p._guiCustom={...(p._guiCustom||{}),[field]:'fixed'};else if(p._guiCustom)delete p._guiCustom[field];p[field]=isQ?(val==='fixed'?'1':val):fmGuiMeasureExpr(val,val==='fixed'?1000:0);}
+ fmRender();
+}
+function fmGuiSetMm(i,field,base,mm){fmGuiChanged(i,field,fmGuiMeasureExpr(base,mm))}
+function fmGuiOptions(list,selected){const E=escapeHtml;return list.map(([v,n])=>'<option value="'+E(v)+'" '+(v===selected?'selected':'')+'>'+E(n)+'</option>').join('')}
+function fmGuiField(p,i,field,label){
+ const E=escapeHtml, q=field==='q', raw=String(p[field]??''), a=q?{base:fmGuiQ.some(([v])=>v===raw)?raw:/^\d+$/.test(raw)?'fixed':'custom',mm:raw}:fmGuiMeasure(raw);
+ const forced=p._guiCustom?.[field],base=forced||a.base;
+ let opts=q?[...fmGuiQ,['fixed','Otra cantidad fija'],['custom','Fórmula personalizada']]:[...fmGuiD,['fixed','Medida fija (mm)'],['custom','Fórmula personalizada']];
+ let extra=base==='custom'?'<input aria-label="'+E(label)+' personalizada" value="'+E(raw)+'" placeholder="Ej. '+(q?'2*S':'AH-0.01')+'" oninput="fmGuiChanged('+i+',\''+field+'\',this.value)"><small class="muted">A = ancho · H = alto · S = secciones · AH = ancho por sección. Medidas en metros.</small>':
+ q?(base==='fixed'?'<input aria-label="Cantidad fija" type="number" min="0" step="1" value="'+E(raw)+'" oninput="fmGuiChanged('+i+',\''+field+'\',this.value)">':''):
+ '<label class="fg-sub">'+(base==='fixed'?'Medida en milímetros':'Ajuste opcional en mm (+ aumenta / − reduce)')+'</label><input aria-label="'+E(label)+' en milímetros" type="number" step="1" value="'+E(fmGuiNum(a.mm))+'" oninput="fmGuiSetMm('+i+',\''+field+'\',\''+base+'\',this.value)">';
+ return '<div class="fg-field"><label>'+E(label)+'</label><select onchange="fmGuiSetPreset('+i+',\''+field+'\',this.value,'+q+')">'+fmGuiOptions(opts,base)+'</select>'+extra+'</div>';
+}
+function fmGuiResult(p,r){
+ try{let x=fmCalculate([p],fmVars(fmGuiA,fmGuiH,r.secciones))[0];return x.qv+' × '+(p.mode==='unidad'?'unidad':x.av.toFixed(3)+' m'+(p.mode==='area'?' × '+x.hv.toFixed(3)+' m':''))+' = '+fmGuiNum(x.total)+' '+(p.mode==='unidad'?'unidades':p.mode==='area'?'m²':'m');}
+ catch(e){return 'Revisa cantidad y medidas.';}
+}
+function fmGuiRefresh(){
+ const r=fmGuiRecipe();if(!r)return;
+ fmDraft.rows.forEach((p,i)=>{let e=document.getElementById('fg-result-'+i);if(e)e.textContent=fmGuiResult(p,r);let status=document.getElementById('fg-status-'+i);if(status)status.textContent=p._guidedPending?'Por confirmar':'Configurada'});
+ const count=document.getElementById('fg-count');if(count){const links=fmGuiLinks(r);count.textContent=links.filter(l=>fmDraft.rows.some(p=>p.key===l.key&&!p._guidedPending)).length+'/'+links.length+' materiales confirmados';}
+ const status=document.getElementById('fg-pending');if(status){const missing=fmGuiMissing(r).length,pending=fmDraft.rows.filter(p=>p._guidedPending).length;status.textContent=missing||pending?missing+' materiales sin fórmula · '+pending+' piezas por confirmar':'Todas las piezas vinculadas tienen fórmula.';}
+ const a=document.getElementById('fm-result');if(a)a.textContent='';
+}
+function fmGuiTrial(field,val){if(field==='a')fmGuiA=val;else fmGuiH=val;fmGuiRefresh()}
+function fmGuiAddIndex(index){
+ let l=fmGuiLinks(fmGuiRecipe())[index];if(!l)return;
+ let role=fmRole(l.name),mode=l.key==='vidrio'?'area':fmDefaultMode(l.link);
+ fmDraft.rows.push({name:l.name,key:l.key,role,mode,q:'1',a:role==='Marco lateral'?'H':'A',h:'H',_guidedPending:true});
+ fmGuiOpen=fmDraft.rows.length-1;fmGuiMessage='';fmRender();
+ document.getElementById('fg-edit-'+fmGuiOpen)?.scrollIntoView?.({block:'nearest'});
+}
+function fmGuiComplete(i){
+ const p=fmDraft.rows[i],r=fmGuiRecipe();
+ try{fmCalculate([p],fmVars(fmGuiA,fmGuiH,r.secciones));delete p._guidedPending;delete p._guiCustom;fmGuiOpen=-1;fmGuiMessage='';fmRender();}
+ catch(e){let el=document.getElementById('fg-result-'+i);if(el)el.textContent=e.message;}
+}
+function fmGuiRemove(i){if(!confirm('¿Quitar esta fórmula? El material seguirá vinculado a la receta.'))return;fmDraft.rows.splice(i,1);fmGuiOpen=-1;fmRender()}
+function fmGuiEdit(i){fmGuiOpen=fmGuiOpen===i?-1:i;fmRender()}
+function fmGuiMode(i,v){fmDraft.rows[i].mode=v;fmDraft.rows[i]._guidedPending=true;fmRender()}
+const fmGuiOldPreview=fmPreview;
+fmPreview=function(save){
+ const r=fmGuiRecipe();if(!r)return;
+ let el=document.getElementById('fm-result');
+ if(save&&(fmGuiMissing(r).length||fmDraft.rows.some(p=>p._guidedPending))){el.textContent='Completa y confirma todas las piezas pendientes antes de guardar.';return;}
+ // No se guardan controles de interfaz en la receta.
+ if(save)for(let p of fmDraft.rows){delete p._guiCustom}
+ fmGuiOldPreview(save);
+ if(save&&el.innerHTML.includes('Fórmulas guardadas.')){fmGuiMessage='Fórmulas guardadas. Ya puedes cotizar esta receta.';fmGuiOpen=-1;fmRender();}
+};
+function fmGuiFromRecipe(id){if(fmDraft?.id!==id&&fmGuiDirty()&&!confirm('Tienes fórmulas sin guardar. ¿Cambiar de receta?'))return;let r=state.recetasBase.find(x=>x.id===id);if(!r)return;if(fmDraft?.id!==id){fmDraft={id:r.id,rows:structuredClone(r.motor?.rows||[])};fmGuiOpen=-1;fmGuiMessage='';}switchRecetasSubtab('motor');document.getElementById('fm-panel')?.scrollIntoView?.({block:'start'});}
+function fmGuiBack(){switchRecetasSubtab('recetas-base');document.getElementById('rb-list-container')?.scrollIntoView?.({block:'start'});}
+fmOpen=function(){
+ const id=document.getElementById('fm-recipe').value;
+ if(fmGuiDirty()&&!confirm('Tienes fórmulas sin guardar. ¿Cambiar de receta sin guardarlas?')){document.getElementById('fm-recipe').value=fmDraft.id;return;}
+ let r=state.recetasBase.find(x=>x.id===id);fmDraft=r?{id:r.id,rows:structuredClone(r.motor?.rows||[])}:null;fmGuiOpen=-1;fmGuiMessage='';fmRender();
+};
+fmRender=function(){
+ const el=document.getElementById('fm-panel');if(!el)return;
+ let r=fmGuiRecipe(),E=escapeHtml;if(!r)fmDraft=null;
+ el.innerHTML='<div class="fg-line"><h2>Fórmulas de fabricación</h2><button class="btn ghost sm" onclick="fmGuiBack()">Volver a recetas</button></div><label>1. Elige tu receta</label><select id="fm-recipe" onchange="fmOpen()"><option value="">Seleccionar receta</option>'+state.recetasBase.map(x=>'<option value="'+E(x.id)+'" '+(r?.id===x.id?'selected':'')+'>'+E(x.nombre)+'</option>').join('')+'</select>';
+ if(!r){el.innerHTML+='<p class="muted">Selecciona una receta para definir las piezas que necesita.</p>';return;}
+ const links=fmGuiLinks(r),missing=fmGuiMissing(r),pending=fmDraft.rows.filter(p=>p._guidedPending).length,configured=links.filter(l=>fmDraft.rows.some(p=>p.key===l.key&&!p._guidedPending)).length;
+ el.innerHTML+='<div class="fg-trial"><strong>Medidas de prueba</strong><div class="fg-grid"><div><label>Ancho (m)</label><input id="fm-a" type="number" inputmode="decimal" min=".001" step=".01" value="'+E(fmGuiA)+'" oninput="fmGuiTrial(\'a\',this.value)"></div><div><label>Alto (m)</label><input id="fm-h" type="number" inputmode="decimal" min=".001" step=".01" value="'+E(fmGuiH)+'" oninput="fmGuiTrial(\'h\',this.value)"></div></div><small>'+E(r.secciones)+' secciones · cambia las medidas para comprobar las piezas.</small></div>';
+ el.innerHTML+='<div class="fg-heading"><h3>2. Define las piezas</h3><span class="badge" id="fg-count">'+configured+'/'+links.length+' materiales confirmados</span></div>';
+ if(missing.length)el.innerHTML+='<div class="fg-missing"><strong>Materiales por configurar</strong>'+missing.map(l=>'<div class="fg-line"><span>'+E(l.name)+'</span><button type="button" class="btn sm" onclick="fmGuiAddIndex('+links.findIndex(x=>x.key===l.key)+')">Configurar</button></div>').join('')+'</div>';
+ el.innerHTML+=fmDraft.rows.map((p,i)=>'<div class="fg-piece" id="fg-edit-'+i+'"><div class="fg-line"><div><strong>'+E(p.name)+'</strong><small class="fg-status" id="fg-status-'+i+'">'+(p._guidedPending?'Por confirmar':'Configurada')+'</small></div><button class="btn ghost sm" type="button" onclick="fmGuiEdit('+i+')">'+(fmGuiOpen===i?'Cerrar':'Editar')+'</button></div><div class="fg-value" id="fg-result-'+i+'">'+E(fmGuiResult(p,r))+'</div>'+(fmGuiOpen===i?'<div class="fg-edit"><p class="muted">'+(p._guidedPending?'Revisa esta propuesta y confirma las medidas necesarias.':'Edita cantidad y dimensiones.')+'</p><label>¿Cómo se consume?</label><select onchange="fmGuiMode('+i+',this.value)">'+fmModeOptions(p.mode)+'</select>'+fmGuiField(p,i,'q','¿Cuántas piezas?')+(p.mode==='unidad'?'':fmGuiField(p,i,'a',p.mode==='area'?'Ancho de cada pieza':'¿Cuánto mide cada pieza?'))+(p.mode==='area'?fmGuiField(p,i,'h','Alto de cada pieza'):'')+'<details><summary>Función de la pieza (opcional)</summary>'+fmRoleOptions(p,i)+'</details><div class="fg-line"><button type="button" class="btn" onclick="fmGuiComplete('+i+')">Confirmar pieza</button><button type="button" class="btn ghost sm" onclick="fmGuiRemove('+i+')">Quitar pieza</button></div></div>':'')+'</div>').join('');
+ if(links.length)el.innerHTML+='<details class="fg-extra"><summary>Agregar otro corte del mismo material</summary><label>Material</label><select id="fm-link">'+links.map((l,i)=>'<option value="'+i+'">'+E(l.name)+'</option>').join('')+'</select><button class="btn sm" onclick="fmGuiAddIndex(Number(document.getElementById(\'fm-link\').value))">Agregar pieza</button></details>';
+ el.innerHTML+='<details class="fg-extra"><summary>Reutilizar fórmulas anteriores y respaldos</summary><div id="fm-learn"></div></details><div class="fg-save"><h3>3. Guardar receta</h3><p class="muted" id="fg-pending">'+(missing.length||pending?missing.length+' materiales sin fórmula · '+pending+' piezas por confirmar':'Todas las piezas vinculadas tienen fórmula.')+'</p><div class="fg-line"><button class="btn ghost" onclick="fmPreview(false)">Probar fórmulas</button><button class="btn" onclick="fmPreview(true)">Guardar fórmulas</button></div><div id="fm-result" role="status">'+E(fmGuiMessage)+'</div></div>';
+ fmLearningRender();
+};
+
     gsInitializeDraft();
     applyHeaderToInputs();
     gsSettingsRender();
