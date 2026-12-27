@@ -413,6 +413,93 @@
 #fm-panel .fg-trial,#fm-panel .fg-missing,#fm-panel .fg-save,#fm-panel .fg-piece{border:1px solid var(--border,#d9e1ea);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
 #fm-panel .fg-trial{background:#f2f7fc}#fm-panel .fg-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}#fm-panel .fg-line,#fm-panel .fg-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}#fm-panel .fg-line span,#fm-panel .fg-line>div{flex:1;min-width:0;overflow-wrap:anywhere}#fm-panel .fg-missing .fg-line{padding:10px 0;border-top:1px solid #edf1f5}#fm-panel .fg-heading h3,#fm-panel .fg-save h3{margin:6px 0;font-size:16px}#fm-panel .fg-status{display:block;color:#64748b;margin-top:4px}#fm-panel .fg-value{background:#eff6f2;padding:8px 10px;border-radius:8px;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}#fm-panel .fg-edit{margin-top:12px;border-top:1px solid #d9e1ea;padding-top:10px}#fm-panel .fg-field{margin:12px 0}#fm-panel .fg-field input{margin-top:5px}#fm-panel .fg-sub{margin-top:8px;font-size:12px}#fm-panel .fg-extra{margin:12px 0;padding:12px;border:1px solid #d9e1ea;border-radius:10px;background:#fff}#fm-panel summary{cursor:pointer;font-weight:600}#fm-panel .fg-extra[open] summary{margin-bottom:12px}#fm-panel .fg-piece button,#fm-panel .fg-missing button{flex-shrink:0}#fm-panel #fm-result{margin-top:10px;overflow-wrap:anywhere}#fm-panel .fg-save button{flex:1;min-width:125px}#fm-panel .fg-edit p{font-size:13px}
 </style>
+<style>#gs-cloud-panel{padding:10px 14px}#gs-cloud-panel .gs-cloud-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}#gs-cloud-panel small{display:block;margin-top:6px;color:var(--muted)}#gs-cloud-status{font-size:12px;color:#175c44;font-weight:600}#gs-cloud-login{margin-top:12px}#gs-cloud-login button{margin-top:8px;margin-right:5px}#gs-cloud-warning,.gs-cloud-warning{color:#a14b0e;font-size:13px}</style>
+
+<style>
+#fm-panel .fg-edit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fm-panel .fg-edit-fields .fg-field{margin:4px 0;min-width:0}
+#fm-panel .fg-glass-edit{display:grid;gap:9px}
+#fm-panel .fg-glass-edit input{font-family:monospace;font-size:17px;min-height:40px}
+#fm-panel .fg-shortcuts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#fm-panel .fg-shortcuts button{padding:6px 9px;border:1px solid #ccdae8;background:#f2f7fc;color:#174c76;border-radius:6px;cursor:pointer;font-weight:600}
+#fm-panel .fg-glass-edit label{font-size:13px;color:var(--ink)}
+#fm-panel .fg-glass-edit .fg-field{margin:0}
+#fm-panel .fg-piece{padding:10px;margin:8px 0}
+#fm-panel .fg-missing .fg-line{padding:5px 0}
+#fm-panel .fg-next{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#fm-panel .fg-next button{flex:1}
+.gl-sheet-panel{border:1px solid #d9e1ea;border-radius:10px;padding:12px;margin:12px 0;background:#f7fafc}
+.gl-sheet-panel h3{margin:0 0 8px;font-size:16px}
+.gl-sheet-panel label{display:block;margin-top:8px}
+.gl-sheet-panel label.gl-rotate{display:flex;align-items:center;gap:8px;font-size:13px}.gl-rotate input{width:auto}
+.gl-sheet-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:8px}
+.gl-sheet-box{min-width:0;max-width:350px}
+.gl-sheet{position:relative;overflow:hidden;background:#e9eef3;border:2px solid #60788d;width:100%;max-height:none}
+.gl-pane{position:absolute;box-sizing:border-box;border:1px solid #397a9b;background:#b9e5f2;color:#143c50;display:flex;align-items:center;justify-content:center;font-size:10px;overflow:hidden;text-align:center;line-height:1.1}
+.gl-sheet-panel .gl-stat{font-weight:700;color:#164d70;margin:9px 0 4px}
+.gl-sheet-panel .gl-note{font-size:12px;color:#536477;margin:4px 0}
+.gl-sheet-panel .gl-error{color:#a12619;font-weight:600}
+.gl-plan-toggle{margin:8px 0}
+@media(max-width:600px){#fm-panel .fg-edit-fields{grid-template-columns:1fr}#fm-panel .fg-glass-edit .fg-grid{grid-template-columns:1fr 1fr}.gl-sheet-layout{grid-template-columns:1fr}}
+</style>
+
+<style>
+:root{--sheet-line:#cbd6df;--sheet-head:#eaf0f4;--sheet-blue:#0f4c81}
+body{background:#edf1f4;padding-bottom:65px}
+header{padding:10px 18px;min-height:53px}
+main{max-width:1460px;margin:12px auto;padding:0 12px 26px}
+main .view>.card{border-radius:5px;box-shadow:none}
+.sheet-tabs{position:fixed;bottom:0;left:0;right:0;background:#e9eef3;border-top:1px solid #bccbd9;z-index:400;display:flex;align-items:stretch;justify-content:center;gap:3px;padding:5px 10px max(5px,env(safe-area-inset-bottom));flex-wrap:nowrap;box-shadow:0 -2px 8px #23394c0d}
+.sheet-tabs button{flex:1;max-width:245px;border:1px solid #b7c6d4;border-top:3px solid transparent;border-radius:3px;background:#dce5ed;color:#30475b;font-size:14px;min-height:43px;white-space:nowrap}
+.sheet-tabs button.active{background:#fff;color:#0f4c81;border-top-color:#0f4c81;font-weight:750}
+#tab-catalogo table,#rb-list-container table{border:1px solid var(--sheet-line);border-collapse:collapse}
+#tab-catalogo th,#tab-catalogo td,#rb-list-container th,#rb-list-container td{border:1px solid var(--sheet-line)}
+#tab-catalogo th,#rb-list-container th{background:var(--sheet-head);color:#314b60;text-transform:none;font-size:12px}
+#tab-catalogo tbody tr:nth-child(even),#rb-list-container tbody tr:nth-child(even){background:#f8fafb}
+.sheet-recipe-wrap{overflow-x:auto}
+.sheet-recipe-wrap table{min-width:700px}
+.sheet-recipe-wrap td{vertical-align:middle}
+.sheet-recipe-actions{display:flex;gap:5px;flex-wrap:wrap}
+.gs-sheet-head{display:none}
+.gs-money-cell .gs-auto-btn{border:0;background:transparent;color:#0f4c81;text-decoration:underline;font-size:11px;padding:1px 2px;cursor:pointer;white-space:nowrap}
+.gs-auto-line{display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap}
+.gs-money-cell small{margin:0!important}
+.gs-item-summary .gs-summary-item,.gs-item-summary .gs-summary-qty,.gs-item-summary .gs-summary-dim{font-variant-numeric:tabular-nums}
+.gs-summary-dim small{display:block;color:#0f4c81;font-size:11px}
+.gs-item-prices .gs-price-readout strong{font-size:14px}
+#fm-panel .fg-piece{border-radius:4px;border-color:var(--sheet-line);margin:0 0 -1px}
+#fm-panel .fg-piece .fg-value{background:#f0f4f7;border-radius:3px}
+#fm-panel .fg-trial,#fm-panel .fg-missing,#fm-panel .fg-save{border-radius:4px}
+@media(min-width:920px){
+ #items-cards-container{--q-split:54% 46%;--q-left:13% 10% 51% 26%;--q-right:26% 23% 25% 26%}
+ #items-cards-container .gs-sheet-head{display:grid;grid-template-columns:var(--q-split);background:#e1e9ef;border:1px solid var(--sheet-line);font-weight:700;font-size:12px;color:#2c465a}
+ .gs-sheet-head>div:first-child{display:grid;grid-template-columns:var(--q-left)}
+ .gs-sheet-head>div:last-child{display:grid;grid-template-columns:var(--q-right)}
+ .gs-sheet-head span{padding:9px 6px;border-right:1px solid var(--sheet-line);min-width:0}
+ #items-cards-container .gs-compact{display:grid;grid-template-columns:var(--q-split);border:1px solid var(--sheet-line);border-top:0;border-radius:0;margin:0;background:#fff;overflow:visible}
+ #items-cards-container .gs-compact:nth-child(odd){background:#f9fbfc}
+ #items-cards-container .gs-item-summary{grid-row:1;grid-column:1;display:grid;grid-template-columns:var(--q-left);gap:0;padding:0;border-radius:0;align-items:stretch;background:transparent}
+ #items-cards-container .gs-item-summary>span{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-right:1px solid var(--sheet-line);padding:7px 6px;min-width:0;overflow-wrap:anywhere}
+ #items-cards-container .gs-summary-desc{font-size:12px;line-height:1.4}
+ #items-cards-container .gs-summary-dim{font-size:12px}
+ #items-cards-container .gs-item-prices{grid-row:1;grid-column:2;grid-template-columns:var(--q-right);gap:0;padding:0;border:0;background:transparent;align-items:stretch}
+ #items-cards-container .gs-item-prices>div{padding:6px;border-right:1px solid var(--sheet-line);display:flex;flex-direction:column;justify-content:center;min-width:0}
+ #items-cards-container .gs-item-prices>div:last-child{border-right:none}
+ #items-cards-container .gs-item-prices label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #items-cards-container .gs-item-prices input{border-radius:3px;background:#fff;max-width:none;width:100%;font-size:12px;padding:5px}
+ #items-cards-container .gs-item-prices .gs-price-readout{align-items:flex-end;text-align:right}
+ #items-cards-container .gs-card-error,#items-cards-container .gs-item-detail{grid-column:1/-1}
+ #items-cards-container .gs-item-detail{background:#f3f7fa}
+}
+@media(max-width:919px){
+ .gs-item-summary{grid-template-columns:1fr 1fr;gap:3px}
+ .gs-summary-item{font-weight:700}.gs-summary-qty{text-align:right}
+ .gs-summary-desc{grid-row:2;grid-column:1/-1}.gs-summary-dim{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+ .gs-item-prices{gap:7px}
+}
+@media(max-width:600px){.sheet-recipe-wrap table{min-width:0;display:block}.sheet-recipe-wrap thead{display:none}.sheet-recipe-wrap tbody{display:block}.sheet-recipe-wrap tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:6px;border:1px solid var(--sheet-line)}.sheet-recipe-wrap td{display:block;border:0!important;padding:6px}.sheet-recipe-wrap td:first-child,.sheet-recipe-wrap td:last-child{grid-column:1/-1}.sheet-recipe-wrap td:nth-child(2)::before{content:"Material: ";color:#546779}.sheet-recipe-wrap td:nth-child(3)::before{content:"Secciones: ";color:#546779}.sheet-recipe-wrap td:nth-child(4)::before{content:"Perfiles: ";color:#546779}.sheet-recipe-wrap td:nth-child(5)::before{content:"Accesorios: ";color:#546779}.sheet-recipe-wrap td:nth-child(6)::before{content:"Vidrio: ";color:#546779}body{padding-bottom:75px}main{padding:0 7px 14px}main .view>.card{padding:9px}.sheet-tabs{padding-left:5px;padding-right:5px}.sheet-tabs button{font-size:13px;padding:5px}}
+@media print{body{padding:0}.sheet-tabs{display:none!important}}
+</style>
 </head>
 <body>
   <header>
@@ -420,14 +507,11 @@
       <h1>GLASS SOLUTIONS S. DE R. L.</h1>
       <small>Cotizador • Catálogo y Acabados • Recetas y Minutas (LPS)</small>
     </div>
-    <nav class="no-print">
-      <button type="button" data-tab="cotizador" class="active">1. Cotizador</button>
-      <button type="button" data-tab="catalogo">2. Catálogo y Acabados</button>
-      <button type="button" data-tab="recetas">3. Recetas (Fórmulas y Minutas)</button>
-    </nav>
+
   </header>
 
   <main>
+    <section id="gs-cloud-panel" class="card no-print"></section>
 <!-- 1. COTIZADOR -->
     <section id="tab-cotizador" class="view active">
       <div class="card">
@@ -1044,6 +1128,11 @@
     </section>
 
   </main>
+    <nav class="no-print sheet-tabs" aria-label="Hojas de trabajo">
+      <button type="button" data-tab="cotizador" aria-current="page" class="active">Cotizador</button>
+      <button type="button" data-tab="catalogo">Catálogo</button>
+      <button type="button" data-tab="recetas">Recetas</button>
+    </nav>
 
   <script>
 const VIDRIO_EXTRA = {
@@ -1252,11 +1341,12 @@ const VIDRIO_EXTRA = {
     // Navegación entre pestañas (sin tocar)
     document.querySelectorAll("nav button").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("nav button").forEach(b => {b.classList.remove("active");b.removeAttribute?.("aria-current");});
         document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        btn.classList.add("active");
+        btn.classList.add("active");btn.setAttribute?.("aria-current","page");
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
         document.getElementById("cat-more-menu").style.display = "none";
+        if(typeof window.scrollTo==="function")window.scrollTo(0,0);
       });
     });
 
@@ -2924,33 +3014,12 @@ function escapeHtml(s) {
         container.innerHTML = `<div class="muted" style="padding:14px; text-align:center; border:1px dashed var(--border); border-radius:8px;">No hay recetas base registradas. Pulsa <strong>+ Nueva Receta Base</strong> para crear una.</div>`;
         return;
       }
-      container.innerHTML = list.map(rb => {
-        const pCount = (rb.perfiles || []).length;
-        const aCount = (rb.accesorios || []).length;
-        const ingNames = (rb.ingredientesCompatibles || [])
-          .map(iid => (state.ingredientes || []).find(i => i.id === iid)?.nombre)
-          .filter(Boolean);
-        return `<div class="item-card">
-          <div class="item-card-head">
-            <div>
-              <strong>${escapeHtml(rb.nombre)}</strong>
-              <span class="badge">${escapeHtml(rb.familia)}</span>
-              <span class="badge badge-shared">${escapeHtml(rb.tipoProducto)} · ${rb.secciones} secc.</span>
-            </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button type="button" class="btn ghost sm" onclick='openRecetaBaseForm(${JSON.stringify(rb.id)})'>Editar</button>
-              <button type="button" class="btn sm" onclick='fmGuiFromRecipe(${JSON.stringify(rb.id)})'>Fórmulas</button>
-              <button type="button" class="btn ghost sm" onclick='duplicateRecetaBase(${JSON.stringify(rb.id)})'>Duplicar</button>
-              <button type="button" class="btn danger sm" onclick='deleteRecetaBase(${JSON.stringify(rb.id)})'>Eliminar</button>
-            </div>
-          </div>
-          <div class="muted">
-            Perfiles vinculados: <strong>${pCount}</strong> · Accesorios vinculados: <strong>${aCount}</strong> ·
-            Vidrio: <strong>${rb.vidrioConfig === "no_aplica" ? "No aplica" : "Del catálogo"}</strong>
-            ${ingNames.length ? `<br>Ingredientes compatibles: ${ingNames.map(n => `<span class="badge">${escapeHtml(n)}</span>`).join(" ")}` : ""}
-          </div>
-        </div>`;
-      }).join("");
+      container.innerHTML = '<div class="sheet-recipe-wrap"><table><thead><tr><th>Receta</th><th>Material</th><th>Secciones</th><th>Perfiles</th><th>Accesorios</th><th>Vidrio</th><th>Acciones</th></tr></thead><tbody>'+list.map(rb => {
+        const pCount=(rb.perfiles||[]).length,aCount=(rb.accesorios||[]).length;
+        const ingNames=(rb.ingredientesCompatibles||[]).map(iid=>(state.ingredientes||[]).find(i=>i.id===iid)?.nombre).filter(Boolean);
+        const id=escapeHtml(JSON.stringify(rb.id));
+        return `<tr><td><strong>${escapeHtml(rb.nombre)}</strong>${ingNames.length?`<div class="muted">Complementos: ${ingNames.map(escapeHtml).join(", ")}</div>`:""}</td><td>${escapeHtml(rb.familia)}</td><td>${escapeHtml(rb.secciones)}</td><td>${pCount}</td><td>${aCount}</td><td>${rb.vidrioConfig==="no_aplica"?"No aplica":"Del catálogo"}</td><td><div class="sheet-recipe-actions"><button type="button" class="btn ghost sm" onclick="openRecetaBaseForm(${id})">Editar</button><button type="button" class="btn sm" onclick="fmGuiFromRecipe(${id})">Fórmulas</button><button type="button" class="btn ghost sm" onclick="duplicateRecetaBase(${id})">Duplicar</button><button type="button" class="btn danger sm" onclick="deleteRecetaBase(${id})">Eliminar</button></div></td></tr>`;
+      }).join("")+'</tbody></table></div>';
     }
 
     // ==================== INGREDIENTES ADICIONALES ====================
@@ -3492,7 +3561,10 @@ function escapeHtml(s) {
         batiente: !!it.batiente,
         ingredientesActivos: Array.isArray(it.ingredientesActivos) ? [...it.ingredientesActivos] : [],
         ingredientParams: (it.ingredientParams && typeof it.ingredientParams === "object") ? structuredClone(it.ingredientParams) : {},
-        laborPct: gsNormalizePct(it.laborPct),
+        laborMode: gsLaborMode(it),
+        laborAmount: gsNormalizePct(it.laborAmount),
+        ...(gsLaborMode(it)==="legacy"?{laborPct:gsNormalizePct(it.laborPct)}:{}),
+        profitMode: it.profitMode==="auto"?"auto":"manual",
         profitPct: gsNormalizePct(it.profitPct),
         showVisual: it.showVisual === true
       };
@@ -3596,7 +3668,7 @@ function escapeHtml(s) {
         secciones: 2,
         familia: "PVC",
         acabado: "Blanco",
-        vidrio: "1/4"
+        vidrio: "1/4", laborMode: "auto", profitMode: "auto"
       }));
       saveState();
       renderItems();
@@ -3608,7 +3680,7 @@ function escapeHtml(s) {
       if (!container) return;
       const vidriosCat = state.catalogo.filter(p => p.rubro === "vidrio");
 
-      container.innerHTML = state.items.map((raw, i) => {
+      container.innerHTML = (state.items.length?'<div class="gs-sheet-head"><div><span>Ítem</span><span>Cant.</span><span>Descripción / producto</span><span>Ancho × alto</span></div><div><span>M. obra L/ud.</span><span>Utilidad %</span><span>P. unitario L</span><span>Total L</span></div></div>':"") + state.items.map((raw, i) => {
         const it = normalizeItemConfig(raw);
         state.items[i] = it;
         const rb = (state.recetasBase || []).find(r => r.id === it.recetaBaseId);
@@ -3727,14 +3799,15 @@ function escapeHtml(s) {
         const vOptions = `<option value="">Seleccionar vidrio</option>` + vidriosCat.map(v => `<option value="${escapeHtml(v.id)}" ${it.vidrioCatalogoId === v.id ? "selected" : ""}>${escapeHtml(v.nombreFinal)}</option>`).join("");
 
         return `<div class="item-card gs-compact" id="gs-item-${i}">
-          <button type="button" class="gs-item-summary" aria-expanded="${gsOpenItem===i}" onclick="gsToggleItem(${i})"><span class="gs-summary-top"><strong>${escapeHtml(it.codigo)} · ${escapeHtml(it.cant)} ud.</strong><span>${escapeHtml(it.ancho)} × ${escapeHtml(it.alto)} m</span><span>${gsOpenItem===i?"Cerrar ▴":"Editar ▾"}</span></span><span class="gs-summary-desc">${escapeHtml(autoDesc)}</span></button>
+          <button type="button" class="gs-item-summary" aria-expanded="${gsOpenItem===i}" onclick="gsToggleItem(${i})"><span class="gs-summary-item"><strong>${escapeHtml(it.codigo)}</strong></span><span class="gs-summary-qty">${escapeHtml(it.cant)} ud.</span><span class="gs-summary-desc">${escapeHtml(autoDesc)}</span><span class="gs-summary-dim">${escapeHtml(it.ancho)} × ${escapeHtml(it.alto)} m<small>${gsOpenItem===i?"Cerrar ▴":"Editar ▾"}</small></span></button>
           <div class="gs-item-prices">
-            <div><label for="gs-labor-pct-${i}">Mano de obra %</label><input id="gs-labor-pct-${i}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="%" value="${escapeHtml(it.laborPct)}" onchange="gsSetItemPct(${i},'laborPct',this.value)" /><small id="gs-labor-amount-${i}"></small></div>
-            <div><label for="gs-profit-pct-${i}">Utilidad %</label><input id="gs-profit-pct-${i}" type="number" min="0" max="99.99" step="0.01" inputmode="decimal" placeholder="%" value="${escapeHtml(it.profitPct)}" onchange="gsSetItemPct(${i},'profitPct',this.value)" /><small id="gs-profit-amount-${i}"></small></div>
+            <div class="gs-money-cell"><label for="gs-labor-amount-input-${i}">Mano de obra L / ud.</label><input aria-label="Mano de obra en lempiras por unidad" id="gs-labor-amount-input-${i}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="L 0.00" value="${escapeHtml(gsLaborDisplay(it))}" onchange="gsSetItemLabor(${i},this.value)" /><div class="gs-auto-line"><small id="gs-labor-amount-${i}"></small><button type="button" class="gs-auto-btn" title="Aplicar fórmula de mano de obra de Excel" onclick="gsUseAutoLabor(${i})">Auto</button></div></div>
+            <div class="gs-money-cell"><label for="gs-profit-pct-${i}">Utilidad %</label><input aria-label="Utilidad en porcentaje del precio de venta" id="gs-profit-pct-${i}" type="number" min="0" max="99.99" step="any" inputmode="decimal" placeholder="%" value="${escapeHtml(gsProfitDisplay(it))}" onchange="gsSetItemPct(${i},'profitPct',this.value)" /><div class="gs-auto-line"><small id="gs-profit-amount-${i}"></small><button type="button" class="gs-auto-btn" title="Aplicar fórmula de utilidad de Excel" onclick="gsUseAutoProfit(${i})">Auto</button></div></div>
             <div class="gs-price-readout"><label>Precio unitario</label><strong id="unit-${i}">—</strong><small>LPS sin ISV</small></div>
             <div class="gs-price-readout gs-price-total"><label>Total del ítem</label><strong id="rowtot-${i}">—</strong><small>LPS sin ISV</small></div>
           </div>
           ${gsOpenItem===i ? `<div class="gs-item-detail">
+          ${it.recetaBaseId&&it.vidrioCatalogoId?`<div class="gl-plan-toggle no-print"><button type="button" class="btn ghost sm" onclick="glQuoteToggle(${i})">Ver cortes de vidrio del ítem</button><div class="gl-sheet-panel" id="gl-quote-${i}" hidden></div></div>`:""}
           <div class="item-card-head">
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <input style="width:68px;" value="${escapeHtml(it.codigo)}" onchange="updateItem(${i},'codigo',this.value)" />
@@ -3855,11 +3928,49 @@ function gsMaterialCost(p,m){if(!m||m.precioCompra==null||!Number.isFinite(Numbe
 function gsSettings(){return state.gsCommercial ||= {tax:15,discount:0,terms:'70% anticipo y 30% contra entrega. Cotización válida por 5 días. Entrega 15 días hábiles. Precio incluye instalación.',specs:'',date:gsLocalDate()};}
 function gsSet(k,v){gsSettings()[k]=v;saveState();recalcAll();}
 function gsNormalizePct(v){if(v===null||v===undefined||typeof v==='boolean'||typeof v==='object'||String(v).trim()==='')return '';return String(v);}
-function gsSetItemPct(i,key,v){if(!['laborPct','profitPct'].includes(key)||!state.items[i])return;state.items[i][key]=gsNormalizePct(v);recalcAll();}
+function gsLaborMode(it){
+ if(['auto','manual','legacy'].includes(it.laborMode))return it.laborMode;
+ if(Object.hasOwn(it,'laborAmount'))return 'manual';
+ return gsNormalizePct(it.laborPct)!==''?'legacy':'manual';
+}
+function gsArea(it){const a=Number(it.ancho),h=Number(it.alto);if(!(Number.isFinite(a)&&Number.isFinite(h)&&a>0&&h>0))throw Error('Revisa ancho y alto.');return a*h;}
+function gsExcelLabor(it){
+ if(it.recetaCompuestaId)return null;
+ const r=state.recetasBase.find(x=>x.id===it.recetaBaseId);if(!r)return null;
+ const a=gsArea(it),tipo=String(r.tipoProducto).toLowerCase().trim();
+ // Exactas categorías del Excel histórico; los demás productos requieren precio manual.
+ if(tipo==='ventana corrediza')return a<=0.35+1e-9?0:a>7+1e-9?1000:500;
+ if(tipo==='puerta corrediza')return a>7+1e-9?1200:600;
+ if(tipo==='vidrio fijo')return a>2.4+1e-9?700:500;
+ return null;
+}
+function gsExcelProfit(it){
+ if(it.recetaCompuestaId)throw Error('Define la utilidad de este producto compuesto manualmente.');
+ const a=gsArea(it);
+ if(a<=.2)return 10;
+ if(a<=1)return 10+(a-.2)*10/.8;
+ if(a<=1.2321)return 20+(a-1)*5/.2321;
+ if(a<=1.5)return 25+(a-1.2321)*5/.2679;
+ if(a<=1.9)return 30+(a-1.5)*5/.4;
+ return Math.min(45,35+(a-1.9)*2);
+}
+function gsLaborDisplay(it){try{return gsLaborMode(it)==='auto'?(gsExcelLabor(it)??''):gsNormalizePct(it.laborAmount);}catch{return '';}}
+function gsProfitDisplay(it){try{return it.profitMode==='auto'?Number(gsExcelProfit(it).toFixed(6)):gsNormalizePct(it.profitPct);}catch{return '';}}
+function gsSetItemLabor(i,v){if(!state.items[i])return;const it=state.items[i];it.laborMode='manual';it.laborAmount=gsNormalizePct(v);delete it.laborPct;recalcAll();}
+function gsUseAutoLabor(i){const it=state.items[i];if(!it)return;try{if(gsExcelLabor(it)===null)return alert('No hay una regla de mano de obra aprobada para este producto. Escribe el precio por unidad.');it.laborMode='auto';delete it.laborPct;it.laborAmount='';renderItems();}catch(e){alert(e.message)}}
+function gsUseAutoProfit(i){const it=state.items[i];if(!it)return;try{gsExcelProfit(it);it.profitMode='auto';renderItems();}catch(e){alert(e.message)}}
+function gsSetItemPct(i,key,v){if(key!=='profitPct'||!state.items[i])return;state.items[i].profitMode='manual';state.items[i].profitPct=gsNormalizePct(v);recalcAll();}
+function gsLaborValue(it,materials){
+ const mode=gsLaborMode(it);
+ if(mode==='auto'){const n=gsExcelLabor(it);if(n===null)throw Error('Ingresa la mano de obra en lempiras por unidad (sin fórmula automática).');return n;}
+ if(mode==='legacy'){const pct=gsGetPct(it.laborPct,'mano de obra anterior');const n=gsRoundMoney(materials*pct/100);return n;}
+ return gsGetPct(it.laborAmount,'mano de obra en lempiras por unidad');
+}
+
 function gsRoundMoney(v){return Math.round((v+Number.EPSILON)*100)/100;}
 function gsGetPct(value,label,limit=Infinity){const val=gsNormalizePct(value);if(val==='')throw Error('Ingresa '+label+' de este producto (0 si no aplica).');const n=Number(val);if(!Number.isFinite(n)||n<0||n>=limit)throw Error('Revisa '+label+' de este producto.');return n;}
 function gsOverheadPct(){const v=gsSettings().overhead;if(v===undefined||v===null||String(v).trim()==='')return 0;const n=Number(v);if(!Number.isFinite(n)||n<0||n>=100)throw Error('Gastos operativos: utiliza un porcentaje entre 0 y menos de 100%.');return n;}
-function gsSettingsRender(){let c=gsSettings(),E=escapeHtml;document.getElementById('gs-settings').innerHTML=`<details class="card"><summary>Configuración interna de precios</summary><p>Mano de obra y utilidad se definen en cada producto. La mano de obra se calcula sobre materiales; la utilidad y los gastos operativos sobre el precio de venta antes de ISV y descuento. Consumo proporcional sin optimización de cortes.</p><div class="grid">${[['tax','ISV (%)'],['discount','Descuento comercial (%)'],['overhead','Gastos operativos sobre venta (%) · opcional']].map(([k,n])=>`<div><label>${n}</label><input type="number" min="0" step=".01" value="${E(c[k]??'')}" onchange="gsSet('${k}',this.value)"></div>`).join('')}<div><label>Fecha</label><input type="date" value="${E(c.date)}" readonly></div></div><label>Especificaciones comerciales</label><textarea onchange="gsSet('specs',this.value)">${E(c.specs)}</textarea><label>Datos de pago (opcional, se muestran al cliente)</label><textarea placeholder="Banco, cuenta y titular autorizados" onchange="gsSet('payment',this.value)">${E(c.payment||'')}</textarea><label>Condiciones comerciales</label><textarea onchange="gsSet('terms',this.value)">${E(c.terms)}</textarea></details>`;}
+function gsSettingsRender(){let c=gsSettings(),E=escapeHtml;document.getElementById('gs-settings').innerHTML=`<details class="card"><summary>Configuración interna de precios</summary><p>La mano de obra es un precio en lempiras por unidad. La utilidad y gastos operativos son porcentajes sobre el precio de venta antes de ISV y descuento. Puedes usar Auto por ítem o escribir tus propios valores. Consumo proporcional de materiales.</p><div class="grid">${[['tax','ISV (%)'],['discount','Descuento comercial (%)'],['overhead','Gastos operativos sobre venta (%) · opcional']].map(([k,n])=>`<div><label>${n}</label><input type="number" min="0" step=".01" value="${E(c[k]??'')}" onchange="gsSet('${k}',this.value)"></div>`).join('')}<div><label>Fecha</label><input type="date" value="${E(c.date)}" readonly></div></div><details style="margin:10px 0"><summary>Reglas de precios automáticos (Excel)</summary><p>Ventanas corredizas: hasta 0.35 m² L 0; hasta 7 m² L 500; más de 7 m² L 1,000. Puertas corredizas: hasta 7 m² L 600; más de 7 m² L 1,200. Vidrio fijo: hasta 2.40 m² L 500; mayor L 700. Otros productos y compuestos: precio manual. Utilidad: escala de 10% a 45% según el área del producto simple. Los productos compuestos requieren utilidad manual.</p></details><label>Especificaciones comerciales</label><textarea onchange="gsSet('specs',this.value)">${E(c.specs)}</textarea><label>Datos de pago (opcional, se muestran al cliente)</label><textarea placeholder="Banco, cuenta y titular autorizados" onchange="gsSet('payment',this.value)">${E(c.payment||'')}</textarea><label>Condiciones comerciales</label><textarea onchange="gsSet('terms',this.value)">${E(c.terms)}</textarea></details>`;}
 // Fabricación y costeo: datos del catálogo, sin consumos inventados.
 function fmNoGlass(r){return !!r&&['no_aplica','none'].includes(r.vidrioConfig)}
 function fmModeOptions(mode){return [['lineal','Longitud (m)'],['area','Superficie (m²)'],['unidad','Unidades']].map(([v,n])=>`<option value="${v}" ${v===mode?'selected':''}>${n}</option>`).join('')}
@@ -3892,10 +4003,10 @@ function compQuoteOptions(c,it,i){const E=escapeHtml;let b;try{b=compScaled(c,it
 function gsItem(it){if(!Number.isSafeInteger(Number(it.cant))||Number(it.cant)<=0)throw Error('Revisa cantidad: usa un entero positivo');if(it.refuerzo||it.batiente)throw Error('Revisa los indicadores antiguos de refuerzo y batiente');let materials=0;
  if(it.recetaCompuestaId){let comp=compList().find(x=>x.id===it.recetaCompuestaId);if(!comp)throw Error('La receta compuesta ya no existe');compValidateJoins(comp);const modules=compScaled(comp,it);for(const a of modules){const m=a.m,r=compBase(m),o=compQuoteOption(it,m);if(!o.acabado&&getAcabadosFamilia(r.familia).length)throw Error('Selecciona el acabado de '+r.nombre);const vars=fmVars(a.w,a.h,r.secciones);materials+=gsRowsCost(compRows(m,a.w,a.h),r,o)+gsIngredientsCost(o,r,vars);}}
  else{const r=state.recetasBase.find(x=>x.id===it.recetaBaseId);if(!r)throw Error('Selecciona una receta con fórmulas guardadas');if(Number(it.secciones)!==Number(r.secciones))throw Error('Selecciona una receta con las mismas secciones');const v=fmVars(it.ancho,it.alto,r.secciones);materials=gsRowsCost(fmRecipeRows(r,v.A,v.H),r,it)+gsIngredientsCost(it,r,v)}
- const laborPct=gsGetPct(it.laborPct,'mano de obra %'),profitPct=gsGetPct(it.profitPct,'utilidad %',100),overheadPct=gsOverheadPct();
+ const profitPct=it.profitMode==='auto'?gsExcelProfit(it):gsGetPct(it.profitPct,'utilidad %',100),overheadPct=gsOverheadPct();
  if(profitPct+overheadPct>=100)throw Error('Utilidad % + gastos operativos % debe ser menor que 100%.');
- materials=gsRoundMoney(materials);const labor=gsRoundMoney(materials*laborPct/100),cost=gsRoundMoney(materials+labor),unit=gsRoundMoney(cost/(1-(profitPct+overheadPct)/100)),total=gsRoundMoney(unit*Number(it.cant)),go=gsRoundMoney(unit*overheadPct/100),profit=gsRoundMoney(unit-cost-go);
- if(![materials,labor,cost,unit,total,go,profit].every(Number.isFinite))throw Error('Costo inválido');return {materials,labor,cost,unit,total,go,profit,laborPct,profitPct,overheadPct};}
+ materials=gsRoundMoney(materials);const labor=gsRoundMoney(gsLaborValue(it,materials)),cost=gsRoundMoney(materials+labor),unit=gsRoundMoney(cost/(1-(profitPct+overheadPct)/100)),total=gsRoundMoney(unit*Number(it.cant)),go=gsRoundMoney(unit*overheadPct/100),profit=gsRoundMoney(unit-cost-go);
+ if(![materials,labor,cost,unit,total,go,profit].every(Number.isFinite))throw Error('Costo inválido');return {materials,labor,cost,unit,total,go,profit,laborMode:gsLaborMode(it),profitMode:it.profitMode||'manual',profitPct,overheadPct};}
 
 function gsTotals(){
  const c=gsSettings(),items=state.items.map(it=>{try{return gsItem(it)}catch(e){return {error:e.message}}}),tax=Number(c.tax),discount=Number(c.discount);let overhead=0,settingsError='';
@@ -3906,7 +4017,7 @@ function gsTotals(){
  const direct=gsRoundMoney(items.reduce((a,x,i)=>a+(x.cost||0)*(Number(state.items[i].cant)||0),0)),go=gsRoundMoney(net*overhead/100),profit=gsRoundMoney(net-direct-go);
  return {items,valid,sub,d,iv,total:gsRoundMoney(net+iv),direct,go,profit,contribution:gsRoundMoney(net-direct),settingsError};
 }
-recalcAll=function(){let t=gsTotals(),E=escapeHtml;const put=(id,v)=>{let el=document.getElementById(id);if(el)el.textContent=v};t.items.forEach((x,i)=>{put('unit-'+i,x.error?'Pendiente':x.unit.toFixed(2));put('rowtot-'+i,x.error?'Pendiente':x.total.toFixed(2));put('gs-labor-amount-'+i,x.error?'':('L '+x.labor.toFixed(2)+' / ud.'));put('gs-profit-amount-'+i,x.error?'':('L '+x.profit.toFixed(2)+' / ud.'));let card=document.getElementById('gs-item-'+i);if(card){let status=card.querySelector('.gs-card-error');if(!status){status=document.createElement('div');status.className='gs-card-error';card.insertBefore(status,card.children[1]||null)}status.textContent=x.error||'';status.hidden=!x.error}});for(let [k,v] of [['sub',t.sub],['desc',-t.d],['isv',t.iv],['total',t.total]])put('sum-'+k,t.valid?v.toFixed(2):'Pendiente');let el=document.getElementById('gs-cost-status');if(el)el.innerHTML=t.items.map((x,i)=>`<p>${E(state.items[i].codigo)}: ${x.error?E(x.error):'Materiales L '+x.materials.toFixed(2)+' · Mano de obra ('+x.laborPct+'%) L '+x.labor.toFixed(2)+' · Costo L '+x.cost.toFixed(2)+' · Utilidad ('+x.profitPct+'%) L '+x.profit.toFixed(2)+' / ud. antes de descuento'}</p>`).join('')+(t.settingsError?'<p class="gs-card-error">'+E(t.settingsError)+'</p>':'')+(t.valid?'<p><b>Costos directos:</b> L '+t.direct.toFixed(2)+' · <b>Contribución después de descuento:</b> L '+t.contribution.toFixed(2)+(' · GO L '+t.go.toFixed(2)+' · Utilidad después de descuento L '+t.profit.toFixed(2))+'</p>':'');saveState();};
+recalcAll=function(){let t=gsTotals(),E=escapeHtml;const put=(id,v)=>{let el=document.getElementById(id);if(el)el.textContent=v};t.items.forEach((x,i)=>{put('unit-'+i,x.error?'Pendiente':x.unit.toFixed(2));put('rowtot-'+i,x.error?'Pendiente':x.total.toFixed(2));const it=state.items[i];if(!x.error&&gsLaborMode(it)==='legacy'){it.laborAmount=x.labor.toFixed(2);it.laborMode='manual';delete it.laborPct;}let laborInput=document.getElementById('gs-labor-amount-input-'+i),profitInput=document.getElementById('gs-profit-pct-'+i);if(laborInput)laborInput.value=gsLaborDisplay(it);if(profitInput)profitInput.value=gsProfitDisplay(it);put('gs-labor-amount-'+i,gsLaborMode(it)==='auto'?(gsLaborDisplay(it)===''?'Sin regla':'Automática'):gsLaborMode(it)==='legacy'?'Pendiente de convertir':(!x.error?'Manual':''));put('gs-profit-amount-'+i,(it.profitMode==='auto'?(gsProfitDisplay(it)===''?'Sin regla':'Auto · '):'')+(x.error?'':('L '+x.profit.toFixed(2)+'/ud.')));let card=document.getElementById('gs-item-'+i);if(card){let status=card.querySelector('.gs-card-error');if(!status){status=document.createElement('div');status.className='gs-card-error';card.insertBefore(status,card.children[1]||null)}status.textContent=x.error||'';status.hidden=!x.error}});for(let [k,v] of [['sub',t.sub],['desc',-t.d],['isv',t.iv],['total',t.total]])put('sum-'+k,t.valid?v.toFixed(2):'Pendiente');let el=document.getElementById('gs-cost-status');if(el)el.innerHTML=t.items.map((x,i)=>`<p>${E(state.items[i].codigo)}: ${x.error?E(x.error):'Materiales L '+x.materials.toFixed(2)+' · Mano de obra L '+x.labor.toFixed(2)+' · Costo L '+x.cost.toFixed(2)+' · Utilidad ('+x.profitPct+'%) L '+x.profit.toFixed(2)+' / ud. antes de descuento'}</p>`).join('')+(t.settingsError?'<p class="gs-card-error">'+E(t.settingsError)+'</p>':'')+(t.valid?'<p><b>Costos directos:</b> L '+t.direct.toFixed(2)+' · <b>Contribución después de descuento:</b> L '+t.contribution.toFixed(2)+(' · GO L '+t.go.toFixed(2)+' · Utilidad después de descuento L '+t.profit.toFixed(2))+'</p>':'');saveState();};
 // Cotizaciones comerciales: los borradores son editables; los documentos emitidos son inmutables.
 const GS_HISTORY_KEY=STORAGE_KEY+'_history_v2';
 function gsLocalDate(d=new Date()){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Tegucigalpa',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d); const v=k=>p.find(x=>x.type===k).value;return v('year')+'-'+v('month')+'-'+v('day');}
@@ -4011,6 +4122,7 @@ function fmGuiRefresh(){
  const count=document.getElementById('fg-count');if(count){const links=fmGuiLinks(r);count.textContent=links.filter(l=>fmDraft.rows.some(p=>p.key===l.key&&!p._guidedPending)).length+'/'+links.length+' materiales confirmados';}
  const status=document.getElementById('fg-pending');if(status){const missing=fmGuiMissing(r).length,pending=fmDraft.rows.filter(p=>p._guidedPending).length;status.textContent=missing||pending?missing+' materiales sin fórmula · '+pending+' piezas por confirmar':'Todas las piezas vinculadas tienen fórmula.';}
  const a=document.getElementById('fm-result');if(a)a.textContent='';
+ glTrialRefresh();
 }
 function fmGuiTrial(field,val){if(field==='a')fmGuiA=val;else fmGuiH=val;fmGuiRefresh()}
 function fmGuiAddIndex(index){
@@ -4022,7 +4134,7 @@ function fmGuiAddIndex(index){
 }
 function fmGuiComplete(i){
  const p=fmDraft.rows[i],r=fmGuiRecipe();
- try{fmCalculate([p],fmVars(fmGuiA,fmGuiH,r.secciones));delete p._guidedPending;delete p._guiCustom;fmGuiOpen=-1;fmGuiMessage='';fmRender();}
+ try{if(p.key==='vidrio'&&p.mode!=='area')p.mode='area';fmCalculate([p],fmVars(fmGuiA,fmGuiH,r.secciones));delete p._guidedPending;delete p._guiCustom;fmGuiOpen=-1;fmGuiMessage='';fmRender();}
  catch(e){let el=document.getElementById('fg-result-'+i);if(el)el.textContent=e.message;}
 }
 function fmGuiRemove(i){if(!confirm('¿Quitar esta fórmula? El material seguirá vinculado a la receta.'))return;fmDraft.rows.splice(i,1);fmGuiOpen=-1;fmRender()}
@@ -4054,11 +4166,239 @@ fmRender=function(){
  el.innerHTML+='<div class="fg-trial"><strong>Medidas de prueba</strong><div class="fg-grid"><div><label>Ancho (m)</label><input id="fm-a" type="number" inputmode="decimal" min=".001" step=".01" value="'+E(fmGuiA)+'" oninput="fmGuiTrial(\'a\',this.value)"></div><div><label>Alto (m)</label><input id="fm-h" type="number" inputmode="decimal" min=".001" step=".01" value="'+E(fmGuiH)+'" oninput="fmGuiTrial(\'h\',this.value)"></div></div><small>'+E(r.secciones)+' secciones · cambia las medidas para comprobar las piezas.</small></div>';
  el.innerHTML+='<div class="fg-heading"><h3>2. Define las piezas</h3><span class="badge" id="fg-count">'+configured+'/'+links.length+' materiales confirmados</span></div>';
  if(missing.length)el.innerHTML+='<div class="fg-missing"><strong>Materiales por configurar</strong>'+missing.map(l=>'<div class="fg-line"><span>'+E(l.name)+'</span><button type="button" class="btn sm" onclick="fmGuiAddIndex('+links.findIndex(x=>x.key===l.key)+')">Configurar</button></div>').join('')+'</div>';
- el.innerHTML+=fmDraft.rows.map((p,i)=>'<div class="fg-piece" id="fg-edit-'+i+'"><div class="fg-line"><div><strong>'+E(p.name)+'</strong><small class="fg-status" id="fg-status-'+i+'">'+(p._guidedPending?'Por confirmar':'Configurada')+'</small></div><button class="btn ghost sm" type="button" onclick="fmGuiEdit('+i+')">'+(fmGuiOpen===i?'Cerrar':'Editar')+'</button></div><div class="fg-value" id="fg-result-'+i+'">'+E(fmGuiResult(p,r))+'</div>'+(fmGuiOpen===i?'<div class="fg-edit"><p class="muted">'+(p._guidedPending?'Revisa esta propuesta y confirma las medidas necesarias.':'Edita cantidad y dimensiones.')+'</p><label>¿Cómo se consume?</label><select onchange="fmGuiMode('+i+',this.value)">'+fmModeOptions(p.mode)+'</select>'+fmGuiField(p,i,'q','¿Cuántas piezas?')+(p.mode==='unidad'?'':fmGuiField(p,i,'a',p.mode==='area'?'Ancho de cada pieza':'¿Cuánto mide cada pieza?'))+(p.mode==='area'?fmGuiField(p,i,'h','Alto de cada pieza'):'')+'<details><summary>Función de la pieza (opcional)</summary>'+fmRoleOptions(p,i)+'</details><div class="fg-line"><button type="button" class="btn" onclick="fmGuiComplete('+i+')">Confirmar pieza</button><button type="button" class="btn ghost sm" onclick="fmGuiRemove('+i+')">Quitar pieza</button></div></div>':'')+'</div>').join('');
+ el.innerHTML+=fmDraft.rows.map((p,i)=>'<div class="fg-piece" id="fg-edit-'+i+'"><div class="fg-line"><div><strong>'+E(p.name)+'</strong><small class="fg-status" id="fg-status-'+i+'">'+(p._guidedPending?'Por confirmar':'Configurada')+'</small></div><button class="btn ghost sm" type="button" onclick="fmGuiEdit('+i+')">'+(fmGuiOpen===i?'Cerrar':'Editar')+'</button></div><div class="fg-value" id="fg-result-'+i+'">'+E(fmGuiResult(p,r))+'</div>'+(fmGuiOpen===i?'<div class="fg-edit"><p class="muted">'+(p._guidedPending?'Revisa esta propuesta y confirma las medidas necesarias.':'Edita cantidad y dimensiones.')+'</p>'+(p.key==='vidrio'?'<p class="muted">Cada vidrio se calcula como una pieza rectangular, en metros.</p>':'<label>¿Cómo se consume?</label><select onchange="fmGuiMode('+i+',this.value)">'+fmModeOptions(p.mode)+'</select>')+(p.key==='vidrio'?'<div class="fg-glass-edit">'+glFormulaField(p,i,'q','Cantidad de vidrios')+'<div class="fg-grid">'+glFormulaField(p,i,'a','Ancho de cada vidrio')+glFormulaField(p,i,'h','Alto de cada vidrio')+'</div><button type="button" class="btn ghost sm" onclick="fmGuiAddIndex('+links.findIndex(l=>l.key==='vidrio')+')">+ Otro tamaño de vidrio</button></div>':'<div class="fg-edit-fields">'+fmGuiField(p,i,'q','¿Cuántas piezas?')+(p.mode==='unidad'?'':fmGuiField(p,i,'a',p.mode==='area'?'Ancho de cada pieza':'¿Cuánto mide cada pieza?'))+(p.mode==='area'?fmGuiField(p,i,'h','Alto de cada pieza'):'')+'</div>')+'<details><summary>Función de la pieza (opcional)</summary>'+fmRoleOptions(p,i)+'</details><div class="fg-line"><button type="button" class="btn" onclick="fmGuiComplete('+i+')">Confirmar pieza</button><button type="button" class="btn secondary sm" onclick="fmGuiCompleteNext('+i+')">Confirmar y seguir</button><button type="button" class="btn ghost sm" onclick="fmGuiRemove('+i+')">Quitar pieza</button></div>'+(p.key==='vidrio'?glTrialMarkup():'')+'</div>':'')+'</div>').join('');
+ if(fmDraft.rows.some(p=>p.key==='vidrio')&&fmDraft.rows[fmGuiOpen]?.key!=='vidrio')el.innerHTML+='<details class="fg-extra"><summary>Ver distribución de vidrio en láminas</summary>'+glTrialMarkup()+'</details>';
  if(links.length)el.innerHTML+='<details class="fg-extra"><summary>Agregar otro corte del mismo material</summary><label>Material</label><select id="fm-link">'+links.map((l,i)=>'<option value="'+i+'">'+E(l.name)+'</option>').join('')+'</select><button class="btn sm" onclick="fmGuiAddIndex(Number(document.getElementById(\'fm-link\').value))">Agregar pieza</button></details>';
  el.innerHTML+='<details class="fg-extra"><summary>Reutilizar fórmulas anteriores y respaldos</summary><div id="fm-learn"></div></details><div class="fg-save"><h3>3. Guardar receta</h3><p class="muted" id="fg-pending">'+(missing.length||pending?missing.length+' materiales sin fórmula · '+pending+' piezas por confirmar':'Todas las piezas vinculadas tienen fórmula.')+'</p><div class="fg-line"><button class="btn ghost" onclick="fmPreview(false)">Probar fórmulas</button><button class="btn" onclick="fmPreview(true)">Guardar fórmulas</button></div><div id="fm-result" role="status">'+E(fmGuiMessage)+'</div></div>';
- fmLearningRender();
+ fmLearningRender();glTrialRefresh();
 };
+
+
+// Despiece de vidrio: la cantidad y dimensiones provienen del motor; no altera el costo aprobado.
+let glTrialId='',glTrialRotate=true;
+function glPack(rows,W,H,rotate=true,multiplier=1){
+ W=Number(W);H=Number(H);const eps=1e-9;
+ if(!(Number.isFinite(W)&&Number.isFinite(H)&&W>0&&H>0))throw Error('Revisa las dimensiones de la lámina.');
+ if(!Number.isSafeInteger(multiplier)||multiplier<1)throw Error('Cantidad de productos inválida.');
+ const pieces=[];
+ for(const [i,r] of rows.entries()){
+  if(r.mode!=='area'||!Number.isSafeInteger(r.qv)||r.qv<0||!(r.av>0&&r.hv>0))throw Error('Define el vidrio como piezas con ancho y alto.');
+  if(!r.qv)continue;
+  if(!((r.av<=W+eps&&r.hv<=H+eps)||(rotate&&r.hv<=W+eps&&r.av<=H+eps)))throw Error('La pieza '+(i+1)+' ('+r.av.toFixed(3)+' × '+r.hv.toFixed(3)+' m) no cabe en esta lámina.');
+  if(pieces.length+r.qv*multiplier>150)throw Error('Más de 150 piezas: divide el lote para revisar el despiece.');
+  for(let j=0;j<r.qv*multiplier;j++)pieces.push({w:r.av,h:r.hv,num:pieces.length+1});
+ }
+ if(!pieces.length)throw Error('Agrega al menos una pieza de vidrio.');
+ function pack(order,flip){
+  const sheets=[];
+  for(const p of order){
+   let best=null;
+   function consider(sheet,si){
+    sheet.free.forEach((f,fi)=>{
+     for(const [w,h,rot] of [[p.w,p.h,false],...(rotate&&p.w!==p.h?[[p.h,p.w,true]]:[])]){
+      if(w>f.w+eps||h>f.h+eps)continue;
+      const score=[f.w*f.h-w*h,Math.min(f.w-w,f.h-h),si,rot?1:0];
+      if(!best||score.some((v,k)=>v<best.score[k]-eps&&score.slice(0,k).every((z,j)=>Math.abs(z-best.score[j])<=eps)))best={si,fi,w,h,rot,score};
+     }
+    });
+   }
+   sheets.forEach(consider);
+   if(!best){sheets.push({free:[{x:0,y:0,w:W,h:H}],pieces:[]});consider(sheets.at(-1),sheets.length-1);}
+   if(!best)throw Error('No se pudo ubicar una pieza.');
+   const {si,fi,w,h,rot}=best,sh=sheets[si],f=sh.free.splice(fi,1)[0];
+   sh.pieces.push({...p,x:f.x,y:f.y,w,h,rot,origW:p.w,origH:p.h});
+   const rectangles=flip?[{x:f.x+w,y:f.y,w:f.w-w,h:f.h},{x:f.x,y:f.y+h,w,h:f.h-h}]:[{x:f.x+w,y:f.y,w:f.w-w,h},{x:f.x,y:f.y+h,w:f.w,h:f.h-h}];
+   sh.free.push(...rectangles.filter(z=>z.w>eps&&z.h>eps));
+  }
+  return sheets;
+ }
+ const orders=[pieces.slice().sort((a,b)=>b.w*b.h-a.w*a.h),pieces.slice().sort((a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h))];
+ const candidates=orders.flatMap(order=>[pack(order,false),pack(order,true)]);
+ candidates.sort((a,b)=>a.length-b.length);
+ const sheets=candidates[0],area=pieces.reduce((sum,p)=>sum+p.w*p.h,0);
+ return {sheets,area,count:pieces.length,W,H,usage:100*area/(W*H*sheets.length)};
+}
+function glPlanMarkup(plan){
+ const E=escapeHtml,fmt=n=>Number(n.toFixed(3)).toString(),pct=n=>Math.max(0,Math.min(100,n));
+ return '<p class="gl-stat">'+plan.count+' '+(plan.count===1?'pieza':'piezas')+' · '+plan.sheets.length+' '+(plan.sheets.length===1?'lámina':'láminas')+' en esta distribución</p><p class="gl-note">'+fmt(plan.area)+' m² de vidrio · '+plan.usage.toFixed(1)+'% de aprovechamiento. Azul: piezas. Gris: sobrante.</p><div class="gl-sheet-layout">'+plan.sheets.map((sh,i)=>'<div class="gl-sheet-box"><strong>Lámina '+(i+1)+'</strong><div class="gl-note">'+fmt(plan.W)+' × '+fmt(plan.H)+' m</div><div class="gl-sheet" style="aspect-ratio:'+plan.W+'/'+plan.H+'">'+sh.pieces.map(p=>'<div class="gl-pane" title="'+E('Pieza '+p.num+': '+fmt(p.origW)+' × '+fmt(p.origH)+' m'+(p.rot?' (girada)':''))+'" style="left:'+pct(100*p.x/plan.W)+'%;top:'+pct(100*p.y/plan.H)+'%;width:'+pct(100*p.w/plan.W)+'%;height:'+pct(100*p.h/plan.H)+'%">#'+p.num+(p.rot?' ↻':'')+'</div>').join('')+'</div><div class="gl-note">'+sh.pieces.map(p=>'#'+p.num+' '+fmt(p.origW)+' × '+fmt(p.origH)+' m'+(p.rot?' (girada)':'')).join(' · ')+'</div></div>').join('')+'</div><p class="gl-note">Distribución sugerida, sin margen de corte. No garantiza el mínimo de láminas. El costo sigue calculándose por el consumo de vidrio, no por láminas completas.</p>';
+}
+function glTrialCatalog(){return state.catalogo.filter(x=>x.rubro==='vidrio'&&x.presentacion==='lamina'&&Number(x.ancho)>0&&Number(x.alto)>0);}
+function glTrialChange(id){glTrialId=id;glTrialRefresh()}
+function glTrialRotation(checked){glTrialRotate=checked;glTrialRefresh()}
+function glTrialMarkup(){
+ const E=escapeHtml,glasses=glTrialCatalog();if(!glasses.some(x=>x.id===glTrialId))glTrialId='';
+ return '<section class="gl-sheet-panel"><h3>Cómo caben los vidrios en una lámina</h3>'+(glasses.length?'<label for="gl-trial-sheet">Lámina de prueba del catálogo</label><select id="gl-trial-sheet" onchange="glTrialChange(this.value)"><option value="">Elegir lámina</option>'+glasses.map(x=>'<option value="'+E(x.id)+'" '+(x.id===glTrialId?'selected':'')+'>'+E(x.nombreFinal)+' · '+E(x.ancho)+' × '+E(x.alto)+' m</option>').join('')+'</select><label class="gl-rotate"><input type="checkbox" '+(glTrialRotate?'checked':'')+' onchange="glTrialRotation(this.checked)"> Permitir girar las piezas 90°</label><div id="gl-trial-result" aria-live="polite"></div>':'<p class="gl-note">Agrega una lámina al catálogo de vidrio para comprobar el despiece.</p>')+'</section>';
+}
+function glTrialRefresh(){
+ const el=document.getElementById('gl-trial-result');if(!el)return;
+ const m=glTrialCatalog().find(x=>x.id===glTrialId),r=fmGuiRecipe();
+ if(!m||!r){el.textContent='Elige una lámina para ver la distribución.';return;}
+ try{el.innerHTML=glPlanMarkup(glPack(fmCalculate(fmDraft.rows.filter(p=>p.key==='vidrio'),fmVars(fmGuiA,fmGuiH,r.secciones)),m.ancho,m.alto,glTrialRotate));}
+ catch(e){el.innerHTML='<p class="gl-error">'+escapeHtml(e.message)+'</p>';}
+}
+function glQuick(i,field,value){const el=document.getElementById('gl-input-'+i+'-'+field);if(el)el.value=value;fmGuiChanged(i,field,value)}
+function glFormulaField(p,i,field,label){
+ const E=escapeHtml,q=field==='q',base=field==='h'?'H':'A';
+ const buttons=q?[['1','1'],['2','2'],['3','3'],['S','Por sección']]:[[base,field==='h'?'Alto':'Ancho'],[base+'/2','Mitad (/2)'],[base+'/3','Tercios (/3)'],[base+'/4','Cuartos (/4)'],...(field==='a'?[[base+'/S','Por sección']]:[])];
+ return '<div class="fg-field"><label for="gl-input-'+i+'-'+field+'">'+E(label)+'</label><input id="gl-input-'+i+'-'+field+'" value="'+E(p[field])+'" oninput="fmGuiChanged('+i+',\''+field+'\',this.value)" autocomplete="off" spellcheck="false"><div class="fg-shortcuts">'+buttons.map(([v,n])=>'<button type="button" onclick="glQuick('+i+',\''+field+'\',\''+v+'\')">'+E(n)+'</button>').join('')+'</div>'+(!q?'<small class="muted">Puedes escribir '+base+'/2-0.01 (reduce 10 mm).</small>':'')+'</div>';
+}
+function glQuoteToggle(i){
+ const el=document.getElementById('gl-quote-'+i);if(!el)return;
+ if(!el.hidden){el.hidden=true;return;}el.hidden=false;
+ const it=state.items[i],r=state.recetasBase.find(x=>x.id===it.recetaBaseId),m=state.catalogo.find(x=>x.id===it.vidrioCatalogoId&&x.rubro==='vidrio');
+ try{if(!r||!m)throw Error('Selecciona una receta y una lámina de vidrio.');const rows=fmRecipeRows(r,it.ancho,it.alto).filter(p=>p.key==='vidrio');
+ el.innerHTML='<label class="gl-rotate"><input type="checkbox" checked onchange="glQuoteDraw('+i+',this.checked)"> Permitir girar las piezas 90°</label><div id="gl-quote-result-'+i+'"></div>';glQuoteDraw(i,true);
+ }catch(e){el.textContent=e.message;}
+}
+function glQuoteDraw(i,rotate){
+ const el=document.getElementById('gl-quote-result-'+i),it=state.items[i],r=state.recetasBase.find(x=>x.id===it.recetaBaseId),m=state.catalogo.find(x=>x.id===it.vidrioCatalogoId&&x.rubro==='vidrio');
+ if(!el)return;
+ try{el.innerHTML=glPlanMarkup(glPack(fmRecipeRows(r,it.ancho,it.alto).filter(p=>p.key==='vidrio'),m.ancho,m.alto,rotate,Number(it.cant)));}
+ catch(e){el.innerHTML='<p class="gl-error">'+escapeHtml(e.message)+'</p>';}
+}
+function fmGuiCompleteNext(i){
+ const p=fmDraft.rows[i];fmGuiComplete(i);if(p._guidedPending)return;
+ const r=fmGuiRecipe(),pending=fmDraft.rows.findIndex(x=>x._guidedPending),next=fmGuiMissing(r)[0];
+ if(pending>=0){fmGuiOpen=pending;fmRender();document.getElementById('fg-edit-'+pending)?.scrollIntoView?.({block:'nearest'});}
+ else if(next)fmGuiAddIndex(fmGuiLinks(r).findIndex(x=>x.key===next.key));
+ else document.querySelector('#fm-panel .fg-save')?.scrollIntoView?.({block:'nearest'});
+}
+
+// Supabase: solo clave publicable; cuenta existente de administrador de Mesa de Corte.
+const GS_SB_URL="https://xldtahdsvsyabvquplvi.supabase.co", GS_SB_KEY="sb_publishable_Y5a6dv9SSHmG5HyY66LzJA_8mInUaki";
+const GS_CLOUD_META=STORAGE_KEY+'_supabase_meta_v1';
+const GS_CLOUD_AUTH=STORAGE_KEY+'_supabase_session_v1';
+const gsCloudRuntime=typeof window.fetch==='function'&&typeof sessionStorage!=='undefined';
+let gsCloudSession=null,gsCloudReady=false,gsCloudConflict=false,gsCloudBusy=false,gsCloudTimer=null,gsCloudInFlight=null,gsCloudApplying=false,gsCloudVersion=0,gsCloudAuthBusy=false,gsCloudStatus='Sin conectar';
+const gsLocalSave=saveState,gsLocalEmit=gsEmit,gsLocalSaveQuote=gsSaveQuote,gsLocalVoid=gsVoidQuote,gsLocalImport=gsImportBackup;
+let gsCloudTabMeta=null,gsCloudExternal=false,gsCloudRawState=null,gsCloudStarted=false;try{gsCloudTabMeta=JSON.parse(localStorage.getItem(GS_CLOUD_META)||'null')}catch{}
+function gsCloudReadMeta(){return gsCloudTabMeta;}
+function gsCloudLock(on){if(!gsCloudRuntime)return;document.querySelectorAll('main .view, #gs-preview, .sheet-tabs').forEach(el=>{el.inert=!!on;});}
+function gsCloudOtherTab(){gsCloudExternal=true;gsCloudReady=false;gsCloudConflict=true;clearTimeout(gsCloudTimer);gsCloudSetStatus('Otra pestaña cambió los datos. Recarga esta página.');gsCloudLock(true);gsCloudRender();}
+function gsCloudBackupMemory(){const b={format:'glass-solutions-completo-2',created:new Date().toISOString(),data:structuredClone(state),history:structuredClone(state.quoteHistory||gsHistoryList())};b.data.quoteHistory=b.history;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}));a.download='cotizador-respaldo-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function gsCloudSetStatus(s){gsCloudStatus=s;const e=document.getElementById('gs-cloud-status');if(e)e.textContent=s;}
+function gsCloudRender(){
+ const e=document.getElementById('gs-cloud-panel');if(!e)return;
+ const E=escapeHtml;
+ if(gsCloudExternal){e.innerHTML='<strong>Otra pestaña está trabajando con estos datos.</strong><p class="gs-cloud-warning">Esta pestaña queda en pausa para proteger el catálogo y los folios. Si hay cambios pendientes, descarga una copia y vuelve a abrir.</p><button class="btn ghost sm" onclick="gsCloudBackupMemory()">Guardar copia local</button> <button class="btn sm" onclick="location.reload()">Recargar</button>';return;}
+ e.innerHTML='<div class="gs-cloud-line"><strong>Guardado en la nube</strong><span id="gs-cloud-status" role="status">'+E(gsCloudStatus)+'</span></div>'+
+ (gsCloudSession?'<div class="gs-cloud-line"><button type="button" class="btn ghost sm" onclick="gsCloudSyncNow()">Sincronizar</button><button type="button" class="btn ghost sm" onclick="gsCloudPull(true)">Cargar nube</button><button type="button" class="btn ghost sm" onclick="gsCloudLogout()">Cerrar sesión</button></div>':
+ '<button type="button" class="btn sm" onclick="gsCloudShowLogin()">Conectar cuenta</button><small>Los cambios se conservan en este dispositivo. Inicia sesión para sincronizar y emitir folios.</small>')+
+ (gsCloudConflict?'<p class="gs-cloud-warning">Hay diferencias entre dispositivos. No se sobrescribió nada. Guarda una copia local y carga la nube para continuar.</p><button type="button" class="btn ghost sm" onclick="gsExportBackup()">Guardar copia local</button>':'')+
+ '<div id="gs-cloud-login" hidden><form onsubmit="event.preventDefault();gsCloudLogin()"><label>Correo de tu cuenta de Mesa de Corte</label><input id="gs-cloud-email" type="email" autocomplete="username" required><label>Contraseña</label><input id="gs-cloud-password" type="password" autocomplete="current-password" required><button class="btn" type="submit">Iniciar sesión</button><button class="btn ghost" type="button" onclick="document.getElementById(\'gs-cloud-login\').hidden=true">Cancelar</button></form></div>';
+}
+function gsCloudShowLogin(){let e=document.getElementById('gs-cloud-login');if(e)e.hidden=false}
+function gsCloudCanonical(x){return x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(gsCloudCanonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+gsCloudCanonical(x[k])).join(',')+'}'}
+function gsCloudHash(x){let s=gsCloudCanonical(JSON.parse(JSON.stringify(x))),a=2166136261,b=5381;for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return s.length+':'+(a>>>0).toString(16)+':'+(b>>>0).toString(16)}
+function gsCloudPayload(){let data=structuredClone(state);delete data.quoteHistory;let history=structuredClone(gsHistoryList()),changed=false;for(let q of history){if(!q.header)throw Error('Historial local inválido.');if(!q.header.quoteId){q.header.quoteId=gsId();changed=true;}}if(changed){localStorage.setItem(GS_HISTORY_KEY,JSON.stringify(history));state.quoteHistory=structuredClone(history);}return {datos:data,historial:history};}
+function gsCloudMeaningful(p){return p.datos.catalogo?.length||p.datos.recetasBase?.length||p.datos.ingredientes?.length||p.datos.recetasCompuestas?.length||p.datos.items?.length||p.historial.length||p.datos.header?.cliente;}
+function gsCloudMark(p,version){gsCloudVersion=Number(version);gsCloudTabMeta={version:gsCloudVersion,hash:gsCloudHash(p)};try{localStorage.setItem(GS_CLOUD_META,JSON.stringify(gsCloudTabMeta));}catch(e){gsCloudSetStatus('Guardado en nube; no se pudo guardar la referencia local.');}}
+function gsCloudRowPayload(row){if(!row||!row.datos||!Array.isArray(row.historial)||!Array.isArray(row.datos.catalogo)||!Array.isArray(row.datos.recetasBase)||!Array.isArray(row.datos.items))throw Error('Datos de nube incompletos.');const p={datos:row.datos,historial:row.historial};gsValidateFullBackup({format:'glass-solutions-completo-2',data:p.datos,history:p.historial});return p;}
+async function gsCloudFetch(path,{method='GET',body,token,prefer}={}){
+ const headers={apikey:GS_SB_KEY,'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;if(prefer)headers.Prefer=prefer;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{const res=await fetch(GS_SB_URL+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});let data=null;try{data=await res.json()}catch{}if(!res.ok){let err=Error(res.status===401?'La sesión no está vigente.':res.status===403?'Cuenta sin autorización en el cotizador.':res.status===409?'Hay una versión más reciente en la nube.':(data?.message||data?.msg||'Error de conexión ('+res.status+')'));err.status=res.status;throw err;}return data;}finally{clearTimeout(timer);}
+}
+function gsCloudSessionSet(s){gsCloudSession={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600)};sessionStorage.setItem(GS_CLOUD_AUTH,JSON.stringify(gsCloudSession));}
+async function gsCloudToken(){if(!gsCloudSession)throw Error('Inicia sesión.');if(gsCloudSession.expires_at>Math.floor(Date.now()/1000)+60)return gsCloudSession.access_token;try{let s=await gsCloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:gsCloudSession.refresh_token}});gsCloudSessionSet(s);return gsCloudSession.access_token;}catch(e){if(e.status===400||e.status===401){gsCloudSession=null;gsCloudReady=false;sessionStorage.removeItem(GS_CLOUD_AUTH);gsCloudRender();}throw e;}}
+async function gsCloudGet(){let token=await gsCloudToken();let m=await gsCloudFetch('/rest/v1/cotizador_miembros?select=usuario_id',{token});if(!Array.isArray(m)||m.length!==1)throw Error('Esta cuenta no tiene permiso para el cotizador.');let rows=await gsCloudFetch('/rest/v1/cotizador_estado?select=id,datos,historial,version,actualizado_en&id=eq.true',{token});if(!Array.isArray(rows))throw Error('Respuesta inesperada de la nube.');return rows[0]||null;}
+async function gsCloudCommit(p,expected){
+ p=JSON.parse(JSON.stringify(p));gsValidateFullBackup({format:'glass-solutions-completo-2',data:p.datos,history:p.historial});
+ const token=await gsCloudToken();let rows;
+ try{rows=await gsCloudFetch('/rest/v1/cotizador_estado?'+(expected?'id=eq.true&version=eq.'+expected+'&':'')+'select=version,actualizado_en',{method:expected?'PATCH':'POST',body:{...p,version:expected+1,...(expected?{}:{id:true})},token,prefer:'return=representation'});}
+ catch(e){ // Si la red falló después del commit, comprobar el resultado antes de reintentar.
+  try{const remote=await gsCloudGet();if(remote&&gsCloudHash(gsCloudRowPayload(remote))===gsCloudHash(p)){gsCloudMark(p,remote.version);return remote.version;}}catch{}
+  if(e.status===409){gsCloudConflict=true;gsCloudReady=false;gsCloudSetStatus('Conflicto · datos locales conservados');gsCloudRender();}throw e;
+ }
+ if(!Array.isArray(rows)||rows.length!==1){gsCloudReady=false;gsCloudConflict=true;gsCloudSetStatus('Otra sesión guardó cambios.');gsCloudRender();throw Error('Conflicto de versión. No se sobrescribió la nube.');}
+ gsCloudMark(p,rows[0].version);return rows[0].version;
+}
+function gsCloudApply(p,version){
+ if(gsCloudExternal)throw Error('Otra pestaña cambió los datos. Recarga.');
+ gsValidateFullBackup({format:'glass-solutions-completo-2',data:p.datos,history:p.historial});
+ gsCloudApplying=true;
+ try{
+  let before=localStorage.getItem(STORAGE_KEY),oldHistory=localStorage.getItem(GS_HISTORY_KEY);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(p.datos));localStorage.setItem(GS_HISTORY_KEY,JSON.stringify(p.historial));}
+  catch(e){if(before===null)localStorage.removeItem(STORAGE_KEY);else localStorage.setItem(STORAGE_KEY,before);if(oldHistory===null)localStorage.removeItem(GS_HISTORY_KEY);else localStorage.setItem(GS_HISTORY_KEY,oldHistory);throw Error('La nube guardó los datos, pero este dispositivo no tiene espacio para actualizar la copia.');}
+  gsLoadFailure='';state=loadState();state.quoteHistory=structuredClone(p.historial);fmDraft=null;fmGuiOpen=-1;gsOpenItem=-1;pendingPriceEdits=Object.create(null);invalidPriceEdits=Object.create(null);
+  applyHeaderToInputs();gsSettingsRender();renderCatalogo();renderRecetas();renderRecetaSelect();renderItems();gsDraftStatus();
+  gsCloudMark(gsCloudPayload(),version);
+ }finally{gsCloudRawState=localStorage.getItem(STORAGE_KEY);gsCloudApplying=false;}
+}
+async function gsCloudConnect(){
+ if(gsCloudExternal)throw Error('Otra pestaña cambió los datos. Recarga.');if(gsLoadFailure)throw Error('Primero recupera los datos locales dañados.');
+ gsCloudReady=false;gsCloudConflict=false;gsCloudSetStatus('Comprobando nube…');
+ const remote=await gsCloudGet(),p=gsCloudPayload(),meta=gsCloudReadMeta(),hash=gsCloudHash(p);
+ if(!remote){await gsCloudCommit(p,0);gsCloudReady=true;gsCloudSetStatus('Sincronizado');}
+ else{
+  const rp=gsCloudRowPayload(remote),rh=gsCloudHash(rp);gsCloudVersion=Number(remote.version);
+  if(hash===rh){gsCloudMark(p,remote.version);gsCloudReady=true;gsCloudSetStatus('Sincronizado');}
+  else if(meta?.version===gsCloudVersion&&meta.hash!==hash){gsCloudReady=true;await gsCloudFlush();}
+  else if((meta&&meta.hash===hash)||(!meta&&!gsCloudMeaningful(p))){gsCloudApply(rp,remote.version);gsCloudReady=true;gsCloudSetStatus('Sincronizado');}
+  else {gsCloudConflict=true;gsCloudSetStatus('Conflicto · copia local conservada');}
+ }
+ gsCloudRender();
+}
+async function gsCloudLogin(){if(gsCloudAuthBusy)return;let email=document.getElementById('gs-cloud-email').value.trim(),password=document.getElementById('gs-cloud-password').value;if(!email||!password)return;gsCloudAuthBusy=true;gsCloudLock(true);gsCloudSetStatus('Iniciando sesión…');try{let s=await gsCloudFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});gsCloudSessionSet(s);document.getElementById('gs-cloud-password').value='';await gsCloudConnect();}catch(e){gsCloudSetStatus(e.message||'No se pudo conectar');if(!gsCloudReady&&!gsCloudConflict){gsCloudSession=null;sessionStorage.removeItem(GS_CLOUD_AUTH);gsCloudRender();gsCloudShowLogin();}}finally{gsCloudAuthBusy=false;gsCloudLock(gsCloudExternal);}}
+function gsCloudSchedule(){if(!gsCloudRuntime||gsCloudApplying||!gsCloudReady||gsCloudConflict||gsCloudBusy)return;clearTimeout(gsCloudTimer);gsCloudSetStatus('Cambios pendientes de sincronizar');gsCloudTimer=setTimeout(()=>gsCloudFlush().catch(()=>{}),850);}
+saveState=function(){if(gsCloudRuntime&&gsCloudStarted&&!gsCloudApplying&&(gsCloudExternal||localStorage.getItem(STORAGE_KEY)!==gsCloudRawState)){gsCloudOtherTab();return false;}const result=gsLocalSave();gsCloudRawState=localStorage.getItem(STORAGE_KEY);if(result&&!gsCloudApplying&&gsCloudReady){let m=gsCloudReadMeta();try{if(m?.hash!==gsCloudHash(gsCloudPayload()))gsCloudSchedule();}catch{}}return result;};
+async function gsCloudFlush(){
+ if(!gsCloudReady||gsCloudConflict||gsCloudExternal||!gsCloudSession)throw Error('Conecta la cuenta o resuelve el conflicto.');
+ if(gsCloudInFlight){await gsCloudInFlight;return gsCloudFlush();}
+ clearTimeout(gsCloudTimer);const p=gsCloudPayload(),meta=gsCloudReadMeta();
+ if(meta?.hash===gsCloudHash(p)&&meta.version===gsCloudVersion){gsCloudSetStatus('Sincronizado');return;}
+ gsCloudSetStatus('Guardando en nube…');
+ const task=gsCloudCommit(p,gsCloudVersion);gsCloudInFlight=task;
+ try{await task;gsCloudSetStatus('Sincronizado');}
+ catch(e){gsCloudSetStatus(gsCloudConflict?'Conflicto · copia local conservada':'Sin sincronizar · cambios guardados en este dispositivo');throw e;}
+ finally{gsCloudInFlight=null;}
+ if(!gsCloudBusy&&gsCloudHash(gsCloudPayload())!==gsCloudReadMeta()?.hash)gsCloudSchedule();
+}
+async function gsCloudSyncNow(){if(gsCloudBusy||gsCloudAuthBusy||gsCloudExternal)return;gsCloudBusy=true;gsCloudLock(true);try{if(!gsCloudReady){await gsCloudConnect();return;}await gsCloudFlush();const r=await gsCloudGet();if(r&&Number(r.version)!==gsCloudVersion){const p=gsCloudPayload(),meta=gsCloudReadMeta();if(meta?.hash===gsCloudHash(p)){gsCloudApply(gsCloudRowPayload(r),r.version);gsCloudSetStatus('Sincronizado');}else{gsCloudConflict=true;gsCloudReady=false;gsCloudSetStatus('Conflicto · copia local conservada');gsCloudRender();}}}catch(e){gsCloudSetStatus(e.message);}finally{gsCloudBusy=false;gsCloudLock(gsCloudExternal);}}
+async function gsCloudPull(manual){if(gsCloudBusy||gsCloudAuthBusy||gsCloudExternal)return;if(manual&&!confirm('¿Cargar la versión de la nube? Antes se descargará un respaldo de este dispositivo para proteger cualquier cambio local.'))return;gsCloudBusy=true;gsCloudLock(true);try{if(gsCloudInFlight)await gsCloudInFlight.catch(()=>{});const r=await gsCloudGet();if(!r)throw Error('Aún no existen datos en la nube. Usa Sincronizar.');if(manual)gsExportBackup();gsCloudApply(gsCloudRowPayload(r),r.version);gsCloudReady=true;gsCloudConflict=false;gsCloudSetStatus('Sincronizado');gsCloudRender();}catch(e){gsCloudSetStatus(e.message);}finally{gsCloudBusy=false;gsCloudLock(gsCloudExternal);}}
+async function gsCloudLogout(){if(gsCloudBusy)return;if(gsCloudReady&&!gsCloudConflict){try{await gsCloudFlush()}catch{if(!confirm('Hay cambios sin sincronizar. ¿Cerrar sesión conservándolos solo en este dispositivo?'))return;}}clearTimeout(gsCloudTimer);try{if(gsCloudSession)await gsCloudFetch('/auth/v1/logout?scope=local',{method:'POST',token:await gsCloudToken()});}catch{}gsCloudSession=null;gsCloudReady=false;gsCloudConflict=false;sessionStorage.removeItem(GS_CLOUD_AUTH);gsCloudSetStatus('Sin conectar');gsCloudRender();}
+async function gsCloudHistoryWrite(kind,i){
+ if(!gsCloudRuntime)return kind==='emit'?gsLocalEmit():kind==='draft'?gsLocalSaveQuote():gsLocalVoid(i);
+ if(kind==='draft'&&!gsCloudReady&&!gsCloudConflict)return gsLocalSaveQuote();
+ if(!gsCloudReady||gsCloudConflict)return alert('Conecta la cuenta y sincroniza antes de emitir o anular cotizaciones.');
+ if(gsCloudBusy||gsCloudExternal)return;gsCloudBusy=true;gsCloudLock(true);clearTimeout(gsCloudTimer);
+ try{
+  if(kind!=='void')saveHeader();
+  const item=kind==='void'?gsHistoryList()[i]:null;
+  if(kind==='void'){if(!item||gsStatus(item)==='voided'||!confirm('¿Anular esta cotización? Se conservará el historial.'))return;}
+  else if(!state.header.cliente.trim()||!state.items.length)return alert('Completa el cliente y al menos un producto.');
+  if(kind==='emit'&&(!gsTotals().valid||!confirm('¿Emitir y asignar folio? Los precios quedarán congelados.')))return;
+  await gsCloudFlush(); // la actualización del historial y el folio siempre usa la versión confirmada por el servidor.
+  const p=gsCloudPayload(),localBefore=gsCloudHash(p),list=p.historial;let record;
+  if(kind==='void'){
+    record=list.find(q=>q.header.quoteId===item.header.quoteId);if(!record||gsStatus(record)==='voided')throw Error('La cotización ya no está disponible.');record.status='voided';record.voided=true;record.voidedAt=new Date().toISOString();
+    if(p.datos.header.quoteId===record.header.quoteId){p.datos.header={folio:'',cliente:'',proyecto:'',dir:''};p.datos.items=[];}
+  } else {
+    const id=state.header.quoteId||gsId(),old=list.find(q=>q.header.quoteId===id);if(old&&gsStatus(old)!=='draft')throw Error('Ya fue emitida. Crea una nueva cotización.');
+    const now=gsLocalDate();record=gsSnapshot(kind==='emit'?'issued':'draft',gsTotals());record.header.quoteId=id;record.header.createdDate=record.header.createdDate||now;
+    if(kind==='emit'){if(!record.totals.valid)throw Error('Precios incompletos.');record.header.folio=gsNextFolio(now,list);record.header.createdDate=now;record.commercial.date=now;record.issuedAt=new Date().toISOString();}
+    else{record.header.folio='';p.datos.header=structuredClone(record.header);}
+    if(old)list[list.indexOf(old)]=record;else list.push(record);
+    if(kind==='emit'){p.datos.header={folio:'',cliente:'',proyecto:'',dir:''};p.datos.items=[];p.datos.gsCommercial={...p.datos.gsCommercial,date:now,specs:''};}
+  }
+  gsCloudSetStatus('Confirmando en nube…');
+  const v=await gsCloudCommit(p,gsCloudVersion);if(gsCloudExternal||gsCloudHash(gsCloudPayload())!==localBefore){gsCloudConflict=true;gsCloudReady=false;gsCloudSetStatus('La operación está guardada en nube. Los cambios locales se conservaron.');gsCloudRender();alert('La operación se confirmó en nube, pero hubo cambios locales durante la espera. Guarda copia local y carga la nube para continuar.');return;}gsCloudApply(p,v);gsCloudSetStatus('Sincronizado');
+  if(kind==='emit')gsRenderDocument(record);else if(kind==='void')gsHistory();else alert('Borrador guardado en la nube.');
+ }catch(e){alert('No se pudo confirmar en la nube: '+e.message+'. Conserva tus cambios; sincroniza antes de repetir.');}
+ finally{gsCloudBusy=false;gsCloudLock(gsCloudExternal);if(gsCloudReady&&gsCloudReadMeta()?.hash!==gsCloudHash(gsCloudPayload()))gsCloudSchedule();}
+}
+gsImportBackup=async input=>{if(gsCloudRuntime&&(gsCloudSession||gsCloudReadMeta())){alert('Para recuperar un respaldo sin sobrescribir folios, usa una instalación local vacía antes de conectarla a la nube.');input.value='';return;}return gsLocalImport(input);};
+gsEmit=()=>gsCloudHistoryWrite('emit');gsSaveQuote=()=>gsCloudHistoryWrite('draft');gsVoidQuote=i=>gsCloudHistoryWrite('void',i);
+function gsCloudStart(){
+ if(!gsCloudRuntime)return;
+ try{gsCloudSession=JSON.parse(sessionStorage.getItem(GS_CLOUD_AUTH)||'null');}catch{}
+ gsCloudRawState=localStorage.getItem(STORAGE_KEY);gsCloudStarted=true;gsCloudRender();if(gsCloudSession){gsCloudLock(true);gsCloudConnect().catch(e=>{gsCloudSetStatus(e.message);gsCloudRender()}).finally(()=>gsCloudLock(gsCloudExternal));}
+ window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===GS_HISTORY_KEY||e.key===GS_CLOUD_META)gsCloudOtherTab();});
+ window.addEventListener('online',()=>{if(gsCloudSession)gsCloudSyncNow()});
+ window.addEventListener('offline',()=>gsCloudSetStatus('Sin internet · cambios locales'));
+ setInterval(()=>{if(gsCloudReady&&!gsCloudBusy&&gsCloudReadMeta()?.hash!==gsCloudHash(gsCloudPayload()))gsCloudFlush().catch(()=>{});},15000);
+}
 
     gsInitializeDraft();
     applyHeaderToInputs();
@@ -4069,6 +4409,7 @@ fmRender=function(){
     renderRecetas();
     renderRecetaSelect();
     renderItems();
+    gsCloudStart();
     if(gsLoadFailure){const recovery=document.createElement("div");recovery.className="card";recovery.style.margin="16px";recovery.innerHTML='<h2>No se pudieron leer los datos guardados</h2><p>La información original no se modificó. Descarga una copia antes de solicitar recuperación.</p><button class="btn" onclick="gsRawRecovery()">Descargar datos originales</button>';document.body.prepend(recovery);const main=document.querySelector("main"),nav=document.querySelector("nav");if(main)main.inert=true;if(nav)nav.inert=true;}
   </script>
 <div id="gs-preview" hidden></div></body>
