@@ -500,6 +500,92 @@ main .view>.card{border-radius:5px;box-shadow:none}
 @media(max-width:600px){.sheet-recipe-wrap table{min-width:0;display:block}.sheet-recipe-wrap thead{display:none}.sheet-recipe-wrap tbody{display:block}.sheet-recipe-wrap tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:6px;border:1px solid var(--sheet-line)}.sheet-recipe-wrap td{display:block;border:0!important;padding:6px}.sheet-recipe-wrap td:first-child,.sheet-recipe-wrap td:last-child{grid-column:1/-1}.sheet-recipe-wrap td:nth-child(2)::before{content:"Material: ";color:#546779}.sheet-recipe-wrap td:nth-child(3)::before{content:"Secciones: ";color:#546779}.sheet-recipe-wrap td:nth-child(4)::before{content:"Perfiles: ";color:#546779}.sheet-recipe-wrap td:nth-child(5)::before{content:"Accesorios: ";color:#546779}.sheet-recipe-wrap td:nth-child(6)::before{content:"Vidrio: ";color:#546779}body{padding-bottom:75px}main{padding:0 7px 14px}main .view>.card{padding:9px}.sheet-tabs{padding-left:5px;padding-right:5px}.sheet-tabs button{font-size:13px;padding:5px}}
 @media print{body{padding:0}.sheet-tabs{display:none!important}}
 </style>
+
+<style>
+body{background:#f5f7f9;padding-bottom:70px}
+header{background:#17374f;padding:9px 18px;min-height:44px}
+header small{display:none}
+main{max-width:1480px;margin:12px auto;padding:0 12px 22px}
+#gs-cloud-panel{margin-bottom:9px;padding:6px 10px}
+.quick-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.quick-top h2{margin:0;font-size:21px;letter-spacing:-.35px}
+.quick-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.quick-client{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:12px;background:white;border:1px solid #dce4ea;padding:10px;border-radius:7px}
+.quick-client input{min-width:0}
+.quick-work{background:white;border:1px solid #cdd9e2;border-radius:8px;overflow:hidden}
+.quick-add{display:flex;align-items:center;gap:8px;padding:11px;background:#e8f0f5;border-bottom:1px solid #ccdbe7;flex-wrap:wrap}
+.quick-add label{font-size:12px;font-weight:750;margin:0;color:#294b63}
+.quick-add select{flex:1;min-width:180px;max-width:580px;font-size:14px}.quick-add input{width:min(225px,100%);min-width:130px}.quick-add [hidden]{display:none!important}.quick-extras{display:block;color:#587287;font-size:10px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
+.quick-head,.quick-row{display:grid;grid-template-columns:minmax(155px,2.25fr) minmax(45px,.52fr) minmax(65px,.75fr) minmax(65px,.75fr) minmax(85px,1fr) minmax(115px,1.45fr) minmax(85px,.9fr) minmax(90px,1fr) minmax(112px,1.05fr);gap:6px;align-items:center;padding:8px}
+.quick-head{background:#f0f4f7;border-bottom:1px solid #d2dfe8;font-size:11px;color:#3e566a;font-weight:700}
+.quick-item{border-bottom:1px solid #dbe4eb}
+.quick-item:nth-child(odd){background:#fbfcfd}
+.quick-row>div{min-width:0}
+.quick-row input,.quick-row select{padding:7px 5px;border-radius:5px;min-width:0;background:#fff;font-size:13px}
+.quick-row input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+.quick-row label{display:none}
+.quick-code{display:block;font-size:10px;font-weight:700;color:#536b7c;margin-bottom:3px}
+.quick-price{font-variant-numeric:tabular-nums;text-align:right}
+.quick-price strong{font-size:14px;overflow-wrap:anywhere}
+.quick-price.total strong{color:#0f4c81}
+.quick-line-actions{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.quick-line-actions .btn{padding:5px 6px;font-size:11px;white-space:nowrap}
+.quick-na{font-size:11px;color:#667b8d}
+.quick-empty{padding:25px;text-align:center;color:#536b7c;font-size:14px}
+.quick-foot{display:flex;align-items:center;justify-content:space-between;padding:8px}.quick-paste{padding:8px 12px;border-top:1px solid #dbe4eb;color:#425b70;font-size:12px}.quick-paste[hidden]{display:none!important}.quick-paste summary{font-weight:650;cursor:pointer}.quick-paste textarea{margin:5px 0;min-height:60px}.quick-paste p{margin:6px 0}.quick-paste #quick-paste-error{margin-top:5px;color:#a12619}
+.quick-settings{margin-top:12px;padding:10px;background:#fff;border:1px solid #dce4ea;border-radius:7px;font-size:13px}
+.quick-settings summary{cursor:pointer;font-weight:650}
+.quick-total{position:sticky;bottom:63px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border:1px solid #c3d5e2;border-radius:8px;background:white;box-shadow:0 -2px 10px #24394c0d}
+.quick-breakdown{display:flex;gap:15px;flex-wrap:wrap;color:#566a7b;font-size:12px}
+.quick-breakdown b{color:#263d50}
+.quick-total-actions{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-left:auto}
+.quick-total-actions small{display:block;font-size:11px;color:#617283}
+.quick-total-actions strong{display:block;font-size:22px;color:#0f4c81;font-variant-numeric:tabular-nums}
+.quick-internal{display:grid;grid-template-columns:repeat(2,minmax(100px,170px));gap:8px;align-items:start;margin:8px 0}
+.quick-internal input{max-width:150px}
+.quick-internal .gs-auto-btn{border:0;background:none;color:#0f4c81;cursor:pointer;text-decoration:underline}
+.quick-detail-head label{display:flex;align-items:center;gap:6px;margin:0}
+.quick-item .gs-item-detail{padding:12px;background:#f3f7fa}
+.quick-item [hidden]{display:none!important}
+.quick-nav{justify-content:space-between;padding-left:12px;padding-right:12px}
+.quick-nav>button{max-width:145px}
+.quick-nav details{position:relative;flex:0 1 auto;max-width:60%;align-self:center}
+.quick-nav summary{list-style:none;cursor:pointer;border:1px solid #b7c6d4;border-radius:5px;background:#fff;padding:10px;font-size:13px;font-weight:700;color:#274960;white-space:nowrap}
+.quick-nav summary::-webkit-details-marker{display:none}
+.quick-menu{position:absolute;bottom:calc(100% + 7px);right:0;display:grid;gap:4px;background:#fff;border:1px solid #c1d2e0;box-shadow:0 4px 20px #22394d25;padding:6px;border-radius:7px;min-width:190px}
+.quick-menu button{max-width:none;text-align:left;min-height:36px}
+@media(max-width:1040px){
+.quick-head{display:none}
+.quick-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:10px}
+.quick-product-cell{grid-column:1/-1}
+.quick-row>div:nth-child(2),.quick-row>div:nth-child(3),.quick-row>div:nth-child(4){grid-column:span 2}
+.quick-row>div:nth-child(5),.quick-row>div:nth-child(6){grid-column:span 3}
+.quick-row>div:nth-child(7),.quick-row>div:nth-child(8),.quick-row>div:nth-child(9){grid-column:span 2}
+.quick-row label{display:block}
+.quick-line-actions{align-self:end}
+.quick-code{display:inline-block;margin-right:5px}
+.quick-product-cell select{width:calc(100% - 0px)}
+}
+@media(max-width:600px){
+main{padding:0 6px 15px}
+.quick-client{grid-template-columns:1fr 1fr;padding:6px}
+.quick-client>div:first-child{grid-column:1/-1}
+.quick-row input,.quick-row select{font-size:16px;padding:6px}
+.quick-product-cell select{font-size:14px}
+.quick-add{gap:5px;padding:7px}
+.quick-add label{width:100%}
+.quick-add select{font-size:15px}
+.quick-add #quick-repeat{width:100%}
+.quick-total{bottom:62px;padding:8px}
+.quick-breakdown{gap:6px;font-size:11px}
+.quick-total-actions{width:100%;margin:0}
+.quick-total-actions strong{font-size:19px}
+.quick-total-actions button{font-size:13px}
+.quick-line-actions .btn{padding:6px;font-size:11px}
+.quick-line-actions{justify-content:flex-end}
+}
+@media print{.quick-total{position:static}.quick-nav{display:none!important}}
+</style>
 </head>
 <body>
   <header>
@@ -514,42 +600,29 @@ main .view>.card{border-radius:5px;box-shadow:none}
     <section id="gs-cloud-panel" class="card no-print"></section>
 <!-- 1. COTIZADOR -->
     <section id="tab-cotizador" class="view active">
-      <div class="card">
-        <div class="flex-between" style="margin-bottom:10px;">
-          <div><h2 style="margin:0; font-size:15px;">Encabezado de Cotización</h2><small id="gs-draft-status" class="muted"></small></div>
-          <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn ghost sm" onclick="gsPreview()">Vista previa / PDF</button>
-            <button type="button" class="btn sm" onclick="gsSaveQuote()">Guardar borrador</button><button type="button" class="btn ghost sm" onclick="gsNewQuote()">Nueva</button><button type="button" class="btn ghost sm" onclick="gsHistory()">Historial</button><button type="button" class="btn sm" onclick="addItem()">+ Agregar Ítem</button>
-          </div>
-        </div>
-        <div class="grid">
-          <div><label>Folio</label><input id="q-folio" readonly placeholder="Se asigna al emitir" /></div>
-          <div><label>Cliente</label><input id="q-cliente" value="" onchange="saveHeader()" /></div>
-          <div><label>Proyecto</label><input id="q-proyecto" value="" onchange="saveHeader()" /></div>
-          <div><label>Dirección</label><input id="q-dir" value="" onchange="saveHeader()" /></div>
-          <div hidden><label>Receta activa</label><select id="q-receta" onchange="recalcAll()"></select></div>
-        </div>
+      <div class="quick-top">
+        <div><h2>Cotización</h2><small id="gs-draft-status" class="muted"></small></div>
+        <div class="quick-actions no-print"><button type="button" class="btn ghost sm" onclick="gsHistory()">Historial</button><button type="button" class="btn ghost sm" onclick="gsNewQuote()">Nueva</button><button type="button" class="btn ghost sm" onclick="gsSaveQuote()">Guardar</button></div>
       </div>
-
-      <div class="card">
-        <h2 style="margin:0 0 10px; font-size:15px;">Ítems y Checklist Rápido</h2>
-        <div id="gs-settings"></div><div id="items-cards-container"></div><details class="card"><summary>Detalle interno de costos</summary><div id="gs-cost-status"></div></details>
-
-        <div class="flex-between" style="margin-top:14px; align-items:flex-start;">
-          <div style="max-width:520px; font-size:12px; color:var(--muted);">
-            <strong>Condiciones:</strong> 70% anticipo / 30% contra entrega • Vigencia 5 días • Entrega 15 días hábiles • Precio incluye instalación.
-          </div>
-          <div class="totals">
-            <div><span>SUB-TOTAL LPS</span><strong id="sum-sub">0.00</strong></div>
-            <div><span>Descuento comercial</span><strong id="sum-desc">0.00</strong></div>
-            <div><span>IMPUESTO SOBRE VENTAS</span><strong id="sum-isv">0.00</strong></div>
-            <div class="grand"><span>TOTAL LPS</span><span id="sum-total">0.00</span></div>
-          </div>
-        </div>
+      <div class="quick-client">
+        <div><label for="q-cliente">Cliente</label><input id="q-cliente" value="" placeholder="Nombre del cliente" onchange="saveHeader()" /></div>
+        <div><label for="q-proyecto">Proyecto</label><input id="q-proyecto" value="" onchange="saveHeader()" /></div>
+        <div><label for="q-dir">Dirección</label><input id="q-dir" value="" onchange="saveHeader()" /></div>
+        <input id="q-folio" type="hidden" />
+        <select id="q-receta" hidden onchange="recalcAll()"></select>
+      </div>
+      <div class="quick-work">
+        <div class="quick-add"><label for="quick-product">Agregar producto</label><input id="quick-search" type="search" placeholder="Buscar producto" aria-label="Buscar producto preparado" oninput="gsQuickFilter(this.value)" hidden><select id="quick-product" onchange="gsQuickAdd(this.value)"><option value="">Seleccionar producto preparado…</option></select><button type="button" class="btn ghost sm" id="quick-repeat" onclick="gsQuickDuplicate(state.items.length-1)" hidden>+ Otro igual al último</button></div>
+        <div id="items-cards-container"></div>
+        <div class="quick-foot"><button type="button" class="btn ghost sm" onclick="gsQuickFocusAdd()">+ Agregar producto</button><span id="quick-count" class="muted"></span></div><details id="quick-paste" class="quick-paste" hidden><summary>Pegar lista de medidas</summary><p>Usa el último producto como plantilla (mismo acabado, vidrio y complementos). Pega las columnas cantidad, ancho y alto en metros desde Excel.</p><textarea id="quick-paste-text" rows="4" placeholder="19&#9;1.20&#9;1.20&#10;4&#9;0.80&#9;0.60"></textarea><button type="button" class="btn sm" onclick="gsQuickPasteFromField()">Agregar filas</button><div id="quick-paste-error" role="status"></div></details>
+      </div>
+      <details class="quick-settings"><summary>Condiciones, impuestos y detalle de costos</summary><div id="gs-settings"></div><div id="gs-cost-status"></div></details>
+      <div class="quick-total">
+        <div class="quick-breakdown"><span>Subtotal <b id="sum-sub">0.00</b></span><span>Descuento <b id="sum-desc">0.00</b></span><span>ISV <b id="sum-isv">0.00</b></span></div>
+        <div class="quick-total-actions"><div><small>Total LPS</small><strong id="sum-total">0.00</strong></div><button type="button" class="btn" onclick="gsPreview()">Vista previa / emitir</button></div>
       </div>
     </section>
 
-    
 <!-- 2. CATÁLOGO Y ACABADOS -->
     <section id="tab-catalogo" class="view">
       <!-- Barra compacta de acciones y menú secundario -->
@@ -1128,10 +1201,9 @@ main .view>.card{border-radius:5px;box-shadow:none}
     </section>
 
   </main>
-    <nav class="no-print sheet-tabs" aria-label="Hojas de trabajo">
-      <button type="button" data-tab="cotizador" aria-current="page" class="active">Cotizador</button>
-      <button type="button" data-tab="catalogo">Catálogo</button>
-      <button type="button" data-tab="recetas">Recetas</button>
+    <nav class="no-print sheet-tabs quick-nav" aria-label="Navegación">
+      <button type="button" data-tab="cotizador" aria-current="page" class="active">Cotizar</button>
+      <details id="quick-motor-menu"><summary>Configurar motor ▾</summary><div class="quick-menu"><button type="button" data-tab="catalogo">Catálogo y precios</button><button type="button" data-tab="recetas">Recetas y fórmulas</button></div></details>
     </nav>
 
   <script>
@@ -1347,6 +1419,7 @@ const VIDRIO_EXTRA = {
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
         document.getElementById("cat-more-menu").style.display = "none";
         if(typeof window.scrollTo==="function")window.scrollTo(0,0);
+        const menu=document.getElementById("quick-motor-menu");if(menu)menu.open=false; if(btn.dataset.tab==="cotizador")gsQuickRefreshPicker();
       });
     });
 
@@ -3554,7 +3627,7 @@ function escapeHtml(s) {
         compositeOptions: structuredClone(it.compositeOptions || {}),
         recetaBaseId: it.recetaBaseId || "",
         familia: it.familia || "PVC",
-        acabado: it.acabado || "Blanco",
+        acabado: it.acabado ?? "Blanco",
         vidrio: it.vidrio || "1/4",
         vidrioCatalogoId: it.vidrioCatalogoId || "",
         refuerzo: !!it.refuerzo,
@@ -3641,8 +3714,9 @@ function escapeHtml(s) {
         it.familia = rb.familia;
         it.secciones = rb.secciones || 2;
         if(fmNoGlass(rb)){it.vidrioCatalogoId="";it.vidrio="";}
-        const acabs = getAcabadosFamilia(rb.familia);
-        if (acabs.length && !acabs.includes(it.acabado)) it.acabado = acabs[0];
+        const acabs = gsQuickFinishes(rb);
+        if (!acabs.includes(it.acabado)) it.acabado = acabs.length===1 ? acabs[0] : "";
+        if (!fmNoGlass(rb) && !it.vidrioCatalogoId) {const glasses=state.catalogo.filter(x=>x.rubro==="vidrio");if(glasses.length===1)it.vidrioCatalogoId=glasses[0].id;}
         // Conservar solo ingredientes compatibles si hay lista definida
         if (Array.isArray(rb.ingredientesCompatibles)) {
           it.ingredientesActivos = (it.ingredientesActivos || []).filter(id => rb.ingredientesCompatibles.includes(id));
@@ -3657,30 +3731,54 @@ function escapeHtml(s) {
     function gsToggleItem(i){gsOpenItem=gsOpenItem===i?-1:i;renderItems(); if(gsOpenItem===i)document.getElementById("gs-item-"+i)?.scrollIntoView({block:"nearest"});}
     const gsDeleteOriginal=deleteItem;
     deleteItem=function(i){if(!confirm("¿Eliminar este producto?"))return; if(gsOpenItem===i)gsOpenItem=-1;else if(gsOpenItem>i)gsOpenItem--;gsDeleteOriginal(i);};
-    addItem = function() {
-      gsOpenItem=state.items.length;
-      state.items.push(normalizeItemConfig({
-        codigo: "V-" + (Math.max(0,...state.items.map(x=>Number(/^V-(\d+)$/.exec(x.codigo)?.[1]||0)))+1),
-        cant: 1,
-        desc: "Ventana corrediza",
-        ancho: 1.2,
-        alto: 1.2,
-        secciones: 2,
-        familia: "PVC",
-        acabado: "Blanco",
-        vidrio: "1/4", laborMode: "auto", profitMode: "auto"
-      }));
-      saveState();
-      renderItems();
-      document.getElementById("gs-item-"+gsOpenItem)?.scrollIntoView({block:"nearest"});
-    };
-
+    function gsQuickFinishes(r){const all=getAcabadosFamilia(r.familia),links=[...(r.perfiles||[]),...(r.accesorios||[])];const available=all.filter(a=>links.every(l=>resolveMaterialByFinish({logicalKey:l.logicalKey},r.familia,a).status==='ok'));return available.length?available:all;}
+    function gsQuickPrefix(r){const t=String(r?.tipoProducto||'').toLowerCase();return t.includes('puerta')?'P':t.includes('fijo')?'F':t.includes('barandal')?'B':'V';}
+    function gsQuickCode(prefix){let n=0;const re=new RegExp('^'+prefix+'-?(\\d+)$','i');for(const x of state.items){const m=re.exec(x.codigo||'');if(m)n=Math.max(n,Number(m[1]));}return prefix+'-'+(n+1);}
+    function gsQuickOptions(it,term=''){const E=escapeHtml,query=String(term).trim().toLowerCase();const groups={};for(const r of (state.recetasBase||[]).filter(r=>!query||[r.nombre,r.familia,r.tipoProducto].join(' ').toLowerCase().includes(query))){(groups[r.familia]||=[]).push(r);}return '<option value="">Seleccionar producto…</option>'+Object.entries(groups).map(([name,rs])=>'<optgroup label="'+E(name)+'">'+rs.map(r=>'<option value="'+E(r.id)+'" '+(it?.recetaBaseId===r.id?'selected':'')+'>'+E(r.nombre)+(r.motor?.rows?.length?'':' · sin fórmula')+'</option>').join('')+'</optgroup>').join('')+(compList().length?'<optgroup label="Productos compuestos">'+compList().filter(c=>!query||c.nombre.toLowerCase().includes(query)).map(c=>'<option value="comp:'+E(c.id)+'" '+(it?.recetaCompuestaId===c.id?'selected':'')+'>'+E(c.nombre)+'</option>').join('')+'</optgroup>':'');}
+    function gsQuickFilter(term){const el=document.getElementById('quick-product');if(el)el.innerHTML=gsQuickOptions(null,term);}
+    function gsQuickRefreshPicker(){const search=document.getElementById('quick-search');if(search){search.hidden=(state.recetasBase.length+compList().length)<12;search.value='';}const el=document.getElementById('quick-product');if(el)el.innerHTML=gsQuickOptions(null);const b=document.getElementById('quick-repeat');if(b)b.hidden=!state.items.length;const paste=document.getElementById('quick-paste');if(paste)paste.hidden=!state.items.length;const count=document.getElementById('quick-count');if(count)count.textContent=state.items.length+' ítems';}
+    function gsQuickFocusAdd(){const el=document.getElementById('quick-product');if(!el)return;el.scrollIntoView?.({block:'nearest'});el.focus?.();if(typeof el.showPicker==='function')try{el.showPicker()}catch{}}
+    addItem=gsQuickFocusAdd;
+    function gsQuickAdd(value){if(!value)return;const compound=String(value).startsWith('comp:'),r=state.recetasBase.find(x=>x.id===value),c=compound&&compList().find(x=>x.id===String(value).slice(5));if(!r&&!c)return;if(compound)try{compBounds(c)}catch(e){alert('Revisa la receta compuesta: '+e.message);return;}
+      gsOpenItem=-1;const index=state.items.length;
+      const it=normalizeItemConfig({codigo:gsQuickCode(compound?'C':gsQuickPrefix(r)),cant:1,ancho:0,alto:0,familia:r?.familia||'PVC',acabado:'',vidrioCatalogoId:'',laborMode:'auto',profitMode:'auto'});
+      state.items.push(it);
+      if(compound){gsOpenItem=index;selectItemComposite(index,c.id);}else selectItemRecetaBase(index,r.id);
+      if(!compound){const qty=document.getElementById('quick-cant-'+index);qty?.focus?.();qty?.select?.();}
+      else document.getElementById('gs-item-'+index)?.scrollIntoView?.({block:'nearest'});
+    }
+    function gsQuickDuplicate(i){const original=state.items[i];if(!original)return;const copy=structuredClone(original),r=state.recetasBase.find(x=>x.id===copy.recetaBaseId);copy.codigo=gsQuickCode(copy.recetaCompuestaId?'C':gsQuickPrefix(r));copy.cant=1;gsOpenItem=-1;state.items.push(copy);saveState();renderItems();document.getElementById('quick-cant-'+(state.items.length-1))?.focus?.();}
+    function gsQuickPaste(text,index=state.items.length-1){
+      const template=state.items[index];
+      if(!template||!(template.recetaBaseId||template.recetaCompuestaId))throw Error('Primero selecciona un producto preparado.');
+      const lines=String(text).trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+      if(!lines.length||lines.length>250)throw Error('Pega entre 1 y 250 filas.');
+      const values=lines.map((line,i)=>{const cols=line.includes('\t')?line.split('\t'):line.includes(';')?line.split(';'):line.split(/\s+/);
+        if(cols.length!==3)throw Error('Fila '+(i+1)+': usa cantidad, ancho y alto (3 columnas).');
+        const t=cols.map(v=>v.trim().replace(',','.'));if(t.some(v=>!/^\d+(?:\.\d+)?$/.test(v)))throw Error('Fila '+(i+1)+': medidas inválidas.');
+        const [q,w,h]=t.map(Number);if(!Number.isSafeInteger(q)||q<1||!(Number.isFinite(w)&&w>0&&Number.isFinite(h)&&h>0))throw Error('Fila '+(i+1)+': cantidad y medidas deben ser positivas.');
+        return {q,w,h};
+      });
+      // All rows are validated before any state is changed. No guessing missing measures.
+      const r=state.recetasBase.find(x=>x.id===template.recetaBaseId),prefix=template.recetaCompuestaId?'C':gsQuickPrefix(r);
+      for(const v of values){const copy=structuredClone(template);copy.codigo=gsQuickCode(prefix);copy.cant=v.q;copy.ancho=v.w;copy.alto=v.h;state.items.push(copy);}
+      gsOpenItem=-1;saveState();renderItems();return values.length;
+    }
+    function gsQuickPasteFromField(){const el=document.getElementById('quick-paste-text'),err=document.getElementById('quick-paste-error');if(!el)return;
+      try{const n=gsQuickPaste(el.value);el.value='';if(err)err.textContent=n+' filas agregadas.';const d=document.getElementById('quick-paste');if(d)d.open=false;}catch(e){if(err)err.textContent=e.message;}}
+    function gsQuickSet(i,field,value){const it=state.items[i];if(!it)return;it[field]=['cant','ancho','alto'].includes(field)?Number(value):value;recalcAll();
+      // Keep ordinary cell edits in place: no rerender, no lost Tab focus.
+      // An open detail is refreshed only for dimensions that change its geometry.
+      if(gsOpenItem===i&&['cant','ancho','alto','acabado','vidrioCatalogoId'].includes(field)){const detail=document.getElementById('quick-detail-'+i);if(detail){detail.hidden=true;gsOpenItem=-1;const b=document.getElementById('quick-more-'+i);if(b){b.textContent='Opciones';b.setAttribute?.('aria-expanded','false');}}}
+    }
+    function gsQuickEnter(event,i,field){if(event.key!=='Enter')return;event.preventDefault();const next={cant:'ancho',ancho:'alto',alto:'acabado',acabado:'vidrioCatalogoId'}[field];const el=next&&document.getElementById('quick-'+next+'-'+i);event.target.blur();if(el&&!el.disabled)el.focus();else gsQuickFocusAdd();}
+    function gsQuickChangeRecipe(i,val){try{if(String(val).startsWith('comp:'))gsOpenItem=i;else gsOpenItem=-1;selectItemRecetaBase(i,val);document.getElementById('quick-ancho-'+i)?.focus?.();}catch(e){alert(e.message);renderItems();}}
     renderItems = function() {
       const container = document.getElementById("items-cards-container");
       if (!container) return;
       const vidriosCat = state.catalogo.filter(p => p.rubro === "vidrio");
 
-      container.innerHTML = (state.items.length?'<div class="gs-sheet-head"><div><span>Ítem</span><span>Cant.</span><span>Descripción / producto</span><span>Ancho × alto</span></div><div><span>M. obra L/ud.</span><span>Utilidad %</span><span>P. unitario L</span><span>Total L</span></div></div>':"") + state.items.map((raw, i) => {
+      container.innerHTML = (state.items.length?'<div class="quick-head"><span>Ítem / producto</span><span>Cant.</span><span>Ancho m</span><span>Alto m</span><span>Acabado</span><span>Vidrio</span><span>Unitario L</span><span>Total L</span><span>Acciones</span></div>':"") + state.items.map((raw, i) => {
         const it = normalizeItemConfig(raw);
         state.items[i] = it;
         const rb = (state.recetasBase || []).find(r => r.id === it.recetaBaseId);
@@ -3793,57 +3891,31 @@ function escapeHtml(s) {
           </div>`;
         }
 
-        const rbOptions = `<option value="">-- Sin receta base --</option>` +
-          (state.recetasBase || []).map(r => `<option value="${escapeHtml(r.id)}" ${it.recetaBaseId === r.id ? "selected" : ""}>${escapeHtml(r.nombre)}</option>`).join("") + (compList().length?`<optgroup label="Productos compuestos">${compList().map(c=>`<option value="comp:${escapeHtml(c.id)}" ${it.recetaCompuestaId===c.id?"selected":""}>${escapeHtml(c.nombre)}</option>`).join("")}</optgroup>`:"");
-
+        const rbOptions=gsQuickOptions(it);
         const vOptions = `<option value="">Seleccionar vidrio</option>` + vidriosCat.map(v => `<option value="${escapeHtml(v.id)}" ${it.vidrioCatalogoId === v.id ? "selected" : ""}>${escapeHtml(v.nombreFinal)}</option>`).join("");
 
-        return `<div class="item-card gs-compact" id="gs-item-${i}">
-          <button type="button" class="gs-item-summary" aria-expanded="${gsOpenItem===i}" onclick="gsToggleItem(${i})"><span class="gs-summary-item"><strong>${escapeHtml(it.codigo)}</strong></span><span class="gs-summary-qty">${escapeHtml(it.cant)} ud.</span><span class="gs-summary-desc">${escapeHtml(autoDesc)}</span><span class="gs-summary-dim">${escapeHtml(it.ancho)} × ${escapeHtml(it.alto)} m<small>${gsOpenItem===i?"Cerrar ▴":"Editar ▾"}</small></span></button>
-          <div class="gs-item-prices">
-            <div class="gs-money-cell"><label for="gs-labor-amount-input-${i}">Mano de obra L / ud.</label><input aria-label="Mano de obra en lempiras por unidad" id="gs-labor-amount-input-${i}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="L 0.00" value="${escapeHtml(gsLaborDisplay(it))}" onchange="gsSetItemLabor(${i},this.value)" /><div class="gs-auto-line"><small id="gs-labor-amount-${i}"></small><button type="button" class="gs-auto-btn" title="Aplicar fórmula de mano de obra de Excel" onclick="gsUseAutoLabor(${i})">Auto</button></div></div>
-            <div class="gs-money-cell"><label for="gs-profit-pct-${i}">Utilidad %</label><input aria-label="Utilidad en porcentaje del precio de venta" id="gs-profit-pct-${i}" type="number" min="0" max="99.99" step="any" inputmode="decimal" placeholder="%" value="${escapeHtml(gsProfitDisplay(it))}" onchange="gsSetItemPct(${i},'profitPct',this.value)" /><div class="gs-auto-line"><small id="gs-profit-amount-${i}"></small><button type="button" class="gs-auto-btn" title="Aplicar fórmula de utilidad de Excel" onclick="gsUseAutoProfit(${i})">Auto</button></div></div>
-            <div class="gs-price-readout"><label>Precio unitario</label><strong id="unit-${i}">—</strong><small>LPS sin ISV</small></div>
-            <div class="gs-price-readout gs-price-total"><label>Total del ítem</label><strong id="rowtot-${i}">—</strong><small>LPS sin ISV</small></div>
+        const finishOptions=rb?gsQuickFinishes(rb):acabs;
+        const selectedFinish=it.acabado&&!finishOptions.includes(it.acabado)?[it.acabado,...finishOptions]:finishOptions;
+        const extraNames=(it.ingredientesActivos||[]).map(id=>state.ingredientes.find(x=>x.id===id)?.nombre).filter(Boolean);
+        const isManual=gsLaborMode(it)==='manual'||it.profitMode==='manual';
+        return `<div class="quick-item" id="gs-item-${i}">
+          <div class="quick-row">
+            <div class="quick-product-cell"><span class="quick-code">${escapeHtml(it.codigo)}</span><select id="quick-recipe-${i}" aria-label="Producto" onchange="gsQuickChangeRecipe(${i},this.value)">${rbOptions}</select>${extraNames.length||comp||isManual?`<small class="quick-extras">${escapeHtml([...(comp?[comp.modulos.length+" módulos"]:[]),...extraNames,...(isManual?["Precio manual"]:[])].join(" · "))}</small>`:""}</div>
+            <div><label>Cant.</label><input id="quick-cant-${i}" aria-label="Cantidad" type="number" step="1" min="1" value="${escapeHtml(it.cant||'')}" onchange="gsQuickSet(${i},'cant',this.value)" onkeydown="gsQuickEnter(event,${i},'cant')"></div>
+            <div><label>Ancho m</label><input id="quick-ancho-${i}" aria-label="Ancho en metros" type="number" min=".001" step=".001" value="${escapeHtml(it.ancho||'')}" placeholder="0.000" onchange="gsQuickSet(${i},'ancho',this.value)" onkeydown="gsQuickEnter(event,${i},'ancho')"></div>
+            <div><label>Alto m</label><input id="quick-alto-${i}" aria-label="Alto en metros" type="number" min=".001" step=".001" value="${escapeHtml(it.alto||'')}" placeholder="0.000" onchange="gsQuickSet(${i},'alto',this.value)" onkeydown="gsQuickEnter(event,${i},'alto')"></div>
+            <div><label>Acabado</label>${comp?'<span class="quick-na">Por módulo</span>':`<select id="quick-acabado-${i}" aria-label="Acabado" onchange="gsQuickSet(${i},'acabado',this.value)"> <option value="">Elegir</option>${selectedFinish.map(a=>`<option value="${escapeHtml(a)}" ${a===it.acabado?'selected':''}>${escapeHtml(a)}</option>`).join('')}</select>`}</div>
+            <div><label>Vidrio</label>${comp?'<span class="quick-na">Por módulo</span>':fmNoGlass(rb)?'<span class="quick-na">No aplica</span>':`<select id="quick-vidrioCatalogoId-${i}" aria-label="Vidrio" onchange="gsQuickSet(${i},'vidrioCatalogoId',this.value)">${vOptions}</select>`}</div>
+            <div class="quick-price"><label>Unitario L</label><strong id="unit-${i}">—</strong></div>
+            <div class="quick-price total"><label>Total L</label><strong id="rowtot-${i}">—</strong></div>
+            <div class="quick-line-actions"><button class="btn ghost sm" type="button" onclick="gsQuickDuplicate(${i})" title="Copiar producto">Copiar</button><button class="btn ghost sm" type="button" id="quick-more-${i}" aria-expanded="${gsOpenItem===i}" onclick="gsToggleItem(${i})">${gsOpenItem===i?'Cerrar':'Opciones'}</button></div>
           </div>
-          ${gsOpenItem===i ? `<div class="gs-item-detail">
+          ${gsOpenItem===i ? `<div class="gs-item-detail" id="quick-detail-${i}">
           ${it.recetaBaseId&&it.vidrioCatalogoId?`<div class="gl-plan-toggle no-print"><button type="button" class="btn ghost sm" onclick="glQuoteToggle(${i})">Ver cortes de vidrio del ítem</button><div class="gl-sheet-panel" id="gl-quote-${i}" hidden></div></div>`:""}
-          <div class="item-card-head">
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-              <input style="width:68px;" value="${escapeHtml(it.codigo)}" onchange="updateItem(${i},'codigo',this.value)" />
-              <label style="display:inline-flex; align-items:center; gap:4px; margin:0;">Cant.
-                <input style="width:62px;" type="number" min="1" value="${it.cant}" onchange="updateItem(${i},'cant',+this.value)" />
-              </label>
-              
-              
+          <div class="flex-between quick-detail-head"><strong>Opciones de ${escapeHtml(it.codigo)}</strong><div class="quick-actions"><label>Ítem <input style="width:80px" value="${escapeHtml(it.codigo)}" onchange="gsQuickSet(${i},'codigo',this.value);renderItems()"></label><button type="button" class="btn ghost sm" onclick="updateItem(${i},'showVisual',${!it.showVisual});renderItems()">${it.showVisual?"Ocultar dibujo":"Ver dibujo"}</button><button type="button" class="btn danger sm" onclick="deleteItem(${i})">Eliminar</button></div></div>
+          <div class="quick-internal"><div class="gs-money-cell"><label for="gs-labor-amount-input-${i}">Mano de obra L / ud.</label><input aria-label="Mano de obra en lempiras por unidad" id="gs-labor-amount-input-${i}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="L 0.00" value="${escapeHtml(gsLaborDisplay(it))}" onchange="gsSetItemLabor(${i},this.value)" /><div class="gs-auto-line"><small id="gs-labor-amount-${i}"></small><button type="button" class="gs-auto-btn" title="Aplicar fórmula de mano de obra de Excel" onclick="gsUseAutoLabor(${i})">Auto</button></div></div>
+            <div class="gs-money-cell"><label for="gs-profit-pct-${i}">Utilidad %</label><input aria-label="Utilidad en porcentaje del precio de venta" id="gs-profit-pct-${i}" type="number" min="0" max="99.99" step="any" inputmode="decimal" placeholder="%" value="${escapeHtml(gsProfitDisplay(it))}" onchange="gsSetItemPct(${i},'profitPct',this.value)" /><div class="gs-auto-line"><small id="gs-profit-amount-${i}"></small><button type="button" class="gs-auto-btn" title="Aplicar fórmula de utilidad de Excel" onclick="gsUseAutoProfit(${i})">Auto</button></div></div>
             </div>
-            <div class="no-print" style="display:flex; gap:5px;">
-              <button type="button" class="btn ghost sm" onclick="updateItem(${i},'showVisual',${!it.showVisual}); renderItems();">${it.showVisual ? "Ocultar 2D" : "Ver 2D"}</button>
-              <button type="button" class="btn danger sm" onclick="deleteItem(${i})">×</button>
-            </div>
-          </div>
-
-
-
-          <div class="grid">
-            <div><label>Producto / receta</label><select onchange="selectItemRecetaBase(${i}, this.value)">${rbOptions}</select></div>
-            ${comp?`<div><label>Ancho total (m)</label><input type="number" min=".01" step=".01" value="${it.ancho}" onchange="updateItem(${i},'ancho',+this.value);renderItems()"></div><div><label>Alto total (m)</label><input type="number" min=".01" step=".01" value="${it.alto}" onchange="updateItem(${i},'alto',+this.value);renderItems()"></div>`:`<div><label>Familia</label>
-              <select ${rb ? "disabled" : ""} onchange="updateItem(${i},'familia',this.value); renderItems();">
-                <option value="PVC" ${fam === "PVC" ? "selected" : ""}>PVC</option>
-                <option value="Aluminio" ${fam === "Aluminio" ? "selected" : ""}>Aluminio</option>
-                <option value="Barandales" ${fam === "Barandales" ? "selected" : ""}>Barandales</option>
-              </select>
-            </div>
-            <div><label>Acabado</label>
-              <select onchange="updateItem(${i},'acabado',this.value); renderItems();">
-                ${acabs.map(a => `<option value="${escapeHtml(a)}" ${it.acabado === a ? "selected" : ""}>${escapeHtml(a)}</option>`).join("")}
-              </select>
-            </div>
-            <div><label>Ancho (m)</label><input type="number" step="0.05" min="0.1" value="${it.ancho}" onchange="updateItem(${i},'ancho',+this.value); renderItems();" /></div>
-            <div><label>Alto (m)</label><input type="number" step="0.05" min="0.1" value="${it.alto}" onchange="updateItem(${i},'alto',+this.value); renderItems();" /></div>
-            <div><label>Secciones</label><input type="number" min="1" max="10" value="${it.secciones}" ${rb?"disabled":""} onchange="updateItem(${i},'secciones',+this.value); renderItems();" /></div>
-            ${fmNoGlass(rb)?"":`<div><label>Vidrio</label><select onchange="updateItem(${i},'vidrioCatalogoId',this.value); renderItems();">${vOptions}</select></div>`} `}
-          </div>
           ${comp?compQuoteOptions(comp,it,i):""}
 
           ${comp?"":`<div class="checklist-row" style="margin-top:8px;"><strong style="font-size:11px; color:var(--muted);">Ingredientes:</strong>${ingChecksHtml}</div>`}
@@ -4002,7 +4074,7 @@ function compItemGrid(i,mid,id,k,v){let it=state.items[i],o=it.compositeOptions[
 function compQuoteOptions(c,it,i){const E=escapeHtml;let b;try{b=compScaled(c,it)}catch(e){return '<p class="warn-box">'+E(e.message)+'</p>'}return `<p class="muted">Las medidas de los módulos se ajustan proporcionalmente al ancho y alto total. Revisa cada módulo antes de cotizar.</p>${b.map((a,j)=>{const m=a.m,r=compBase(m),o=compQuoteOption(it,m),acabs=getAcabadosFamilia(r.familia),vids=state.catalogo.filter(x=>x.rubro==='vidrio');const id=JSON.stringify(m.id);return `<details class="card" open><summary>M${j+1}: ${E(r.nombre)} · ${a.w.toFixed(3)} × ${a.h.toFixed(3)} m</summary><div class="grid"><div><label>Acabado (${E(r.familia)})</label><select onchange='compItemSet(${i},${E(id)},"acabado",this.value)'><option value="">Seleccionar</option>${acabs.map(v=>`<option ${v===o.acabado?'selected':''}>${E(v)}</option>`).join('')}</select></div>${fmNoGlass(r)?'':`<div><label>Vidrio</label><select onchange='compItemSet(${i},${E(id)},"vidrioCatalogoId",this.value)'><option value="">Seleccionar vidrio</option>${vids.map(v=>`<option value="${E(v.id)}" ${v.id===o.vidrioCatalogoId?'selected':''}>${E(v.nombreFinal)}</option>`).join('')}</select></div>`}</div><div class="checklist-row">${(r.ingredientesCompatibles||[]).map(gid=>state.ingredientes.find(g=>g.id===gid)).filter(Boolean).map(g=>{const active=(o.ingredientesActivos||[]).includes(g.id);const auto=getAutoGridForHeight(a.h,g.gridRules),gp=o.ingredientParams?.[g.id];return `<label><input type="checkbox" ${active?'checked':''} onchange='compItemIngredient(${i},${E(id)},${E(JSON.stringify(g.id))},this.checked)'>${E(g.nombre)}</label>${active&&g.visualType==='grid'?`<label>Columnas <input type="number" min="1" value="${gp?.cols||auto.cols||''}" onchange='compItemGrid(${i},${E(id)},${E(JSON.stringify(g.id))},"cols",this.value)'></label><label>Filas <input type="number" min="1" value="${gp?.rows||auto.rows||''}" onchange='compItemGrid(${i},${E(id)},${E(JSON.stringify(g.id))},"rows",this.value)'></label>`:''}`}).join('')}</div></details>`}).join('')}`}
 function gsItem(it){if(!Number.isSafeInteger(Number(it.cant))||Number(it.cant)<=0)throw Error('Revisa cantidad: usa un entero positivo');if(it.refuerzo||it.batiente)throw Error('Revisa los indicadores antiguos de refuerzo y batiente');let materials=0;
  if(it.recetaCompuestaId){let comp=compList().find(x=>x.id===it.recetaCompuestaId);if(!comp)throw Error('La receta compuesta ya no existe');compValidateJoins(comp);const modules=compScaled(comp,it);for(const a of modules){const m=a.m,r=compBase(m),o=compQuoteOption(it,m);if(!o.acabado&&getAcabadosFamilia(r.familia).length)throw Error('Selecciona el acabado de '+r.nombre);const vars=fmVars(a.w,a.h,r.secciones);materials+=gsRowsCost(compRows(m,a.w,a.h),r,o)+gsIngredientsCost(o,r,vars);}}
- else{const r=state.recetasBase.find(x=>x.id===it.recetaBaseId);if(!r)throw Error('Selecciona una receta con fórmulas guardadas');if(Number(it.secciones)!==Number(r.secciones))throw Error('Selecciona una receta con las mismas secciones');const v=fmVars(it.ancho,it.alto,r.secciones);materials=gsRowsCost(fmRecipeRows(r,v.A,v.H),r,it)+gsIngredientsCost(it,r,v)}
+ else{const r=state.recetasBase.find(x=>x.id===it.recetaBaseId);if(!r)throw Error('Selecciona una receta con fórmulas guardadas');if(Number(it.secciones)!==Number(r.secciones))throw Error('Selecciona una receta con las mismas secciones');if(getAcabadosFamilia(r.familia).length&&!it.acabado)throw Error('Selecciona el acabado del producto.');if(!fmNoGlass(r)&&!it.vidrioCatalogoId)throw Error('Selecciona el vidrio del producto.');const v=fmVars(it.ancho,it.alto,r.secciones);materials=gsRowsCost(fmRecipeRows(r,v.A,v.H),r,it)+gsIngredientsCost(it,r,v)}
  const profitPct=it.profitMode==='auto'?gsExcelProfit(it):gsGetPct(it.profitPct,'utilidad %',100),overheadPct=gsOverheadPct();
  if(profitPct+overheadPct>=100)throw Error('Utilidad % + gastos operativos % debe ser menor que 100%.');
  materials=gsRoundMoney(materials);const labor=gsRoundMoney(gsLaborValue(it,materials)),cost=gsRoundMoney(materials+labor),unit=gsRoundMoney(cost/(1-(profitPct+overheadPct)/100)),total=gsRoundMoney(unit*Number(it.cant)),go=gsRoundMoney(unit*overheadPct/100),profit=gsRoundMoney(unit-cost-go);
@@ -4066,7 +4138,7 @@ return b;}
 async function gsImportBackup(input){try{if(!input.files?.[0])return;const f=input.files[0];if(f.size>20*1024*1024)throw Error('Respaldo supera 20 MB.');const b=gsValidateFullBackup(JSON.parse(await f.text()));return await gsWithHistory(()=>{if(state.catalogo.length||state.recetasBase.length||state.ingredientes.length||state.items.length||(state.recetasCompuestas||[]).length||gsHistoryList().length)throw Error('Por seguridad, recupera un respaldo completo únicamente en una instalación vacía. No se sobrescriben datos ni folios.');if(!confirm('¿Recuperar el catálogo, recetas, ingredientes, configuraciones y cotizaciones de este respaldo?'))return;const data=structuredClone(b.data);data.quoteHistory=structuredClone(b.history);const oldMain=localStorage.getItem(STORAGE_KEY),oldHistory=localStorage.getItem(GS_HISTORY_KEY);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));localStorage.setItem(GS_HISTORY_KEY,JSON.stringify(b.history));}catch(e){if(oldMain===null)localStorage.removeItem(STORAGE_KEY);else localStorage.setItem(STORAGE_KEY,oldMain);if(oldHistory===null)localStorage.removeItem(GS_HISTORY_KEY);else localStorage.setItem(GS_HISTORY_KEY,oldHistory);throw e;}alert('Respaldo recuperado. Se volverá a abrir la aplicación.');location.reload();});}catch(e){alert(e.message);}finally{input.value='';}}
 
     const gsRenderItemsBase=renderItems;
-    renderItems=function(){gsRenderItemsBase();const container=document.getElementById("items-cards-container");if(container&&!state.items.length){container.innerHTML='<div class="card gs-empty"><strong>Comienza una cotización</strong><p>Elige una receta, el acabado, el vidrio y las medidas. Define mano de obra y utilidad por producto. Los ingredientes son opcionales.</p>'+(!state.catalogo.length?'<button class="btn ghost sm" onclick="gsGo(\'catalogo\')">Primero: agregar materiales al catálogo</button>':!state.recetasBase.length?'<button class="btn ghost sm" onclick="gsGo(\'recetas\')">Primero: crear una receta</button>':'<button class="btn sm" onclick="addItem()">+ Agregar primer producto</button>')+'</div>';}};
+    renderItems=function(){gsRenderItemsBase();gsQuickRefreshPicker();const container=document.getElementById("items-cards-container");if(container&&!state.items.length){container.innerHTML='<div class="quick-empty">'+(!state.catalogo.length?'<p>Aún no hay materiales.</p><button class="btn ghost sm" onclick="gsGo(\'catalogo\')">Preparar catálogo</button>':!(state.recetasBase.length||compList().length)?'<p>Aún no hay productos preparados.</p><button class="btn ghost sm" onclick="gsGo(\'recetas\')">Preparar primera receta</button>':'Selecciona un producto arriba para empezar.')+'</div>';}};
     function gsGo(tab){document.querySelector('nav button[data-tab="'+tab+'"]')?.click();}
     function gsRawRecovery(){const raw={storage:gsRecoveryRaw,history:localStorage.getItem(STORAGE_KEY+"_history_v2")};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(raw)],{type:"application/json"}));a.download="glass-datos-originales.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
 // Editor guiado: mantiene las expresiones originales del motor, sin cambiar su cálculo.
