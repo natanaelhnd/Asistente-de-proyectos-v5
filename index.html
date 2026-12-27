@@ -701,8 +701,215 @@ main{padding:0 6px 15px}
 </style>
 
 <style>#rb-list-container[hidden],#rb-form-panel [hidden]{display:none!important}.taller-nav .active{background:var(--accent);color:#fff}</style>
+<style>
+#gs-price-gate[hidden]{display:none!important}#gs-price-gate{position:fixed;inset:0;background:#18222f99;z-index:10000;display:grid;place-items:center;padding:16px}#gs-price-gate .gs-price-dialog{background:#fff;padding:20px;border-radius:12px;width:min(100%,440px);box-shadow:0 10px 35px #0004}#gs-price-gate .gs-price-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#gs-price-gate button{min-height:44px}
+</style><style>
+#fm-panel .fm-next-bar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:7px 8px;background:#f1f7fb;border:1px solid #d4e0e9;border-radius:5px;margin:6px 0}
+#fm-panel .fm-next-bar span{font-size:12px;overflow-wrap:anywhere}
+#fm-panel .fm-diagram svg{display:block;width:100%;height:100%}
+.ing-trial-box{padding:9px;border:1px solid #d4e1eb;background:#f5f9fb;border-radius:6px;margin:9px 0}
+.ing-trial-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.ing-trial-visual{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ing-trial-visual svg{width:128px;height:128px;max-width:100%;background:#fff;border:1px solid #ccd9e2;border-radius:4px}
+.ing-trial-visual span{font-size:12px}.ing-trial-controls [hidden]{display:none!important}
+@media(max-width:600px){#tab-recetas .subtabs button,#tab-recetas .taller-tabs button,#tab-recetas .taller-nav button,#fm-panel .fm-part-nav button,#fm-panel .fm-next-bar button,#fm-panel .fm-direct-actions button,#fm-panel .fm-part-head button,#fm-panel .fg-save button,#fm-panel .fm-pending-row button,.comp-positions button,.quick-line-actions .btn,.taller-card-actions .btn,.cat-primary .btn{min-height:44px;font-size:13px;touch-action:manipulation}#fm-panel .fm-glass-shortcuts button{min-height:40px;font-size:12px}#fm-panel .fm-direct-field,#fm-panel .fm-direct-name .fg-status{font-size:12px}#fm-panel .fm-direct-field input,#fm-panel .fm-direct-field select{min-height:44px;font-size:16px}.ing-trial-controls input,.ing-trial-controls select{font-size:16px;min-height:44px}.quick-line-actions{justify-content:flex-start}}
+@media(max-width:390px){.taller-list,.cat-grid,.comp-modules{grid-template-columns:minmax(0,1fr)!important}.taller-card .taller-card-actions .btn{font-size:13px}.quick-line-actions .btn{flex:1 1 95px}.quick-row{gap:6px}#fm-panel .fm-part-selector{align-items:flex-start}#fm-panel .fm-diagram{width:84px;min-width:84px}#fm-panel .fm-part-selector .fm-part-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#fm-panel .fm-direct-actions button{flex:1 1 85px}.comp-positions button{flex:1 1 80px}}
+
+</style>
+<style>
+/* Glass Solutions Taller — tokens y coherencia de presentación.
+   Insertar después de los estilos existentes. No cambia los layouts, los
+   controles visibles ni el PDF comercial aprobado. */
+@media screen {
+  :root {
+    --gs-navy: #17374f;
+    --gs-blue: #0f4c81;
+    --gs-teal: #1f7a8c;
+    --gs-control-border: #8193a3;
+    --gs-surface-line: #cbd6df;
+    --gs-soft: #eef4f8;
+    --gs-focus: #0f4c81;
+    --gs-warning: #945500;
+    --muted: #4a5f71;
+  }
+
+  /* Un encabezado estable y un sistema de jerarquía moderado. */
+  body > header {
+    background: var(--gs-navy);
+    border-bottom: 2px solid var(--gs-blue);
+  }
+  body > header h1 {
+    font-weight: 750;
+    letter-spacing: .25px;
+    line-height: 1.3;
+  }
+  main h2, main h3 { color: var(--gs-navy); line-height: 1.3; }
+  main .quick-top h2 { font-weight: 750; letter-spacing: -.25px; }
+  main .view > .card {
+    border-color: var(--gs-surface-line);
+    border-radius: 7px;
+  }
+  main .muted { line-height: 1.45; }
+  main label { color: var(--muted); font-size: 12px; line-height: 1.3; }
+
+  /* Diferenciar campos editables del fondo de las tarjetas; foco visible
+     para teclado, junto a estados seleccionados no definidos sólo por color. */
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  main select, main textarea {
+    border-color: var(--gs-control-border);
+  }
+  main input[type="checkbox"], main input[type="radio"] {
+    accent-color: var(--gs-blue);
+  }
+  main :is(input, select, textarea, button, summary, a):focus-visible,
+  .taller-nav button:focus-visible,
+  #gs-preview .gs-toolbar button:focus-visible {
+    outline: 2px solid var(--gs-focus);
+    outline-offset: 2px;
+  }
+  main button.btn,
+  #gs-preview .gs-toolbar button.btn {
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.09);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  main button.btn.ghost,
+  #gs-preview .gs-toolbar button.btn.ghost {
+    color: #25435b;
+    background: #edf2f6;
+    box-shadow: inset 0 0 0 1px #c0cdda;
+  }
+  main button.btn.warn { background: var(--gs-warning); color: white; }
+  main button.btn.danger { background: #a8251c; color: #fff; }
+  main button.btn.danger-outline {
+    color: #a8251c; background: white;
+    border-color: #d9a9a3;
+  }
+  main button:disabled,
+  #gs-preview .gs-toolbar button:disabled {
+    cursor: not-allowed;
+  }
+  @media (hover: hover) {
+    main button.btn:not(:disabled):hover,
+    #gs-preview .gs-toolbar button.btn:not(:disabled):hover {
+      box-shadow: inset 0 0 0 2px rgba(23,55,79,.20);
+    }
+    main .cat-chip[aria-pressed="false"]:hover,
+    main .subtabs button:not(.active):hover,
+    .taller-nav button:not(.active):hover { background: #dfe9f1; }
+  }
+
+  /* Apartados y subtabs comparten lectura de inactivo/activo. */
+  .taller-nav {
+    background: #edf2f6;
+    border-top-color: #aebdca;
+  }
+  .taller-nav button:not(.active) {
+    background: #fff;
+    color: #304b61;
+    border-color: #b9cad7;
+    border-top-color: transparent;
+  }
+  .taller-nav button.active {
+    color: #fff;
+    background: var(--gs-blue);
+    border-color: var(--gs-blue);
+    border-top-color: #17374f;
+    font-weight: 750;
+  }
+  #tab-recetas .subtabs button:not(.active), #tab-recetas .taller-tabs button:not(.active) {
+    background: #edf2f6;
+    color: #25435b;
+    border-color: #b9cad7;
+  }
+  #tab-recetas .subtabs button.active, #tab-recetas .taller-tabs button.active {
+    color: #fff;
+    background: var(--gs-blue);
+    border-color: var(--gs-blue);
+  }
+
+  /* Dos altas equivalentes, una acción de lote secundaria y guardado ámbar. */
+  #tab-catalogo #btn-toggle-glass-form {
+    color: white;
+    background: var(--gs-blue);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.09);
+  }
+  #tab-catalogo #btn-toggle-batch-form {
+    background: white;
+    color: #145968;
+    box-shadow: inset 0 0 0 1px #9bbec5;
+  }
+  #tab-catalogo .cat-card,
+  #tab-recetas .taller-card {
+    border-radius: 7px;
+    border-color: var(--gs-surface-line);
+  }
+  #tab-catalogo .cat-card:has(input[data-cat-select]:checked) {
+    border-color: var(--gs-blue);
+    background: #f1f8fd;
+    box-shadow: 0 0 0 1px var(--gs-blue);
+  }
+  #tab-catalogo .cat-name,
+  #tab-recetas .taller-card > strong { color: var(--gs-navy); }
+  #tab-catalogo .cat-meta, #tab-catalogo .cat-dim {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  #tab-catalogo .cat-cost input { font-weight: 650; }
+  #tab-catalogo .cat-card-actions button[data-cat-action="delete"] {
+    background: white;
+    color: #a8251c;
+    border-color: #d9a9a3;
+  }
+  #tab-catalogo .cat-chip[aria-pressed="true"] { font-weight: 750; }
+  #tab-catalogo .cat-meta .badge { background: #e6f0fa; color: #16496f; }
+  #tab-catalogo .cat-filter-tools button { color: var(--gs-blue); }
+
+  /* Cotizador: mantener la cuadrícula tal como está, dar prioridad al total. */
+  #tab-cotizador .quick-head {
+    background: #e7eff5;
+    color: #29475e;
+  }
+  #tab-cotizador .quick-code, #tab-cotizador .quick-extras,
+  #tab-cotizador .quick-na, #tab-cotizador .quick-breakdown {
+    color: var(--muted);
+  }
+  #tab-cotizador #sum-total,
+  #tab-cotizador .quick-price.total strong {
+    color: var(--gs-blue);
+    font-variant-numeric: tabular-nums;
+  }
+  #tab-cotizador .quick-total {
+    border-color: #a8bdcf;
+  }
+  #tab-cotizador .quick-total-actions small { color: var(--muted); }
+
+  /* Comercial: sólo la interfaz de vista previa e historial, no la
+     composición del documento ni el estilo durante impresión. */
+  #gs-preview { background: #e6edf3; }
+  #gs-preview .gs-toolbar {
+    background: #e6edf3;
+    border-bottom: 1px solid #bfceda;
+  }
+  #gs-preview .gs-paper {
+    box-shadow: 0 2px 12px rgba(23,55,79,.12);
+  }
+  #gs-preview .gs-num,
+  #gs-preview .gs-totals,
+  #gs-preview .gs-commercial-id b {
+    font-variant-numeric: tabular-nums;
+  }
+  #gs-preview .gs-document-warning {
+    border: 1px solid #c4865f;
+    color: #853b14;
+  }
+}
+
+</style>
 </head>
 <body>
+<div id="gs-price-gate" hidden role="dialog" aria-modal="true" aria-labelledby="gs-price-gate-title"><div class="gs-price-dialog"><h2 id="gs-price-gate-title">Precios sin guardar</h2><p id="gs-price-gate-message"></p><div class="gs-price-buttons"><button class="btn" id="gs-price-gate-save" onclick="gsPriceDecision('save')">Guardar precios</button><button class="btn ghost" onclick="gsPriceDecision('edit')">Seguir editando</button><button class="btn danger" onclick="gsPriceDecision('discard')">Descartar cambios</button></div></div></div>
   <header>
     <div>
       <h1>GLASS SOLUTIONS S. DE R. L.</h1>
@@ -1242,7 +1449,7 @@ main{padding:0 6px 15px}
               <div id="ing-grid-rules-list"></div>
             </div>
 
-            <p id="ing-no-grid" class="muted">Selecciona Decoración de cuadrícula en Datos para configurar filas y columnas.</p><div class="taller-tools"><button class="btn ghost sm" onclick="ingShowStage('info')">← Datos</button><button class="btn sm" onclick="ingShowStage('consumption')">Fórmulas →</button></div></div>
+            <div id="ing-trial-grid-panel"></div><p id="ing-no-grid" class="muted">Selecciona Decoración de cuadrícula en Datos para configurar filas y columnas.</p><div class="taller-tools"><button class="btn ghost sm" onclick="ingShowStage('info')">← Datos</button><button class="btn sm" onclick="ingShowStage('consumption')">Fórmulas →</button></div></div>
             <div id="ing-stage-materials" class="taller-step taller-form-body" hidden>
             <!-- Vinculación de materiales del catálogo para ingrediente -->
             <div class="sub-panel" style="background:#fff; margin-top:10px;">
@@ -1545,6 +1752,7 @@ const VIDRIO_EXTRA = {
     // Navegación entre pestañas (sin tocar)
     document.querySelectorAll("nav button").forEach(btn => {
       btn.addEventListener("click", () => {
+        const target=btn.dataset.tab;if(target!==gsCurrentTab){if(target!=="catalogo"&&!gsPriceGate(()=>btn.click()))return;if(gsCurrentTab==="recetas"&&!gsLeaveRecipe(gsRecipeView))return;gsCurrentTab=target;}
         document.querySelectorAll("nav button").forEach(b => {b.classList.remove("active");b.removeAttribute?.("aria-current");});
         document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
         btn.classList.add("active");btn.setAttribute?.("aria-current","page");
@@ -2323,6 +2531,25 @@ const VIDRIO_EXTRA = {
       document.getElementById("catalog-price-status").textContent = `Precios guardados: ${keys.length}.`;
     }
 
+    let gsPriceContinuation=null;
+    function gsPricesPending(){return Object.keys(pendingPriceEdits).length+Object.keys(invalidPriceEdits).length>0;}
+    function gsPriceGate(next){
+      if(!gsPricesPending())return true;
+      gsPriceContinuation=next;
+      const bad=Object.keys(invalidPriceEdits).length, n=Object.keys(pendingPriceEdits).length;
+      document.getElementById('gs-price-gate-message').textContent=bad?'Hay precios inválidos. Corrígelos o descarta estos cambios antes de continuar.':n+' precio(s) nuevos todavía sin guardar. ¿Qué quieres hacer?';
+      document.getElementById('gs-price-gate-save').disabled=bad>0;
+      document.getElementById('gs-price-gate').hidden=false;
+      return false;
+    }
+    function gsPriceDecision(choice){
+      const next=gsPriceContinuation;
+      if(choice==='save'){if(Object.keys(invalidPriceEdits).length)return;savePendingPriceEdits();}
+      if(choice==='discard'){pendingPriceEdits=Object.create(null);invalidPriceEdits=Object.create(null);renderCatalogo();updateDirtyPricesUI();}
+      document.getElementById('gs-price-gate').hidden=true;gsPriceContinuation=null;
+      if(choice==='edit'){document.querySelector('nav button[data-tab="catalogo"]')?.click();return;}
+      if(!gsPricesPending()&&typeof next==='function')next();
+    }
     function updateDirtyPricesUI() {
       const n = Object.keys(pendingPriceEdits).length;
       const bad = Object.keys(invalidPriceEdits).length;
@@ -2930,7 +3157,25 @@ function escapeHtml(s) {
       return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     }
 
+    let gsRbBaseline=null,gsIngBaseline=null,gsCompBaseline=null,gsRecipeView='recetas-base',gsCurrentTab='cotizador';
+    function gsDraftFields(ids){return ids.map(id=>{const el=document.getElementById(id);return el?.value??'';});}
+    function gsDraftChecks(sel){return Array.from(document.querySelectorAll(sel)).filter(e=>e.checked).map(e=>e.value).sort();}
+    function gsRbSignature(){return JSON.stringify([gsDraftFields(['rb-nombre','rb-familia','rb-tipo','rb-secciones','rb-vidrio-mode','rb-formula-note','rb-batch-lines']),gsDraftChecks('.rb-ing-cb'),draftRbPerfiles,draftRbAccesorios,rbNameManual]);}
+    function gsIngSignature(){return JSON.stringify([gsDraftFields(['ing-nombre','ing-desc-texto','ing-visual-type','ing-params','ing-formula-note','ing-batch-lines']),!!document.getElementById('ing-universal')?.checked,gsDraftChecks('.ing-fam-cb'),draftIngMateriales,draftIngRows,draftIngGridRules]);}
+    function gsCompSignature(){return JSON.stringify(compDraft);}
+    function gsDraftDirty(kind){if(kind==='recetas-base')return gsRbBaseline!==null&&gsRbSignature()!==gsRbBaseline;if(kind==='ingredientes')return gsIngBaseline!==null&&gsIngSignature()!==gsIngBaseline;if(kind==='compuestas')return !!compDraft&&gsCompBaseline!==null&&gsCompSignature()!==gsCompBaseline;if(kind==='motor')return fmGuiDirty();return false;}
+    function gsLeaveRecipe(kind){
+      if(gsDraftDirty(kind)&&!confirm('Hay cambios sin guardar. ¿Descartarlos? Pulsa Cancelar para seguir editando.'))return false;
+      if(kind==='recetas-base'&&gsRbBaseline!==null)closeRecetaBaseForm(true);
+      if(kind==='ingredientes'&&gsIngBaseline!==null)closeIngredienteForm(true);
+      if(kind==='compuestas'&&compDraft){compDraft=null;gsCompBaseline=null;compRender();}
+      if(kind==='motor'&&fmGuiDirty()){fmDraft=null;fmGuiOpen=-1;fmRender();}
+      return true;
+    }
+    window.addEventListener?.("beforeunload",event=>{if(gsPricesPending()||["recetas-base","ingredientes","compuestas","motor"].some(gsDraftDirty)){event.preventDefault();event.returnValue="";}});
+    function gsCloseComp(){if(!gsLeaveRecipe('compuestas'))return false;return true;}
     function switchRecetasSubtab(name) {
+      if(name!==gsRecipeView&&!gsLeaveRecipe(gsRecipeView))return false;gsRecipeView=name;
       document.querySelectorAll("#tab-recetas .subtabs button").forEach(b => {
         b.classList.toggle("active", b.dataset.subtab === name);
       });
@@ -2941,6 +3186,7 @@ function escapeHtml(s) {
       if (name === "ingredientes") renderIngredientesList();
       if (name === "compuestas") compRender();
       if (name === "motor") fmRender();
+      return true;
     }
 
     // --- Resolución dinámica de acabados por identidad lógica ---
@@ -3055,6 +3301,7 @@ function escapeHtml(s) {
     }
     function rbShowStage(stage){for(const k of ['info','materials','extras']){const e=document.getElementById('rb-stage-'+k),b=document.getElementById('rb-tab-'+k);if(e)e.hidden=k!==stage;if(b)b.classList.toggle('active',k===stage);}if(stage==='materials')renderRbMaterialSearchResults();}
     function openRecetaBaseForm(id = null) {
+      if(gsRbBaseline!==null&&!closeRecetaBaseForm())return;
       editingRbId = id;
       rbBatchResolved = [];
       document.getElementById("rb-batch-preview").style.display = "none";
@@ -3100,12 +3347,13 @@ function escapeHtml(s) {
       toggleRbLinkMode("single");
       document.getElementById("rb-batch-lines").value = "";
       renderRbMaterialChips();
-      document.getElementById("rb-form-panel").style.display = "block";document.getElementById("rb-list-container").hidden=true;rbShowStage("info");
+      document.getElementById("rb-form-panel").style.display = "block";document.getElementById("rb-list-container").hidden=true;rbShowStage("info");gsRbBaseline=gsRbSignature();
     }
 
-    function closeRecetaBaseForm() {
+    function closeRecetaBaseForm(force=false) {
+      if(!force&&gsDraftDirty("recetas-base")&&!confirm("Hay cambios sin guardar. ¿Descartarlos? Pulsa Cancelar para seguir editando."))return false;gsRbBaseline=null;
       editingRbId = null;
-      document.getElementById("rb-form-panel").style.display = "none";document.getElementById("rb-list-container").hidden=false;
+      document.getElementById("rb-form-panel").style.display = "none";document.getElementById("rb-list-container").hidden=false;return true;
     }
 
     function toggleRbLinkMode(mode) {
@@ -3262,7 +3510,7 @@ function escapeHtml(s) {
         });
       }
       saveState();
-      closeRecetaBaseForm();
+      closeRecetaBaseForm(true);
       renderRecetasBaseList();
       renderItems();
       if(goToMotor){fmDraft=null;fmGuiFromRecipe(savedId);}
@@ -3312,6 +3560,7 @@ function escapeHtml(s) {
 
     // ==================== INGREDIENTES ADICIONALES ====================
     function openIngredienteForm(id = null) {
+      if(gsIngBaseline!==null&&!closeIngredienteForm())return;
       editingIngId = id;
       ingBatchResolved = [];
       document.getElementById("ing-batch-preview").style.display = "none";
@@ -3354,12 +3603,13 @@ function escapeHtml(s) {
       }
       syncIngVisualOptions();
       renderIngMaterialChips();
-      document.getElementById("ing-form-panel").style.display = "block";document.getElementById("ing-list-container").hidden=true;document.getElementById("ing-list-toolbar").hidden=true;ingFormulaPage=0;ingShowStage("info");
+      document.getElementById("ing-form-panel").style.display = "block";document.getElementById("ing-list-container").hidden=true;document.getElementById("ing-list-toolbar").hidden=true;ingFormulaPage=0;ingShowStage("info");gsIngBaseline=gsIngSignature();
     }
 
-    function closeIngredienteForm() {
+    function closeIngredienteForm(force=false) {
+      if(!force&&gsDraftDirty("ingredientes")&&!confirm("Hay cambios sin guardar. ¿Descartarlos? Pulsa Cancelar para seguir editando."))return false;gsIngBaseline=null;
       editingIngId = null;
-      document.getElementById("ing-form-panel").style.display = "none";document.getElementById("ing-list-container").hidden=false;document.getElementById("ing-list-toolbar").hidden=false;
+      document.getElementById("ing-form-panel").style.display = "none";document.getElementById("ing-list-container").hidden=false;document.getElementById("ing-list-toolbar").hidden=false;return true;
     }
 
     function syncIngVisualOptions() {
@@ -3371,6 +3621,7 @@ function escapeHtml(s) {
         renderIngGridRules();
       } else {
         box.style.display = "none";
+        ingTrialGridRender();
       }
     }
 
@@ -3378,13 +3629,14 @@ function escapeHtml(s) {
       const el = document.getElementById("ing-grid-rules-list");
       el.innerHTML = draftIngGridRules.map((r, i) => `
         <div class="rule-row">
-          <input type="number" step="0.01" value="${r.minH}" placeholder="Min m" onchange="draftIngGridRules[${i}].minH = parseFloat(this.value)||0" />
-          <input type="number" step="0.01" value="${r.maxH}" placeholder="Max m" onchange="draftIngGridRules[${i}].maxH = parseFloat(this.value)||0" />
-          <input type="number" min="1" value="${r.cols}" placeholder="Cols" onchange="draftIngGridRules[${i}].cols = Math.max(1, parseInt(this.value,10)||1)" />
-          <input type="number" min="1" value="${r.rows}" placeholder="Filas" onchange="draftIngGridRules[${i}].rows = Math.max(1, parseInt(this.value,10)||1)" />
+          <input type="number" step="0.01" value="${r.minH}" placeholder="Min m" onchange="draftIngGridRules[${i}].minH = parseFloat(this.value)||0;ingTrialRefresh('grid')" />
+          <input type="number" step="0.01" value="${r.maxH}" placeholder="Max m" onchange="draftIngGridRules[${i}].maxH = parseFloat(this.value)||0;ingTrialRefresh('grid')" />
+          <input type="number" min="1" value="${r.cols}" placeholder="Cols" onchange="draftIngGridRules[${i}].cols = Math.max(1, parseInt(this.value,10)||1);ingTrialRefresh('grid')" />
+          <input type="number" min="1" value="${r.rows}" placeholder="Filas" onchange="draftIngGridRules[${i}].rows = Math.max(1, parseInt(this.value,10)||1);ingTrialRefresh('grid')" />
           <button type="button" class="btn danger sm" onclick="draftIngGridRules.splice(${i},1); renderIngGridRules();">×</button>
         </div>
       `).join("");
+      ingTrialGridRender();
     }
 
     function addIngGridRule() {
@@ -3645,7 +3897,7 @@ function escapeHtml(s) {
         state.ingredientes.push({ id: genId("ing"), ...data });
       }
       saveState();
-      closeIngredienteForm();
+      closeIngredienteForm(true);
       renderIngredientesList();
       renderItems();
     }
@@ -4137,13 +4389,45 @@ function escapeHtml(s) {
 
 let compDraft=null;
 function compList(){return state.recetasCompuestas ||= [];}
-function compOpen(id){compDraft=id?structuredClone(compList().find(c=>c.id===id)):{id:genId('rc'),nombre:'',modulos:[]};compFocus=0;compModPage=0;compAdjustPage=0;compPanelMode='montaje';compRender();}
+function compOpen(id){if(compDraft&&!gsCloseComp())return;compDraft=id?structuredClone(compList().find(c=>c.id===id)):{id:genId('rc'),nombre:'',modulos:[]};compFocus=0;compModPage=0;compAdjustPage=0;compPanelMode='montaje';gsCompBaseline=gsCompSignature();compRender();}
 function compName(c){return c.modulos.map(m=>m.receta.nombre).reduce((a,n)=>(a[n]=(a[n]||0)+1,a),Object.create(null));}
 function compAuto(c){return Object.entries(compName(c)).map(([n,q])=>(q>1?q+' × ':'')+n).join(' + ');}
 function compAdd(){const r=state.recetasBase.find(r=>r.id===document.getElementById('comp-base').value);if(!r)return alert('Selecciona una receta base.');const prev=compDraft.modulos.at(-1);compDraft.modulos.push({id:genId('mod'),receta:structuredClone(r),ancho:1,alto:1,referencia:prev?.id||'',posicion:'derecha',union:'Separado',lados:{superior:'Conservar',inferior:'Conservar',izquierdo:'Conservar',derecho:'Conservar'},nota:''});compFocus=compDraft.modulos.length-1;compModPage=Math.floor(compFocus/6);compAdjustPage=0;compPanelMode='montaje';compRender();}
 function compSet(i,k,v){compDraft.modulos[i][k]=v;compDraft.modulos[i].reviewed=false;compRender();}
 function compRemove(i){const id=compDraft.modulos[i].id;if(compDraft.modulos.some(m=>m.referencia===id))return alert('Cambia primero la referencia de los módulos unidos a este.');compDraft.modulos.splice(i,1);compRender();}
-function compGeometry(c){const boxes=[];for(const m of c.modulos){const w=Number(m.ancho),h=Number(m.alto);if(!(w>0&&h>0&&Number.isFinite(w)&&Number.isFinite(h)))throw Error('Medidas inválidas');let x=0,y=0;if(boxes.length){const p=boxes.find(b=>b.id===m.referencia);if(!p)throw Error('Selecciona un módulo anterior como referencia');x=p.x;y=p.y;if(m.posicion==='derecha')x+=p.w;else if(m.posicion==='izquierda')x-=w;else if(m.posicion==='arriba')y-=h;else if(m.posicion==='abajo')y+=p.h;else if(m.posicion==='dentro'){if(w>p.w||h>p.h)throw Error('El módulo interior excede el espacio');x+=(p.w-w)/2;y+=(p.h-h)/2;}}boxes.push({id:m.id,x,y,w,h,m});}return boxes;}
+function compGeometry(c){
+  const boxes=[],ancestors=new Map(),ids=new Set(),eps=1e-9;
+  for(const m of c.modulos){
+    const n=boxes.length+1,w=Number(m.ancho),h=Number(m.alto);
+    if(!m.id||ids.has(m.id))throw Error('M'+n+': identificador de módulo inválido');
+    if(!(w>0&&h>0&&Number.isFinite(w)&&Number.isFinite(h)))throw Error('M'+n+': medidas inválidas');
+    let x=0,y=0,inside=new Set();
+    if(boxes.length){
+      const p=boxes.find(b=>b.id===m.referencia);
+      if(!p)throw Error('M'+n+': selecciona un módulo anterior como referencia');
+      x=p.x;y=p.y;
+      if(m.posicion==='derecha')x+=p.w;
+      else if(m.posicion==='izquierda')x-=w;
+      else if(m.posicion==='arriba')y-=h;
+      else if(m.posicion==='abajo')y+=p.h;
+      else if(m.posicion==='dentro'){
+        if(w>p.w||h>p.h)throw Error('M'+n+': el módulo interior excede el espacio');
+        x+=(p.w-w)/2;y+=(p.h-h)/2;
+        inside=new Set([p.id,...ancestors.get(p.id)]);
+      }else throw Error('M'+n+': selecciona una posición válida');
+    }
+    if(![x,y,x+w,y+h].every(Number.isFinite))throw Error('M'+n+': medidas de montaje inválidas');
+    for(let j=0;j<boxes.length;j++){
+      const p=boxes[j];
+      if(inside.has(p.id))continue; // solo los contenedores de un anidamiento explícito
+      const overlapW=Math.min(x+w,p.x+p.w)-Math.max(x,p.x);
+      const overlapH=Math.min(y+h,p.y+p.h)-Math.max(y,p.y);
+      if(overlapW>eps&&overlapH>eps)throw Error('M'+n+' se superpone con M'+(j+1)+'. Cambia la posición, la referencia o las medidas.');
+    }
+    ids.add(m.id);ancestors.set(m.id,inside);boxes.push({id:m.id,x,y,w,h,m});
+  }
+  return boxes;
+}
 function compSave(){try{if(compDraft.modulos.length<2)throw Error('Agrega al menos dos productos');compGeometry(compDraft);const nombre=compDraft.nombre.trim()||compAuto(compDraft);const c=structuredClone({...compDraft,nombre});const i=compList().findIndex(a=>a.id===c.id);if(i<0)compList().push(c);else compList()[i]=c;saveState();compDraft=null;compRender();renderItems();}catch(e){alert(e.message);}}
 function compDelete(i){if(gsAllDraftItems().some(it=>it.recetaCompuestaId===compList()[i]?.id))return alert('Esta combinación está en uso. Quita el vínculo antes de eliminar.');if(confirm('¿Eliminar esta receta compuesta?')){compList().splice(i,1);saveState();compRender();}}
 function compSvg(c){try{const {b,x,y,w,h}=compBounds(c);return `<svg width="100%" height="230" viewBox="${x-.1} ${y-.1} ${w+.2} ${h+.2}" aria-label="Distribución de módulos">${b.map((a,i)=>`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" fill="#b9dbe9" stroke="#64748b" stroke-width=".025"/><text x="${a.x+a.w/2}" y="${a.y+a.h/2}" font-size=".12" text-anchor="middle">M${i+1}</text>`).join('')}</svg>`}catch(e){return escapeHtml(e.message)}}
@@ -4162,7 +4446,7 @@ function compSelect(i){compFocus=i;compAdjustPage=0;compPanelMode='montaje';comp
 function compGo(p){compPage=p;compRender();}
 function compPanel(which){compPanelMode=which;compRender();}
 function compRender(){const el=document.getElementById('comp-panel');if(!el)return;const E=escapeHtml;
- if(!compDraft){const list=compList(),pages=Math.max(1,Math.ceil(list.length/6));compPage=Math.max(0,Math.min(compPage,pages-1));el.innerHTML='<div class="taller-tools"><h2>Combinaciones</h2><button class="btn" onclick="compOpen()">+ Nueva combinación</button></div><div class="taller-list">'+list.slice(compPage*6,compPage*6+6).map((c,j)=>{const i=j+compPage*6;let review='Uniones revisadas';try{compValidateJoins(c)}catch{review='Pendiente revisar unión'}return '<div class="taller-card"><strong>'+E(c.nombre)+'</strong><div class="muted">'+c.modulos.length+' módulos · '+review+'</div><div class="taller-card-actions"><button class="btn sm" onclick="compOpen(compList()['+i+'].id)">Editar</button><button class="btn danger sm" onclick="compDelete('+i+')">Eliminar</button></div></div>'}).join('')+'</div>'+tallerPager(compPage,pages,'compGo')+(list.length?'':'<p class="muted">Combina una puerta, ventana o fijo que ya tenga su receta.</p>');return;}
+ if(!compDraft){const list=compList(),pages=Math.max(1,Math.ceil(list.length/6));compPage=Math.max(0,Math.min(compPage,pages-1));el.innerHTML='<div class="taller-tools"><h2>Combinaciones</h2><button class="btn" onclick="compOpen()">+ Nueva combinación</button></div><div class="taller-list">'+list.slice(compPage*6,compPage*6+6).map((c,j)=>{const i=j+compPage*6;let review='Uniones revisadas';try{compGeometry(c);try{compValidateJoins(c)}catch{review='Pendiente revisar unión'}}catch(e){review=e.message}return '<div class="taller-card"><strong>'+E(c.nombre)+'</strong><div class="muted">'+c.modulos.length+' módulos · '+review+'</div><div class="taller-card-actions"><button class="btn sm" onclick="compOpen(compList()['+i+'].id)">Editar</button><button class="btn danger sm" onclick="compDelete('+i+')">Eliminar</button></div></div>'}).join('')+'</div>'+tallerPager(compPage,pages,'compGo')+(list.length?'':'<p class="muted">Combina una puerta, ventana o fijo que ya tenga su receta.</p>');return;}
  const count=compDraft.modulos.length;compFocus=Math.max(0,Math.min(compFocus,count-1));const m=compDraft.modulos[compFocus],i=compFocus;
  let dims='';try{const q=compBounds(compDraft);dims=q.w.toFixed(3)+' × '+q.h.toFixed(3)+' m';}catch{}
  const selectBase='<div class="comp-addbar"><select id="comp-base"><option value="">Seleccionar producto existente</option>'+state.recetasBase.map(r=>'<option value="'+E(r.id)+'">'+E(r.nombre)+'</option>').join('')+'</select><button class="btn sm" onclick="compAdd()">+ Módulo</button></div>';
@@ -4170,7 +4454,7 @@ function compRender(){const el=document.getElementById('comp-panel');if(!el)retu
  const opts=(arr,v)=>arr.map(x=>'<option '+(x===v?'selected':'')+'>'+E(x)+'</option>').join('');
  let edit=m?'<div class="comp-edit"><div class="taller-title"><h3>M'+(i+1)+' · '+E(m.receta.nombre)+'</h3><button class="btn danger sm" onclick="compRemove('+i+')">Quitar módulo</button></div><div class="taller-tabs"><button class="btn '+(compPanelMode==='montaje'?'':'ghost')+'" onclick="compPanel(\'montaje\')">Montaje</button><button class="btn '+(compPanelMode==='piezas'?'':'ghost')+'" onclick="compPanel(\'piezas\')">Piezas y unión</button></div>'+(
  compPanelMode==='montaje'?'<div class="fg-grid grid"><div><label>Ancho (m)</label><input type="number" min=".01" step=".01" value="'+E(m.ancho)+'" onchange="compSet('+i+',\'ancho\',this.value)"></div><div><label>Alto (m)</label><input type="number" min=".01" step=".01" value="'+E(m.alto)+'" onchange="compSet('+i+',\'alto\',this.value)"></div></div>'+(i?'<label>Conectar con</label><select onchange="compSet('+i+',\'referencia\',this.value)">'+compDraft.modulos.slice(0,i).map((p,j)=>'<option value="'+E(p.id)+'" '+(p.id===m.referencia?'selected':'')+'>M'+(j+1)+' · '+E(p.receta.nombre)+'</option>').join('')+'</select><label>Posición respecto al otro módulo</label><div class="comp-positions">'+[['izquierda','← Izq.'],['derecha','Der. →'],['arriba','↑ Arriba'],['abajo','↓ Abajo'],['dentro','Dentro']].map(([v,l])=>'<button class="btn ghost sm '+(m.posicion===v?'active':'')+'" onclick="compSet('+i+',\'posicion\',\''+v+'\')">'+l+'</button>').join('')+'</div><label>Tipo de unión</label><select onchange="compSet('+i+',\'union\',this.value)">'+opts(['Separado','Compartido','Conector'],m.union)+'</select>'+(compNeedsReview(m)?'<button class="btn sm" onclick="compPanel(\'piezas\')">Revisar piezas de la unión →</button>':''):'<p class="muted">Primer módulo: espacio de referencia.</p>'):compAdjustments(m,i))+'</div>':'<div class="comp-edit muted">Añade el primer producto para empezar el montaje.</div>';
- el.innerHTML='<div class="taller-tools"><h2>Montar combinación</h2><div class="quick-actions"><button class="btn ghost sm" onclick="compDraft=null;compRender()">← Volver</button><button class="btn" onclick="compSave()">Guardar</button></div></div><label>Nombre de la combinación</label><input value="'+E(compDraft.nombre||compAuto(compDraft))+'" onchange="compDraft.nombre=this.value"><button class="btn ghost sm" onclick="compDraft.nombre=\'\';compRender()">Nombre automático</button>'+selectBase+'<div class="comp-board"><div class="comp-drawing">'+(count?compSvg(compDraft):'<p class="muted">Vista del montaje</p>')+'<div class="muted">'+E(dims)+'</div><div class="comp-modules">'+modules+'</div>'+tallerPager(compModPage,modPages,'compModGo')+'</div>'+edit+'</div>';
+ el.innerHTML='<div class="taller-tools"><h2>Montar combinación</h2><div class="quick-actions"><button class="btn ghost sm" onclick="gsCloseComp()">← Volver</button><button class="btn" onclick="compSave()">Guardar</button></div></div><label>Nombre de la combinación</label><input value="'+E(compDraft.nombre||compAuto(compDraft))+'" onchange="compDraft.nombre=this.value"><button class="btn ghost sm" onclick="compDraft.nombre=\'\';compRender()">Nombre automático</button>'+selectBase+'<div class="comp-board"><div class="comp-drawing">'+(count?compSvg(compDraft):'<p class="muted">Vista del montaje</p>')+'<div class="muted">'+E(dims)+'</div><div class="comp-modules">'+modules+'</div>'+tallerPager(compModPage,modPages,'compModGo')+'</div>'+edit+'</div>';
 }
 
 
@@ -4262,15 +4546,31 @@ function fmModeOptions(mode){return [['lineal','Longitud (m)'],['area','Superfic
 function fmDefaultMode(link){let m=state.catalogo.find(x=>x.id===link?.selectedCatalogId)||state.catalogo.find(x=>(x.logicalKey||computeLogicalKey(x))===link?.logicalKey);return m?.presentacion==='unidad'?'unidad':m?.presentacion==='lamina'||(m?.presentacion==='rollo'&&Number(m.ancho)>0)?'area':'lineal'}
 function fmVars(A,H,S){A=Number(A);H=Number(H);S=Number(S);if(!(Number.isFinite(A)&&A>0&&Number.isFinite(H)&&H>0&&Number.isSafeInteger(S)&&S>0))throw Error('Revisa ancho, alto y secciones: deben ser mayores que cero');return {A,H,S,AH:A/S,HH:H}}
 function ingKey(l){return l.selectedCatalogId?'id:'+l.selectedCatalogId:'key:'+l.logicalKey}
+const ingTrialCfg={a:'1.20',h:'1.20',s:'2',mode:'auto',cols:'2',rows:'3'};
+function ingTrialPanel(scope,grid){
+ const E=escapeHtml;
+ const field=(k,l,step='1')=>`<label>${l}<input type="number" inputmode="decimal" min="${step==='1'?'1':'.001'}" step="${step}" value="${E(ingTrialCfg[k])}" oninput="ingTrialChange('${scope}','${k}',this.value)"></label>`;
+ return `<div class="ing-trial-box"><strong>Prueba sin modificar el complemento</strong><div class="ing-trial-controls">${field('a','Ancho (m)','.01')}${field('h','Alto (m)','.01')}${field('s','Secciones')}${grid?`<label>Distribución<select onchange="ingTrialChange('${scope}','mode',this.value)"><option value="auto" ${ingTrialCfg.mode==='auto'?'selected':''}>Según altura</option><option value="manual" ${ingTrialCfg.mode==='manual'?'selected':''}>Personalizada</option></select></label><div id="ing-trial-manual-${scope}" style="display:contents" ${ingTrialCfg.mode==='auto'?'hidden':''}>${field('cols','Columnas')}${field('rows','Filas')}</div>`:''}</div><div id="ing-trial-output-${scope}" aria-live="polite"></div>${scope==='formula'?'<button type="button" class="btn secondary sm" onclick="ingMotorTrial()">Probar consumo</button><div id="ing-motor-result" aria-live="polite"></div>':''}</div>`;
+}
+function ingTrialGridRender(){const el=document.getElementById('ing-trial-grid-panel');if(!el)return;if(document.getElementById('ing-visual-type')?.value!=='grid'){el.innerHTML='';return;}el.innerHTML=ingTrialPanel('grid',true);ingTrialRefresh('grid');}
+function ingTrialChange(scope,k,v){if(!Object.hasOwn(ingTrialCfg,k))return;ingTrialCfg[k]=v;ingTrialRefresh(scope);}
+function ingTrialVars(){const vars=fmVars(ingTrialCfg.a,ingTrialCfg.h,ingTrialCfg.s),grid=document.getElementById('ing-visual-type')?.value==='grid';if(!grid)return vars;const p=ingTrialCfg.mode==='manual'?{custom:true,cols:Number(ingTrialCfg.cols),rows:Number(ingTrialCfg.rows)}:{};return ingVars({id:'trial',nombre:'Cuadrícula',visualType:'grid',gridRules:draftIngGridRules},{ingredientParams:{trial:p}},vars);}
+function ingTrialDrawing(v){
+ const cols=v.C,rows=v.F,ratio=v.A/v.H,w=ratio>=1?110:110*ratio,h=ratio>=1?110/ratio:110,x=(128-w)/2,y=(128-h)/2;
+ let diagram='';
+ if(cols<=40&&rows<=40){const line=(a,b,c,d)=>'<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="#175b7c" stroke-width="1.5"/>';diagram='<svg viewBox="0 0 128 128" role="img" aria-label="Cuadrícula de '+cols+' columnas y '+rows+' filas"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#dbeef6" stroke="#175b7c" stroke-width="2"/>'+Array.from({length:cols-1},(_,i)=>line(x+(i+1)*w/cols,y,x+(i+1)*w/cols,y+h)).join('')+Array.from({length:rows-1},(_,i)=>line(x,y+(i+1)*h/rows,x+w,y+(i+1)*h/rows)).join('')+'</svg>';}
+ return '<div class="ing-trial-visual">'+diagram+'<span><strong>'+cols+' columnas × '+rows+' filas</strong><br>'+v.V+' líneas verticales y '+v.L+' horizontales'+(!diagram?'<br>Vista gráfica limitada a 40 filas y columnas.':'')+'</span></div>';
+}
+function ingTrialRefresh(scope){const box=document.getElementById('ing-trial-output-'+scope);if(!box)return;const wrap=document.getElementById('ing-trial-manual-'+scope);if(wrap)wrap.hidden=ingTrialCfg.mode!=='manual';try{const v=ingTrialVars();box.innerHTML=v.C!==undefined?ingTrialDrawing(v):'<p class="muted">'+v.A+' × '+v.H+' m · '+v.S+' secciones</p>';}catch(e){box.textContent=e.message;}if(scope==='formula'){const out=document.getElementById('ing-motor-result');if(out)out.textContent='';}}
 function ingFormulaGo(p){ingFormulaPage=p;ingMotorRender();}
 function ingFormulaPreset(i,dir){const p=draftIngRows[i];if(!p||p.mode!=='lineal')return;p.q=dir==='v'?'V':'L';p.a=dir==='v'?'H':'A';ingMotorRender();}
 function ingMotorRender(){const el=document.getElementById('ing-motor-panel');if(!el)return;const E=escapeHtml;draftIngRows=draftIngRows.filter(p=>draftIngMateriales.some(l=>ingKey(l)===p.link));const pages=Math.max(1,Math.ceil(draftIngRows.length/4));ingFormulaPage=Math.max(0,Math.min(ingFormulaPage,pages-1));const grid=document.getElementById('ing-visual-type')?.value==='grid';
- el.innerHTML='<div class="taller-title"><h3>Piezas del complemento</h3><span class="muted">'+draftIngRows.length+' fórmulas</span></div>'+(draftIngMateriales.length?'<div class="comp-addbar"><select id="ing-motor-link">'+draftIngMateriales.map((l,i)=>'<option value="'+i+'">'+E(l.nombreBase)+' ('+E(l.familia)+')</option>').join('')+'</select><button class="btn sm" onclick="ingMotorAdd();ingFormulaGo(Math.floor((draftIngRows.length-1)/4))">+ Pieza</button></div>':'<button class="btn ghost sm" onclick="ingShowStage(\'materials\')">Agregar material del catálogo</button>')+'<p class="muted">A = ancho, H = alto, S = secciones, AH = ancho por sección.'+(grid?' V = líneas verticales, L = horizontales.':'')+'</p>'+draftIngRows.slice(ingFormulaPage*4,ingFormulaPage*4+4).map((p,j)=>{const i=j+ingFormulaPage*4;return '<div class="taller-material-row"><strong>'+E(p.name)+'</strong><div><label>Cantidad</label><input value="'+E(p.q)+'" oninput="draftIngRows['+i+'].q=this.value"></div><div><label>'+(p.mode==='area'?'Ancho (m)':'Longitud (m)')+'</label><input '+(p.mode==='unidad'?'disabled':'')+' value="'+E(p.mode==='unidad'?'—':p.a)+'" oninput="draftIngRows['+i+'].a=this.value"></div><div><label>Alto (m)</label><input '+(p.mode!=='area'?'disabled':'')+' value="'+E(p.mode==='area'?p.h:'—')+'" oninput="draftIngRows['+i+'].h=this.value"></div><div class="taller-row-action"><select aria-label="Tipo de consumo" onchange="draftIngRows['+i+'].mode=this.value;ingMotorRender()">'+fmModeOptions(p.mode)+'</select>'+(grid&&p.mode==='lineal'?'<button class="btn ghost sm" onclick="ingFormulaPreset('+i+',\'v\')">Vertical</button><button class="btn ghost sm" onclick="ingFormulaPreset('+i+',\'h\')">Horizontal</button>':'')+'<button class="btn danger sm" onclick="draftIngRows.splice('+i+',1);ingMotorRender()">Quitar</button></div></div>'}).join('')+tallerPager(ingFormulaPage,pages,'ingFormulaGo')+'<button class="btn secondary sm" onclick="ingMotorTrial()">Probar a 1.20 × 1.20 m</button><div id="ing-motor-result"></div>';
+ el.innerHTML='<div class="taller-title"><h3>Piezas del complemento</h3><span class="muted">'+draftIngRows.length+' fórmulas</span></div>'+(draftIngMateriales.length?'<div class="comp-addbar"><select id="ing-motor-link">'+draftIngMateriales.map((l,i)=>'<option value="'+i+'">'+E(l.nombreBase)+' ('+E(l.familia)+')</option>').join('')+'</select><button class="btn sm" onclick="ingMotorAdd();ingFormulaGo(Math.floor((draftIngRows.length-1)/4))">+ Pieza</button></div>':'<button class="btn ghost sm" onclick="ingShowStage(\'materials\')">Agregar material del catálogo</button>')+'<p class="muted">A = ancho, H = alto, S = secciones, AH = ancho por sección.'+(grid?' V = líneas verticales, L = horizontales.':'')+'</p>'+draftIngRows.slice(ingFormulaPage*4,ingFormulaPage*4+4).map((p,j)=>{const i=j+ingFormulaPage*4;return '<div class="taller-material-row"><strong>'+E(p.name)+'</strong><div><label>Cantidad</label><input value="'+E(p.q)+'" oninput="draftIngRows['+i+'].q=this.value"></div><div><label>'+(p.mode==='area'?'Ancho (m)':'Longitud (m)')+'</label><input '+(p.mode==='unidad'?'disabled':'')+' value="'+E(p.mode==='unidad'?'—':p.a)+'" oninput="draftIngRows['+i+'].a=this.value"></div><div><label>Alto (m)</label><input '+(p.mode!=='area'?'disabled':'')+' value="'+E(p.mode==='area'?p.h:'—')+'" oninput="draftIngRows['+i+'].h=this.value"></div><div class="taller-row-action"><select aria-label="Tipo de consumo" onchange="draftIngRows['+i+'].mode=this.value;ingMotorRender()">'+fmModeOptions(p.mode)+'</select>'+(grid&&p.mode==='lineal'?'<button class="btn ghost sm" onclick="ingFormulaPreset('+i+',\'v\')">Vertical</button><button class="btn ghost sm" onclick="ingFormulaPreset('+i+',\'h\')">Horizontal</button>':'')+'<button class="btn danger sm" onclick="draftIngRows.splice('+i+',1);ingMotorRender()">Quitar</button></div></div>'}).join('')+tallerPager(ingFormulaPage,pages,'ingFormulaGo') +ingTrialPanel('formula',grid);ingTrialRefresh('formula');
 }
 function ingMotorAdd(){let l=draftIngMateriales[Number(document.getElementById('ing-motor-link').value)];if(!l)return;draftIngRows.push({key:l.logicalKey,link:ingKey(l),name:l.nombreBase,mode:fmDefaultMode(l),q:'',a:'A',h:'H'});ingMotorRender()}
 function ingVars(ing,it,vars){if(ing.visualType!=='grid')return vars;const p=it.ingredientParams?.[ing.id]||{};const g=p.custom?p:getAutoGridForHeight(vars.H,ing.gridRules);if(!Number.isSafeInteger(g.cols)||!Number.isSafeInteger(g.rows)||g.cols<1||g.rows<1)throw Error('Configura las filas y columnas de '+ing.nombre);return {...vars,C:g.cols,F:g.rows,V:g.cols-1,L:g.rows-1}}
 function ingValidateDraft(){if(!draftIngRows.length)return;const vt=document.getElementById('ing-visual-type').value;const vars=ingVars({id:'draft',nombre:'Cuadrícula',visualType:vt,gridRules:draftIngGridRules},{ingredientParams:{draft:{cols:2,rows:3,custom:true}}},fmVars(1.2,1.2,2));fmCalculate(draftIngRows,vars);}
-function ingMotorTrial(){const el=document.getElementById('ing-motor-result');try{ingValidateDraft();if(!draftIngRows.length)throw Error('Añade una pieza primero.');const vars=ingVars({id:'draft',nombre:'Cuadrícula',visualType:document.getElementById('ing-visual-type').value,gridRules:draftIngGridRules},{ingredientParams:{draft:{cols:2,rows:3,custom:true}}},fmVars(1.2,1.2,2));el.innerHTML=fmCalculate(draftIngRows,vars).map(p=>`<p>${escapeHtml(p.name)}: ${p.total.toFixed(3)} ${p.mode==='area'?'m²':p.mode==='lineal'?'m':'unidades'}</p>`).join('')}catch(e){el.textContent=e.message}}
+function ingMotorTrial(){const el=document.getElementById('ing-motor-result');if(!el)return;try{if(!draftIngRows.length)throw Error('Añade una pieza primero.');const vars=ingTrialVars();el.innerHTML=fmCalculate(draftIngRows,vars).map(p=>'<p>'+escapeHtml(p.name)+': '+p.total.toFixed(3)+' '+(p.mode==='area'?'m²':p.mode==='lineal'?'m':'unidades')+'</p>').join('');}catch(e){el.textContent=e.message;}}
 function gsClearLegacy(i){if(!confirm('Confirma que los refuerzos y batientes necesarios están configurados como ingredientes. ¿Quitar los indicadores antiguos?'))return;state.items[i].refuerzo=false;state.items[i].batiente=false;saveState();renderItems()}
 function fmRecipeRows(r,A,H){if(!r?.motor?.rows?.length)throw Error('Selecciona una receta con fórmulas guardadas');const vars=fmVars(A,H,r.secciones),rows=fmCalculate(r.motor.rows,vars);for(const l of [...(r.perfiles||[]),...(r.accesorios||[])])if(!rows.some(p=>p.key===l.logicalKey))throw Error('Falta fórmula: '+l.nombreBase);const linkedKeys=new Set([...(r.perfiles||[]),...(r.accesorios||[])].map(l=>l.logicalKey));if(rows.some(p=>p.key!=='vidrio'&&!linkedKeys.has(p.key)))throw Error('Revisa fórmulas de materiales ya no vinculados');if(!fmNoGlass(r)&&!rows.some(p=>p.key==='vidrio'&&p.qv>0))throw Error('Falta fórmula de vidrio');if(fmNoGlass(r)&&rows.some(p=>p.key==='vidrio'&&p.qv>0))throw Error('La receta sin vidrio contiene una pieza de vidrio');return rows;}
 function gsRowsCost(rows,r,it){let materials=0;for(const p of rows){if(!p.qv)continue;const m=p.key==='vidrio'?state.catalogo.find(x=>x.id===it.vidrioCatalogoId&&x.rubro==='vidrio'):resolveMaterialByFinish({logicalKey:p.key},r.familia,it.acabado).material;materials+=gsMaterialCost(p,m);}return materials;}
@@ -4284,7 +4584,7 @@ function compRows(m,A,H){let r=compBase(m),v=fmVars(A,H,r.secciones);if(compNeed
 function compValidateJoins(c){for(const m of c.modulos){if(!compNeedsReview(m))continue;if(!m.reviewed||!Array.isArray(m.overrideRows))throw Error('Confirma las piezas de la unión de '+m.receta.nombre);const p=c.modulos.find(x=>x.id===m.referencia);const changed=x=>Array.isArray(x?.overrideRows)&&JSON.stringify(x.overrideRows)!==JSON.stringify(compBase(x).motor?.rows||[]);if((m.union==='Compartido'||m.union==='Conector')&&!changed(m)&&!changed(p))throw Error('Ajusta las cantidades reales o el conector de la unión compartida.');}}
 function compQuoteOption(it,m){return (it.compositeOptions||{})[m.id]||{acabado:'',vidrioCatalogoId:'',ingredientesActivos:[],ingredientParams:{}}}
 function compCommercialDescription(c,it){return c.nombre+' — '+c.modulos.map(m=>{const r=compBase(m),o=compQuoteOption(it,m),v=state.catalogo.find(x=>x.id===o.vidrioCatalogoId);const extras=(o.ingredientesActivos||[]).map(id=>state.ingredientes.find(g=>g.id===id)?.descTexto).filter(Boolean);return `${r.tipoProducto} de ${r.secciones} secc. en ${r.familia}${o.acabado?' '+o.acabado:''}${!fmNoGlass(r)&&v?', vidrio '+[v.tipoVidrio,v.colorVidrio,v.espesorVidrio].filter(Boolean).join(' '):''}${extras.length?', con '+extras.join(', '):''}`}).join(' + ')+'.';}
-function selectItemComposite(idx,id){let c=compList().find(x=>x.id===id);if(!c)return;let it=state.items[idx],b=compBounds(c);it.recetaCompuestaId=id;it.recetaBaseId='';it.ancho=Number(b.w.toFixed(6));it.alto=Number(b.h.toFixed(6));it.compositeOptions={};it.ingredientesActivos=[];saveState();renderItems();}
+function selectItemComposite(idx,id){let c=compList().find(x=>x.id===id);if(!c)return;let b;try{b=compBounds(c)}catch(e){alert('Revisa la receta compuesta: '+e.message);renderItems();return;}let it=state.items[idx];it.recetaCompuestaId=id;it.recetaBaseId='';it.ancho=Number(b.w.toFixed(6));it.alto=Number(b.h.toFixed(6));it.compositeOptions={};it.ingredientesActivos=[];saveState();renderItems();}
 function compItemSet(i,mid,k,value){let it=state.items[i];it.compositeOptions ||= {};it.compositeOptions[mid] ||= {};it.compositeOptions[mid][k]=value;saveState();renderItems()}
 function compItemIngredient(i,mid,id,checked){let it=state.items[i];it.compositeOptions ||= {};let o=it.compositeOptions[mid] ||= {};o.ingredientesActivos ||= [];o.ingredientesActivos=checked?[...new Set([...o.ingredientesActivos,id])]:o.ingredientesActivos.filter(x=>x!==id);saveState();renderItems()}
 function compItemGrid(i,mid,id,k,v){let it=state.items[i],o=it.compositeOptions[mid] ||= {},c=compList().find(x=>x.id===it.recetaCompuestaId),a=compScaled(c,it).find(x=>x.id===mid),g=state.ingredientes.find(x=>x.id===id),auto=getAutoGridForHeight(a.h,g.gridRules);o.ingredientParams ||= {};let p=o.ingredientParams[id] ||= {cols:auto.cols||2,rows:auto.rows||2};p[k]=Number(v);p.custom=true;saveState();renderItems()}
@@ -4321,11 +4621,11 @@ async function gsWithHistory(fn){if(gsLoadFailure)return alert("No se puede escr
 function gsSnapshot(status,t=gsTotals()){return structuredClone({status,header:state.header,items:state.items,commercial:gsSettings(),totals:t,lines:state.items.map((it,i)=>({code:it.codigo,qty:it.cant,description:buildAutoCommercialDescription(it),width:it.ancho,height:it.alto,unit:t.items[i]?.unit,total:t.items[i]?.total})),updated:new Date().toISOString()});}
 function gsDraftId(){state.header.quoteId ||= gsId();state.header.createdDate ||= gsLocalDate();return state.header.quoteId;}
 function gsDraftStatus(){const el=document.getElementById('gs-draft-status');if(el)el.textContent=state.header.migratedCopy?'Copia editable del documento anterior · sin folio':state.header.quoteId?'Borrador · sin folio comercial':'Cotización nueva · sin folio comercial';}
-async function gsSaveQuote(){saveHeader();if(!state.header.cliente.trim()||!state.items.length)return alert('Agrega el cliente y al menos un producto.');return gsWithHistory(()=>{const list=gsHistoryList();const id=gsDraftId();const old=list.find(q=>q.header.quoteId===id);if(old&&gsStatus(old)!=='draft')throw Error('Este documento ya fue emitido. Crea un borrador nuevo.');const record=gsSnapshot('draft');record.header.folio=old?.header.folio||'';if(old)list[list.indexOf(old)]=record;else list.push(record);gsStoreHistory(list);gsDraftStatus();alert('Borrador guardado. El folio se asignará al emitir.');return true;});}
+async function gsSaveQuote(){if(!gsPriceGate(gsSaveQuote))return;saveHeader();if(!state.header.cliente.trim()||!state.items.length)return alert('Agrega el cliente y al menos un producto.');return gsWithHistory(()=>{const list=gsHistoryList();const id=gsDraftId();const old=list.find(q=>q.header.quoteId===id);if(old&&gsStatus(old)!=='draft')throw Error('Este documento ya fue emitido. Crea un borrador nuevo.');const record=gsSnapshot('draft');record.header.folio=old?.header.folio||'';if(old)list[list.indexOf(old)]=record;else list.push(record);gsStoreHistory(list);gsDraftStatus();alert('Borrador guardado. El folio se asignará al emitir.');return true;});}
 function gsNewQuote(){if(!confirm('¿Crear otra cotización? Guarda los cambios si quieres conservarlos.'))return;gsResetDraft();}
 function gsResetDraft(){state.header={folio:'',cliente:'',proyecto:'',dir:''};state.items=[];gsSettings().date=gsLocalDate();gsSettings().specs='';gsOpenItem=-1;saveState();applyHeaderToInputs();gsSettingsRender();renderItems();gsDraftStatus();}
-function gsPreview(){saveHeader();const t=gsTotals();if(!state.header.cliente.trim())return alert('Escribe el nombre del cliente.');if(!t.valid)return alert('Hay productos o precios pendientes. Revisa el detalle interno de costos.');gsRenderDocument(gsSnapshot('draft',t));}
-async function gsEmit(){saveHeader();const t=gsTotals();if(!t.valid||!state.header.cliente.trim())return alert('Completa los datos y precios antes de emitir.');if(!confirm('¿Emitir esta cotización? Sus precios y condiciones quedarán guardados y no se podrán modificar.'))return;return gsWithHistory(()=>{const list=gsHistoryList();const id=gsDraftId();const old=list.find(q=>q.header.quoteId===id);if(old&&gsStatus(old)!=='draft')throw Error('Ya fue emitida.');const now=gsLocalDate();const q=gsSnapshot('issued',gsTotals());if(!q.totals.valid)throw Error('Los precios ya no están completos.');q.header.folio=old?.header.folio||gsNextFolio(now,list);q.header.createdDate=now;q.commercial.date=now;q.issuedAt=new Date().toISOString();if(old)list[list.indexOf(old)]=q;else list.push(q);gsStoreHistory(list);gsResetDraft();gsRenderDocument(q);return true;});}
+function gsPreview(){if(!gsPriceGate(gsPreview))return;saveHeader();const t=gsTotals();if(!state.header.cliente.trim())return alert('Escribe el nombre del cliente.');if(!t.valid)return alert('Hay productos o precios pendientes. Revisa el detalle interno de costos.');gsRenderDocument(gsSnapshot('draft',t));}
+async function gsEmit(){if(!gsPriceGate(gsEmit))return;saveHeader();const t=gsTotals();if(!t.valid||!state.header.cliente.trim())return alert('Completa los datos y precios antes de emitir.');if(!confirm('¿Emitir esta cotización? Sus precios y condiciones quedarán guardados y no se podrán modificar.'))return;return gsWithHistory(()=>{const list=gsHistoryList();const id=gsDraftId();const old=list.find(q=>q.header.quoteId===id);if(old&&gsStatus(old)!=='draft')throw Error('Ya fue emitida.');const now=gsLocalDate();const q=gsSnapshot('issued',gsTotals());if(!q.totals.valid)throw Error('Los precios ya no están completos.');q.header.folio=old?.header.folio||gsNextFolio(now,list);q.header.createdDate=now;q.commercial.date=now;q.issuedAt=new Date().toISOString();if(old)list[list.indexOf(old)]=q;else list.push(q);gsStoreHistory(list);gsResetDraft();gsRenderDocument(q);return true;});}
 function gsClose(){document.getElementById('gs-preview').hidden=true;document.body.classList.remove('gs-preview-open');}
 function gsShowOverlay(){const el=document.getElementById('gs-preview');el.hidden=false;document.body.classList.add('gs-preview-open');el.scrollTop=0;return el;}
 function gsMoney(v){return Number.isFinite(v)?Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'Pendiente';}
@@ -4414,7 +4714,7 @@ function fmGuiRefresh(){
  const count=document.getElementById('fg-count');if(count){const links=fmGuiLinks(r);count.textContent=links.filter(l=>fmDraft.rows.some(p=>p.key===l.key&&!p._guidedPending)).length+'/'+links.length+' materiales comprobados';}
  const status=document.getElementById('fg-pending');if(status){const missing=fmGuiMissing(r).length,pending=fmDraft.rows.filter(p=>p._guidedPending).length;status.textContent=missing||pending?missing+' materiales sin fórmula · '+pending+' piezas sin comprobar':'Todas las piezas vinculadas tienen fórmula.';}
  const a=document.getElementById('fm-result');if(a)a.textContent='';
- glTrialRefresh();
+ fmPendingRefresh();glTrialRefresh();
 }
 function fmGuiTrial(field,val){if(field==='a')fmGuiA=val;else fmGuiH=val;fmGuiRefresh()}
 
@@ -4427,12 +4727,12 @@ function fmGuiRemove(i){if(!confirm('¿Quitar esta pieza? Si ya estaba vinculada
 function fmGuiEdit(i){fmGuiOpen=i;fmFocusNew(i);fmRender();document.getElementById('fg-edit-'+i)?.scrollIntoView?.({block:'nearest'});document.getElementById('gl-input-'+i+'-q')?.focus?.();}
 function fmGuiMode(i,v){fmGuiMessage='';fmDraft.rows[i].mode=v;fmDraft.rows[i]._guidedPending=true;fmRender()}
 
-function fmGuiFromRecipe(id){if(fmDraft?.id!==id&&fmGuiDirty()&&!confirm('Tienes fórmulas sin guardar. ¿Cambiar de receta?'))return;let r=state.recetasBase.find(x=>x.id===id);if(!r)return;if(fmDraft?.id!==id){fmDraft={id:r.id,rows:structuredClone(r.motor?.rows||[])};fmPart=0;fmPage=0;fmGuiOpen=-1;fmGuiMessage='';}switchRecetasSubtab('motor');document.getElementById('fm-panel')?.scrollIntoView?.({block:'start'});}
-function fmGuiBack(){switchRecetasSubtab('recetas-base');document.getElementById('rb-list-container')?.scrollIntoView?.({block:'start'});}
+function fmGuiFromRecipe(id){if(gsRecipeView!=='motor'&&!gsLeaveRecipe(gsRecipeView))return;if(fmDraft?.id!==id&&fmGuiDirty()&&!confirm('Tienes fórmulas sin guardar. ¿Cambiar de receta?'))return;let r=state.recetasBase.find(x=>x.id===id);if(!r)return;if(fmDraft?.id!==id){fmDraft={id:r.id,rows:structuredClone(r.motor?.rows||[])};fmPart=0;fmPage=0;fmGuiOpen=-1;fmGuiMessage='';fmInitialPart();}switchRecetasSubtab('motor');document.getElementById('fm-panel')?.scrollIntoView?.({block:'start'});}
+function fmGuiBack(){if(!switchRecetasSubtab('recetas-base'))return;document.getElementById('rb-list-container')?.scrollIntoView?.({block:'start'});}
 fmOpen=function(){
  const id=document.getElementById('fm-recipe').value;
  if(fmGuiDirty()&&!confirm('Tienes fórmulas sin guardar. ¿Cambiar de receta sin guardarlas?')){document.getElementById('fm-recipe').value=fmDraft.id;return;}
- let r=state.recetasBase.find(x=>x.id===id);fmDraft=r?{id:r.id,rows:structuredClone(r.motor?.rows||[])}:null;fmPart=0;fmPage=0;fmGuiOpen=-1;fmGuiMessage='';fmRender();
+ let r=state.recetasBase.find(x=>x.id===id);fmDraft=r?{id:r.id,rows:structuredClone(r.motor?.rows||[])}:null;fmPart=0;fmPage=0;fmGuiOpen=-1;fmGuiMessage='';fmInitialPart();fmRender();
 };
 
 
@@ -4536,8 +4836,27 @@ function fmGuiDirty(){let r=fmGuiRecipe();return !!r&&((fmDraft.removedLinks||[]
 function fmPartFocus(j){fmPart=j;fmPage=0;fmRender();}
 function fmPartPage(n){fmPage=Math.max(0,n);fmRender();}
 function fmFocusNew(i){const p=fmDraft.rows[i];fmPart=FM_PARTS.findIndex(([k])=>k===fmCompactRole(p));const entries=fmDraft.rows.map((p,i)=>({p,i})).filter(x=>fmCompactRole(x.p)===FM_PARTS[fmPart][0]);fmPage=Math.floor(entries.findIndex(x=>x.i===i)/5);}
+function fmPendingTarget(){
+ const r=fmGuiRecipe();if(!r)return null;
+ const rows=fmDraft.rows.map((p,i)=>({p,i})).filter(x=>x.p._guidedPending);
+ const links=fmGuiLinks(r),missing=fmGuiMissing(r);
+ for(let j=0;j<FM_PARTS.length;j++){const role=FM_PARTS[j][0],p=rows.find(x=>fmCompactRole(x.p)===role);if(p)return {name:p.p.name,j,i:p.i};const l=missing.find(x=>(x.key==='vidrio'?'Vidrio':fmRole(x.name))===role);if(l)return {name:l.name,j,link:links.findIndex(x=>x.key===l.key)};}
+ return null;
+}
+function fmInitialPart(){const r=fmGuiRecipe();if(!r)return;const t=fmPendingTarget();if(t){fmPart=t.j;if(t.i!==undefined)fmFocusNew(t.i);else fmPage=Math.floor(fmDraft.rows.filter(p=>fmCompactRole(p)===FM_PARTS[t.j][0]).length/5);return;}if(fmDraft.rows.length)fmFocusNew(0);}
+function fmPendingRefresh(){const t=fmPendingTarget(),b=document.getElementById('fm-next-pending'),n=document.getElementById('fm-next-name');if(b)b.disabled=!t;if(n)n.textContent=t?'Siguiente: '+t.name+' · '+FM_PARTS[t.j][1]:'No quedan piezas pendientes de comprobar.';}
+function fmNextPending(){const t=fmPendingTarget();if(!t){document.querySelector('#fm-panel .fg-save')?.scrollIntoView?.({block:'nearest'});return;}if(t.i!==undefined){fmGuiEdit(t.i);return;}fmGuiAddIndex(t.link);}
 function fmPartCount(k,r,missing){return fmDraft.rows.filter(p=>fmCompactRole(p)===k).length+missing.filter(l=>(l.key==='vidrio'?'Vidrio':fmRole(l.name))===k).length;}
-function fmDiagram(){return '<div class="fm-diagram '+('fm-diagram-'+fmPart)+'" role="img" aria-label="Esquema conceptual de una ventana de dos hojas, señalando la parte activa"><i class="fd-top"></i><i class="fd-bottom"></i><i class="fd-left"></i><i class="fd-right"></i><i class="fd-sash fd-sash1"></i><i class="fd-sash fd-sash2"></i><i class="fd-center"></i><i class="fd-screen"></i><i class="fd-lock"></i></div>';}
+function fmDiagram(){
+ const r=fmGuiRecipe(),t=String(r?.tipoProducto||'Producto'),lower=t.toLowerCase(),door=lower.includes('puerta'),fixed=lower.includes('fijo'),rail=lower.includes('barandal'),s=Math.max(1,Math.min(50,Number(r?.secciones)||1)),draw=Math.min(12,s),x=door?42:14,y=9,w=door?76:132,h=door?98:84,active='#1672a6',normal='#748a98',color=j=>fmPart===j?active:normal;
+ const split=w/draw,panes=Array.from({length:draw},(_,i)=>{const a=x+i*split;return '<rect x="'+(a+2)+'" y="'+(y+3)+'" width="'+Math.max(1,split-4)+'" height="'+(h-6)+'" fill="'+(fmPart===7?'#9ed7f1':'#e4f0f4')+'" stroke="'+color(3)+'" stroke-width="'+(fmPart===3?2.5:1)+'"/>'}).join('');
+ const lines=Array.from({length:Math.max(0,draw-1)},(_,i)=>'<line x1="'+(x+(i+1)*split)+'" y1="'+y+'" x2="'+(x+(i+1)*split)+'" y2="'+(y+h)+'" stroke="'+color(4)+'" stroke-width="'+(fmPart===4?3:1)+'"/>').join('');
+ const handles=!fixed&&!rail?Array.from({length:draw},(_,i)=>'<rect x="'+(x+(i+1)*split-7)+'" y="'+(y+h/2-4)+'" width="3" height="8" rx="1" fill="'+color(6)+'"/>').join(''):'';
+ const mesh=fmPart===5?'<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+Math.max(1,split-6)+'" height="'+(h-6)+'" fill="url(#fm-mesh)" stroke="'+active+'"/>':'';
+ const arrow=lower.includes('corrediza')?'<path d="M'+(x+w/2-12)+' '+(y+h-13)+' h24 m-5 -4 l5 4 -5 4" fill="none" stroke="#416274" stroke-width="1.5"/>':'';
+ const swing=lower.includes('abatible')||lower.includes('proyectable')?'<path d="M'+(x+4)+' '+(y+h-4)+' L'+(x+split-4)+' '+(y+4)+'" fill="none" stroke="#738c9a" stroke-dasharray="3 3"/>':'';
+ return '<div class="fm-diagram" role="img" aria-label="'+escapeHtml(t+' de '+s+' secciones, esquema de '+FM_PARTS[fmPart][1])+'"><svg viewBox="0 0 160 112" aria-hidden="true"><defs><pattern id="fm-mesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#6da5bc" stroke-width=".6"/></pattern></defs>'+panes+lines+handles+mesh+arrow+swing+'<g stroke-width="3" fill="none"><path d="M'+x+' '+y+' H'+(x+w)+'" stroke="'+color(0)+'"/><path d="M'+x+' '+(y+h)+' H'+(x+w)+'" stroke="'+color(1)+'"/><path d="M'+x+' '+y+' V'+(y+h)+' M'+(x+w)+' '+y+' V'+(y+h)+'" stroke="'+color(2)+'"/></g></svg></div>';
+}
 function fmCatalogChoose(j){if(fmPart!==j){fmPart=j;fmPage=0;fmRender();}if(FM_PARTS[j][0]==='Vidrio'){const r=fmGuiRecipe();if(!r||fmNoGlass(r))return;fmGuiAddIndex(fmGuiLinks(r).findIndex(x=>x.key==='vidrio'));return;}let box=document.getElementById('fm-add-part');if(box)box.value=String(j);document.getElementById('fm-add-controls')?.scrollIntoView?.({block:'nearest'});document.getElementById('fm-catalog-search')?.focus?.();fmCatalogOptions();}
 function fmCatalogGroups(){const r=fmGuiRecipe();return r?getLogicalMaterialGroups(fmCatalogQuery).filter(g=>g.familia===r.familia).sort((a,b)=>a.nombreBase.localeCompare(b.nombreBase,'es')):[];}
 function fmCatalogOptions(){const el=document.getElementById('fm-catalog');if(!el)return;const E=escapeHtml,groups=fmCatalogGroups();el.innerHTML='<option value="">'+(groups.length?'Elegir material':'Sin coincidencias')+'</option>'+groups.map(g=>`<option value="${E(g.logicalKey)}">${E(g.nombreBase)} · ${E(g.presentacion||g.rubro)}</option>`).join('');}
@@ -4548,10 +4867,10 @@ function fmCompactMove(i,j){const p=fmDraft.rows[i];if(!p||p.key==='vidrio'||!FM
 function fmCompactUnlink(index){let r=fmGuiRecipe(),l=fmGuiLinks(r)[index];if(!l||l.key==='vidrio'||fmDraft.rows.some(p=>p.key===l.key))return;if(!confirm('¿Desvincular '+l.name+' de esta receta? El catálogo no cambiará. El cambio se aplica al guardar.'))return;fmDraft.removedLinks=[...new Set([...(fmDraft.removedLinks||[]),l.key])];fmRender()}
 function fmCompactDuplicate(i){let p=fmDraft.rows[i];if(!p)return;let copy=structuredClone(p);copy.q='';copy.a='';copy.h='';copy._guidedPending=true;delete copy._guiCustom;fmDraft.rows.push(copy);fmGuiOpen=fmDraft.rows.length-1;fmFocusNew(fmGuiOpen);fmRender();document.getElementById('fg-edit-'+fmGuiOpen)?.scrollIntoView?.({block:'nearest'});document.getElementById('gl-input-'+fmGuiOpen+'-q')?.focus?.();}
 function fmCompactFormula(i,p,field,label){const E=escapeHtml,raw=p[field]??'',ary=field==='q'?(p._guiCustom?.q==='fixed'?'Cantidad fija':'Cantidad'):(field==='h'?'Alto':'Longitud o ancho');return `<label class="fm-direct-field"><span>${E(label)}</span><input id="gl-input-${i}-${field}" aria-label="${field==='q'&&p._guiCustom?.q==='fixed'?'Cantidad fija':E(ary)+': '+E(p.name)}" value="${E(raw)}" oninput="fmGuiChanged(${i},'${field}',this.value)" placeholder="${field==='q'?'Ej. 2 o S':field==='h'?'H':'A o AH'}" autocomplete="off" spellcheck="false"></label>`}
-function fmCompactRow(p,i,r){const E=escapeHtml,role=fmCompactRole(p),isGlass=p.key==='vidrio';return `<div class="fm-direct-row" id="fg-edit-${i}"><div class="fm-direct-name"><strong>${E(p.name)}</strong><small id="fg-status-${i}" class="fg-status">${p._guidedPending?'Sin comprobar':'Comprobada'}</small></div><div class="fm-direct-measures">${!isGlass?`<label class="fm-direct-field fm-unit"><span>Consumo</span><select onchange="fmGuiMode(${i},this.value)">${fmModeOptions(p.mode)}</select></label>`:''}${fmCompactFormula(i,p,'q','Cant.')}${p.mode!=='unidad'?fmCompactFormula(i,p,'a',p.mode==='area'?'Ancho (m)':'Long. (m)'):''}${p.mode==='area'?fmCompactFormula(i,p,'h','Alto (m)'):''}</div><div class="fm-direct-total"><span class="fm-direct-muted" id="fg-result-${i}">${E(fmGuiResult(p,r))}</span><div class="fm-direct-actions">${!isGlass?`<label class="fm-move"><span class="sr-only">Mover a otra parte</span><select aria-label="Mover ${E(p.name)} a otra parte" onchange="fmCompactMove(${i},Number(this.value))">${FM_PARTS.map(([k,n],j)=>k==='Vidrio'?'':`<option value="${j}" ${k===role?'selected':''}>${E(n)}</option>`).join('')}</select></label>`:''}<button type="button" class="btn secondary sm" onclick="fmGuiComplete(${i})">Comprobar pieza</button><button type="button" class="btn ghost sm" onclick="fmCompactDuplicate(${i})">Otro corte</button><button type="button" class="btn danger sm" onclick="fmGuiRemove(${i})" aria-label="Quitar ${E(p.name)}">Quitar</button></div></div>${!isGlass&&p.mode!=='unidad'?`<div class="fm-glass-shortcuts"><span>${p.mode==='area'?'Ancho:':'Longitud:'}</span><button type="button" onclick="glQuick(${i},'a','A')">Ancho total</button><button type="button" onclick="glQuick(${i},'a','H')">Alto total</button><button type="button" onclick="glQuick(${i},'a','AH')">Por sección</button><button type="button" onclick="glQuick(${i},'a','A/2')">Medio ancho</button>${p.mode==='area'?`<button type="button" onclick="glQuick(${i},'h','H')">Alto H</button>`:''}</div>`:''}${isGlass?`<div class="fm-glass-shortcuts"><span>Atajos de vidrio:</span><button type="button" onclick="glQuick(${i},'q','S')">Cant. S</button><button type="button" onclick="glQuick(${i},'a','A/S')">Ancho A/S</button><button type="button" onclick="glQuick(${i},'a','A/2')">Ancho A/2</button><button type="button" onclick="glQuick(${i},'h','H')">Alto H</button><button type="button" onclick="glQuick(${i},'h','H/2')">Alto H/2</button></div>`:''}</div>`;}
+function fmCompactRow(p,i,r){const E=escapeHtml,role=fmCompactRole(p),isGlass=p.key==='vidrio';return `<div class="fm-direct-row" id="fg-edit-${i}"><div class="fm-direct-name"><strong>${E(p.name)}</strong><small id="fg-status-${i}" class="fg-status">${p._guidedPending?'Sin comprobar':'Comprobada'}</small></div><div class="fm-direct-measures">${!isGlass?`<label class="fm-direct-field fm-unit"><span>Consumo</span><select onchange="fmGuiMode(${i},this.value)">${fmModeOptions(p.mode)}</select></label>`:''}${fmCompactFormula(i,p,'q','Cant.')}${p.mode!=='unidad'?fmCompactFormula(i,p,'a',p.mode==='area'?'Ancho (m)':'Long. (m)'):''}${p.mode==='area'?fmCompactFormula(i,p,'h','Alto (m)'):''}</div><div class="fm-direct-total"><span class="fm-direct-muted" id="fg-result-${i}">${E(fmGuiResult(p,r))}</span><div class="fm-direct-actions">${!isGlass?`<label class="fm-move"><span class="sr-only">Mover a otra parte</span><select aria-label="Mover ${E(p.name)} a otra parte" onchange="fmCompactMove(${i},Number(this.value))">${FM_PARTS.map(([k,n],j)=>k==='Vidrio'?'':`<option value="${j}" ${k===role?'selected':''}>${E(n)}</option>`).join('')}</select></label>`:''}<button type="button" class="btn secondary sm" onclick="fmGuiComplete(${i})">Comprobar pieza</button><button type="button" class="btn ghost sm" onclick="fmCompactDuplicate(${i})">Otro corte</button><button type="button" class="btn danger sm" onclick="fmGuiRemove(${i})" aria-label="Quitar ${E(p.name)}">Quitar</button></div></div>${!isGlass&&p.mode!=='unidad'?`<div class="fm-glass-shortcuts"><span>${p.mode==='area'?'Ancho:':'Longitud:'}</span><button type="button" onclick="glQuick(${i},'a','A')">Ancho total</button><button type="button" onclick="glQuick(${i},'a','H')">Alto total</button><button type="button" onclick="glQuick(${i},'a','AH')">Por sección</button><button type="button" onclick="glQuick(${i},'a','A/2')">Medio ancho</button>${p.mode==='area'?`<button type="button" onclick="glQuick(${i},'h','H')">Alto H</button>`:''}</div>`:''}${isGlass?`<div class="fm-glass-shortcuts"><span>Atajos de vidrio:</span><button type="button" onclick="glQuick(${i},'q','S')">Cant. S</button><button type="button" onclick="glQuick(${i},'a','A/S')">Ancho A/S</button><button type="button" onclick="glQuick(${i},'a','A/2')">Ancho A/2</button><button type="button" onclick="glQuick(${i},'a','A/3')">Ancho A/3</button><button type="button" onclick="glQuick(${i},'h','H')">Alto H</button><button type="button" onclick="glQuick(${i},'h','H/2')">Alto H/2</button></div>`:''}</div>`;}
 function fmCompactGroup(r,links,missing,role,short,j){const E=escapeHtml,rows=fmDraft.rows.map((p,i)=>({p,i})).filter(x=>fmCompactRole(x.p)===role),pending=missing.filter(l=>(l.key==='vidrio'?'Vidrio':fmRole(l.name))===role);const pages=Math.max(1,Math.ceil((rows.length+pending.length)/5));fmPage=Math.min(fmPage,pages-1);const start=fmPage*5,end=start+5,visibleRows=rows.slice(start,end),visiblePending=pending.slice(Math.max(0,start-rows.length),Math.max(0,end-rows.length));let title=role==='Marco superior'?'Contramarco · arriba':role==='Base inferior'?'Contramarco · abajo':role==='Marco lateral'?'Contramarco · laterales':role==='Hoja'?'Hojas':role==='Otra pieza'?'Otras piezas':role;return `<section class="fm-part" id="fm-part-${j}"><div class="fm-part-head"><h3>${E(title)} <span class="fm-part-count">${rows.length}</span></h3><button type="button" class="btn ghost sm" onclick="fmCatalogChoose(${j})" ${role==='Vidrio'&&fmNoGlass(r)?'disabled':''}>${role==='Vidrio'?'+ Tamaño de vidrio':'+ Agregar pieza'}</button></div>${visibleRows.map(({p,i})=>fmCompactRow(p,i,r)).join('')}${visiblePending.map(l=>`<div class="fm-pending-row"><span>${E(l.name)} · sin fórmula</span><button type="button" class="btn sm" onclick="fmGuiAddIndex(${links.findIndex(x=>x.key===l.key)})">Configurar</button>${l.key==='vidrio'?'':`<button type="button" class="btn ghost sm" onclick="fmCompactUnlink(${links.findIndex(x=>x.key===l.key)})">Desvincular</button>`}</div>`).join('')}${!rows.length&&!pending.length?`<p class="fm-empty">${role==='Vidrio'&&fmNoGlass(r)?'No aplica a esta receta.':'Sin piezas asignadas.'}</p>`:''}${pages>1?`<div class="fm-page-nav"><button type="button" class="btn ghost sm" onclick="fmPartPage(${fmPage-1})" ${fmPage===0?'disabled':''}>Anterior</button><span>Página ${fmPage+1} de ${pages}</span><button type="button" class="btn ghost sm" onclick="fmPartPage(${fmPage+1})" ${fmPage===pages-1?'disabled':''}>Siguiente</button></div>`:''}</section>`;}
 fmPreview=function(save){const r=fmGuiRecipe(),el=document.getElementById('fm-result');if(!r||!el)return;try{const A=Number(fmGuiA),H=Number(fmGuiH),v=fmVars(A,H,r.secciones);if(!fmDraft.rows.length)throw Error('Agrega piezas antes de guardar.');const rows=fmCalculate(fmDraft.rows,v);if(save){const missing=fmGuiMissing(r);if(missing.length)throw Error('Completa los materiales pendientes: '+missing.map(l=>l.name).join(', '));if(fmNoGlass(r)&&rows.some(p=>p.key==='vidrio'))throw Error('La receta indica que no lleva vidrio.');if(!fmNoGlass(r)&&!rows.some(p=>p.key==='vidrio'&&p.qv>0))throw Error('Agrega fórmula de vidrio con cantidad positiva.');const candidate=structuredClone(r);candidate.perfiles=(candidate.perfiles||[]).filter(l=>!(fmDraft.removedLinks||[]).includes(l.logicalKey));candidate.accesorios=(candidate.accesorios||[]).filter(l=>!(fmDraft.removedLinks||[]).includes(l.logicalKey));fmLinkSaved(candidate);const clean=fmDraft.rows.map(p=>{let x={...p,role:fmCompactRole(p)};delete x._guidedPending;delete x._guiCustom;return x});candidate.motor={...(candidate.motor||{}),rows:structuredClone(clean),previous:r.motor?.rows||null};fmRecipeRows(candidate,A,H);Object.assign(r,candidate);fmDraft.rows=structuredClone(clean);fmDraft.removedLinks=[];saveState();renderItems();renderRecetasBaseList();fmGuiMessage='Fórmulas guardadas. Ya puedes cotizar esta receta.';fmGuiOpen=-1;fmRender();}else{el.innerHTML='<div class="fm-test-results">'+rows.map(p=>`<span>${escapeHtml(p.name)}: ${p.qv} × ${p.av.toFixed(3)}${p.mode==='area'?' × '+p.hv.toFixed(3):''} = ${p.total.toFixed(3)} ${p.mode==='area'?'m²':p.mode==='lineal'?'m':'unidades'}</span>`).join('')+'</div>';}}catch(e){el.textContent=e.message;fmGuiMessage='';}};
-fmRender=function(){const el=document.getElementById('fm-panel');if(!el)return;let r=fmGuiRecipe(),E=escapeHtml;if(!r)fmDraft=null;el.innerHTML=`<div class="fm-builder-header"><div><h2>Constructor de recetas</h2><p class="muted">Agrega materiales por parte del producto. Guardar comprueba todas las fórmulas.</p></div><button type="button" class="btn ghost sm" onclick="fmGuiBack()">Volver a recetas</button></div><label>Receta</label><select id="fm-recipe" onchange="fmOpen()"><option value="">Seleccionar receta</option>${state.recetasBase.map(x=>`<option value="${E(x.id)}" ${x.id===r?.id?'selected':''}>${E(x.nombre)}</option>`).join('')}</select>`;if(!r){el.innerHTML+='<p class="muted">Selecciona una receta para definir sus piezas.</p>';return;}const links=fmGuiLinks(r),missing=fmGuiMissing(r),pending=fmDraft.rows.filter(p=>p._guidedPending).length,configured=links.filter(l=>fmDraft.rows.some(p=>p.key===l.key&&!p._guidedPending)).length;el.innerHTML+=`<div class="fm-builder-top"><div class="fm-trial-inline"><strong>Prueba</strong><label>Ancho (m)<input id="fm-a" type="number" inputmode="decimal" min=".001" step=".01" value="${E(fmGuiA)}" oninput="fmGuiTrial('a',this.value)"></label><label>Alto (m)<input id="fm-h" type="number" inputmode="decimal" min=".001" step=".01" value="${E(fmGuiH)}" oninput="fmGuiTrial('h',this.value)"></label><span>${E(r.secciones)} secciones</span></div><div class="fm-var-legend"><b>A</b> Ancho · <b>H</b> Alto · <b>S</b> Secciones · <b>AH</b> Ancho/sección. Fórmulas en metros. Ejemplo de sintaxis: <code>H-0.01</code> resta 10 mm, si tú lo decides.</div></div><div class="fm-part-selector">${fmDiagram()}<div class="fm-part-nav" aria-label="Partes de la receta">${FM_PARTS.map(([k,n],j)=>`<button type="button" class="${fmPart===j?'active':''}" aria-pressed="${fmPart===j}" onclick="fmPartFocus(${j})">${E(n)} <small>${fmPartCount(k,r,missing)}</small></button>`).join('')}</div></div>${fmPart===7?'<div class="taller-tools"><span class="muted">El tipo y la lámina de vidrio se eligen en el cotizador.</span>'+(fmNoGlass(r)?'':'<button class="btn" onclick="fmCatalogChoose(7)">+ Medida de vidrio</button>')+'</div>':`<div class="fm-add-controls" id="fm-add-controls"><label>Parte<select id="fm-add-part" onchange="fmPartFocus(Number(this.value))">${FM_PARTS.map(([k,n],j)=>k==='Vidrio'&&fmNoGlass(r)?'':`<option value="${j}" ${fmPart===j?'selected':''}>${E(n)}</option>`).join('')}</select></label><label>Buscar material de ${E(r.familia)}<input id="fm-catalog-search" value="${E(fmCatalogQuery)}" oninput="fmCatalogFilter(this.value)" placeholder="Cabezal, jamba, hoja…"></label><label>Material del catálogo<select id="fm-catalog"></select></label><button type="button" class="btn" onclick="fmCatalogAdd()">+ Agregar pieza</button></div>`}<div class="fm-builder-stats"><span id="fg-count">${configured}/${links.length} materiales comprobados</span><span>${fmDraft.rows.length} piezas</span></div>${fmCompactGroup(r,links,missing,FM_PARTS[fmPart][0],FM_PARTS[fmPart][1],fmPart)}${fmPart===7&&fmDraft.rows.some(p=>p.key==='vidrio')?glTrialMarkup():''}<section class="fm-aux"><div id="fm-learn"></div></section><div class="fg-save"><h3>Guardar receta</h3><p class="muted" id="fg-pending">${missing.length||pending?missing.length+' materiales sin fórmula · '+pending+' piezas sin comprobar':'Todas las piezas vinculadas tienen fórmula.'}</p><div class="fg-line"><button type="button" class="btn ghost" onclick="fmPreview(false)">Probar fórmulas</button><button type="button" class="btn" onclick="fmPreview(true)">Guardar fórmulas</button></div><div id="fm-result" role="status">${E(fmGuiMessage)}</div></div>`;fmCatalogOptions();fmLearningRender();glTrialRefresh();};
+fmRender=function(){const el=document.getElementById('fm-panel');if(!el)return;let r=fmGuiRecipe(),E=escapeHtml;if(!r)fmDraft=null;el.innerHTML=`<div class="fm-builder-header"><div><h2>Constructor de recetas</h2><p class="muted">Agrega materiales por parte del producto. Guardar comprueba todas las fórmulas.</p></div><button type="button" class="btn ghost sm" onclick="fmGuiBack()">Volver a recetas</button></div><label>Receta</label><select id="fm-recipe" onchange="fmOpen()"><option value="">Seleccionar receta</option>${state.recetasBase.map(x=>`<option value="${E(x.id)}" ${x.id===r?.id?'selected':''}>${E(x.nombre)}</option>`).join('')}</select>`;if(!r){el.innerHTML+='<p class="muted">Selecciona una receta para definir sus piezas.</p>';return;}const links=fmGuiLinks(r),missing=fmGuiMissing(r),pending=fmDraft.rows.filter(p=>p._guidedPending).length,configured=links.filter(l=>fmDraft.rows.some(p=>p.key===l.key&&!p._guidedPending)).length;el.innerHTML+=`<div class="fm-builder-top"><div class="fm-trial-inline"><strong>Prueba</strong><label>Ancho (m)<input id="fm-a" type="number" inputmode="decimal" min=".001" step=".01" value="${E(fmGuiA)}" oninput="fmGuiTrial('a',this.value)"></label><label>Alto (m)<input id="fm-h" type="number" inputmode="decimal" min=".001" step=".01" value="${E(fmGuiH)}" oninput="fmGuiTrial('h',this.value)"></label><span>${E(r.secciones)} secciones</span></div><div class="fm-var-legend"><b>A</b> Ancho · <b>H</b> Alto · <b>S</b> Secciones · <b>AH</b> Ancho/sección. Fórmulas en metros. Ejemplo de sintaxis: <code>H-0.01</code> resta 10 mm, si tú lo decides.</div></div><div class="fm-part-selector">${fmDiagram()}<div class="fm-part-nav" aria-label="Partes de la receta">${FM_PARTS.map(([k,n],j)=>`<button type="button" class="${fmPart===j?'active':''}" aria-pressed="${fmPart===j}" onclick="fmPartFocus(${j})">${E(n)} <small>${fmPartCount(k,r,missing)}</small></button>`).join('')}</div></div>${fmPart===7?'<div class="taller-tools"><span class="muted">El tipo y la lámina de vidrio se eligen en el cotizador.</span>'+(fmNoGlass(r)?'':'<button class="btn" onclick="fmCatalogChoose(7)">+ Medida de vidrio</button>')+'</div>':`<div class="fm-add-controls" id="fm-add-controls"><label>Parte<select id="fm-add-part" onchange="fmPartFocus(Number(this.value))">${FM_PARTS.map(([k,n],j)=>k==='Vidrio'&&fmNoGlass(r)?'':`<option value="${j}" ${fmPart===j?'selected':''}>${E(n)}</option>`).join('')}</select></label><label>Buscar material de ${E(r.familia)}<input id="fm-catalog-search" value="${E(fmCatalogQuery)}" oninput="fmCatalogFilter(this.value)" placeholder="Cabezal, jamba, hoja…"></label><label>Material del catálogo<select id="fm-catalog"></select></label><button type="button" class="btn" onclick="fmCatalogAdd()">+ Agregar pieza</button></div>`}<div class="fm-next-bar"><span id="fm-next-name" role="status"></span><button id="fm-next-pending" type="button" class="btn" onclick="fmNextPending()">Configurar siguiente pendiente</button></div><div class="fm-builder-stats"><span id="fg-count">${configured}/${links.length} materiales comprobados</span><span>${fmDraft.rows.length} piezas</span></div>${fmCompactGroup(r,links,missing,FM_PARTS[fmPart][0],FM_PARTS[fmPart][1],fmPart)}${fmPart===7&&fmDraft.rows.some(p=>p.key==='vidrio')?glTrialMarkup():''}<section class="fm-aux"><div id="fm-learn"></div></section><div class="fg-save"><h3>Guardar receta</h3><p class="muted" id="fg-pending">${missing.length||pending?missing.length+' materiales sin fórmula · '+pending+' piezas sin comprobar':'Todas las piezas vinculadas tienen fórmula.'}</p><div class="fg-line"><button type="button" class="btn ghost" onclick="fmPreview(false)">Probar fórmulas</button><button type="button" class="btn" onclick="fmPreview(true)">Guardar fórmulas</button></div><div id="fm-result" role="status">${E(fmGuiMessage)}</div></div>`;fmCatalogOptions();fmLearningRender();fmPendingRefresh();glTrialRefresh();};
 
 
 // Supabase: solo clave publicable; cuenta existente de administrador de Mesa de Corte.
